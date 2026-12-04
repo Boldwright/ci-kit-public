@@ -1,0 +1,374 @@
+[
+ {
+  "claim": "The 2014 DORA study defined IT performance using deployment frequency, lead time, and mean time to recover; change failure rate was analyzed but did not significantly form part of the underlying performance construct. The report identified use of version control for all production artifacts as correlated with shorter MTTR because teams could redeploy the last known-good state or roll forward quickly.",
+  "source": "DORA/Puppet Labs - 2014 State of DevOps Report",
+  "url": "https://dora.dev/research/2014/2014-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2014 DORA report states that high-performing organizations deployed code 30 times more frequently and had 50% fewer failures than low performers. The result is an observational association between overall DevOps performance and outcomes, not an isolated estimate for tagging, changelogs, or rollback drills.",
+  "source": "DORA/Puppet Labs - 2014 State of DevOps Report",
+  "url": "https://dora.dev/research/2014/2014-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A later DORA summary reports that the 2014 analysis began with deployment frequency, lead time, MTTR, and change fail rate, but change fail rate did not significantly correlate with the other measures in the latent performance construct.",
+  "source": "DORA.dev - A history of DORA’s software delivery metrics",
+  "url": "https://dora.dev/insights/dora-metrics-history/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2014 peer-reviewed study analyzed seven years of Maven Central library releases and found that about one-third of releases introduced at least one breaking change; the rate was similar for minor and major releases. The authors found only marginal improvement in adherence to Semantic Versioning over time.",
+  "source": "IEEE SCAM 2014 - Semantic Versioning versus Breaking Changes",
+  "url": "https://dl.acm.org/doi/10.1109/SCAM.2014.30",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2014 DORA materials indicate that version control for production artifacts was associated with faster recovery, but the available evidence does not report a separate effect size for per-service SemVer tags, immutable container/package artifacts, or recorded deployment metadata.",
+  "source": "DORA/Puppet Labs - 2014 State of DevOps Report",
+  "url": "https://dora.dev/research/2014/2014-state-of-devops-report.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "No 2014 source in the retrieved material reports changelog completeness as a percentage or tests whether CI enforcement of CHANGELOG entries improves completeness or accuracy.",
+  "source": "Retrieved 2014 DORA and Semantic Versioning sources",
+  "url": "https://www.stephane-robert.info/en/docs/devsecops/steering/dora-metrics/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "No 2014 source in the retrieved material reports rollback-drill participation, rollback duration, or a randomized, quasi-experimental, or large-sample observational estimate showing that practiced rollback procedures shorten actual recovery time.",
+  "source": "Retrieved 2014 DORA and Semantic Versioning sources",
+  "url": "https://dl.acm.org/doi/10.1109/SCAM.2014.30",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "No 2014 source in the retrieved material reports incident rate per deployment or evaluates whether blocking untagged builds reduces incidents. The DORA evidence concerns organization-level delivery outcomes and does not isolate deployment-tag enforcement.",
+  "source": "Retrieved 2014 DORA and Semantic Versioning sources",
+  "url": "https://www.dmarealtors.com/sites/default/files/content/2014-dmar-market-trends-10_october.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2019 DORA report compared deployment frequency, lead time, mean time to recover, and change failure rate across performance groups. Elite performers deployed on demand (multiple times per day), had MTTR below one hour, and a 0–15% change-failure-rate band; low performers deployed between once per month and once every six months, had MTTR between one week and one month, and a 46–60% change-failure-rate band. The report's midpoint estimate was 7.5% for elite performers and 53% for low performers.",
+  "source": "DORA/Google Cloud",
+  "url": "https://dora.dev/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2019 DORA report stated that elite performers deployed 208 times as often as low performers, recovered from incidents 2,604 times faster, and had a change-failure rate seven times lower. These are comparative survey results, not an experiment isolating release-versioning practices.",
+  "source": "DORA/Google Cloud",
+  "url": "https://pt.slideshare.net/slideshow/2019-state-of-devops-report-by-google-clouds-dora-1/173659628?nway-= ",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2019 technical paper reported that a local rollback solution reduced the time required to recover applications after failure. The available result does not provide the reduction amount, sample size, comparator, or whether the study involved CI-pipeline service deployments.",
+  "source": "University of Tennessee Knoxville / ICL",
+  "url": "https://icl.utk.edu/files/publications/2019/icl-utk-1076-2019.pdf",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The 2020 DORA study measured deployment frequency, mean time to restore service, and change failure rate using survey responses about respondents’ primary application or service. It reports performance bands rather than a single overall 2020 point estimate: top-band deployment frequency was on-demand (multiple deploys per day), top-band MTTR was less than one hour, and top-band change failure rate was 0–15%.",
+  "source": "DORA/Google Cloud - The ROI of DevOps Transformation",
+  "url": "https://dora.dev/research/2020/the-roi-of-devops-transformation-google-cloud-dora.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA defines change failure rate as the percentage of production changes that cause degraded service and require remediation such as a hotfix or rollback; MTTR measures the time required to restore service after an incident or user-impacting defect.",
+  "source": "DORA/Google Cloud - The ROI of DevOps Transformation",
+  "url": "https://dora.dev/research/2020/the-roi-of-devops-transformation-google-cloud-dora.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2020 practitioner explanation describes DORA’s four metrics as deployment frequency, change failure rate, MTTR, and lead time, but does not present evidence that semantic version tags, immutable artifacts, changelogs, or rollback drills caused better results.",
+  "source": "Codurance - Achieving Stability and Speed in Software Delivery",
+  "url": "https://www.codurance.com/publications/2020/03/12/achieving-stability-and-speed-in-software-delivery",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Google Cloud’s 2020 DORA guidance says change failure rate is the rate of production deployment failures requiring immediate remedy, including rollback or manual change, and suggests calculating it from rollback and deployment records.",
+  "source": "Google Cloud - Another way to gauge your DevOps performance according to DORA",
+  "url": "https://cloud.google.com/blog/products/devops-sre/another-way-to-gauge-your-devops-performance-according-to-dora",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2020 engineering paper on distributed CRM deployment proposes CI/CD, containerization, automated rollback, monitoring, and version-controlled infrastructure, and reports simulated workload comparisons indicating improved deployment reliability and recovery. The result is not a randomized or clearly quantified field study, and the search result does not provide sample size or requested rates, durations, or incident counts.",
+  "source": "International Journal of Engineering Research and Emerging Technology - Advanced Software Deployment Strategies for Distributed CRM Applications in Enterprise Computing Environments",
+  "url": "https://ijeret.org/index.php/ijeret/article/view/587/",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The 2020 peer-reviewed paper Putting the Semantics into Semantic Versioning analyzes the semantics and limitations of semantic versioning, including compatibility implications for previously published APIs, but it does not test whether per-service SemVer tags reduce deployment failures, MTTR, or incidents.",
+  "source": "Patrick Lam - Putting the Semantics into Semantic Versioning",
+  "url": "https://patricklam.ca/papers/20.onward.semsemver.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "DORA’s 2021 survey benchmarked teams using deployment frequency, time to restore service, and change failure rate. Elite performers reported deploying on demand or multiple times per day, while low performers deployed fewer than once every six months; elite change-failure rates were 0–15% versus 16–30% for low performers. The report presents survey bands, not a causal test of version tags, immutable artifacts, or rollback drills.",
+  "source": "DORA",
+  "url": "https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Using the midpoint of DORA’s reported bands, the 2021 report characterizes elite change failure rate as approximately 7.5% and low performance as approximately 23%; these are derived summaries, not directly measured point estimates. The report’s time-to-restore and deployment-frequency results are categorical bands rather than a single mean in minutes, hours, or deploys per day.",
+  "source": "DORA",
+  "url": "https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2021 DORA report does not report a deployment-failure percentage under the user’s requested term, a numerical MTTR mean, changelog completeness, rollback duration, or incident rate per deployment. Its change-failure metric counts changes that degrade service and require remediation such as a hotfix, rollback, or fix-forward.",
+  "source": "DORA",
+  "url": "https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA’s 2021 evidence is observational survey research and reports associations between performance groups and delivery metrics; the retrieved material provides no randomized or quasi-experimental estimate showing that per-service SemVer tags, immutable tagged artifacts, recorded deploys, or blocking untagged builds reduce failure or incident rates.",
+  "source": "DORA",
+  "url": "https://dora.dev/research/2021/dora-report/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "DORA defines change failure rate as the percentage of production changes that result in degraded service and require remediation, while time to restore service measures how long restoration generally takes after an incident or user-impacting defect. The later DORA metric history notes that the 2021 report used broader reliability terminology and that the recovery metric was subsequently narrowed to failed-deployment recovery time.",
+  "source": "DORA",
+  "url": "https://dora.dev/insights/dora-metrics-history/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved authoritative and empirical sources contain no 2021 figure for changelog completeness, and no study result showing that CI enforcement of CHANGELOG entries improves completeness or accuracy. No 2021 changelog sample, denominator, or intervention comparison was identified.",
+  "source": "DORA and retrieved source set",
+  "url": "https://logz.io/blog/dora-metrics-improving-devops-performance/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved sources contain no 2021 controlled or large-sample observational estimate that rollback drills or practiced rollback procedures shorten actual recovery time. DORA treats rollback as one possible remediation, but does not measure drill frequency, rollback duration, or drill-to-recovery effects.",
+  "source": "DORA",
+  "url": "https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved evidence does not provide a 2021 incident-rate-per-deployment figure or an evaluation of blocking untagged builds. Therefore no supported conclusion can be drawn that mandatory tags reduce incidents, and the policy may confound traceability with other delivery controls.",
+  "source": "Retrieved source set",
+  "url": "https://abstracta.us/blog/devops/dora-metrics-in-devops",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved material does not establish that semantic versioning itself improves deployment outcomes. SemVer, immutable artifact identity, deploy recording, changelog enforcement, rollback drills, and untagged-build blocking are not separately modeled in the 2021 DORA benchmark, so any benefit claim would be extrapolation rather than evidence from this period.",
+  "source": "DORA",
+  "url": "https://dora.dev/research/2021/dora-report/2021-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2022 DORA research defines four software-delivery performance metrics: deployment frequency, lead time for changes, change failure rate, and time to restore service. It treats these as outcome measures, not evidence that semantic versioning, immutable artifacts, changelogs, or rollback drills cause better outcomes.[1]",
+  "source": "DORA - Accelerate State of DevOps Report 2022",
+  "url": "https://dora.dev/research/2022/dora-report/2022-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA’s 2022 report says high software-delivery performance benefits organizational performance only when operational reliability is also high.[2]",
+  "source": "DORA - Accelerate State of DevOps Report 2022",
+  "url": "https://dora.dev/research/2022/dora-report/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A practitioner summary of DORA’s 2022 performance bands reports deployment frequency of multiple times daily for elite performers, MTTR under one hour, and change-failure rates of 0–15%.[3]",
+  "source": "DevOps.com - Best of 2022: How DORA Metrics Can Measure and Improve Performance",
+  "url": "https://devops.com/best-of-2022-how-dora-metrics-can-measure-and-improve-performance",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The 2022 DORA material found in the available results does not report a deployment-failure percentage, MTTR in minutes or hours, or deployment frequency as a single global point estimate for all respondents; it reports metric definitions and performance categories.[1][2]",
+  "source": "DORA - Accelerate State of DevOps Report 2022",
+  "url": "https://dora.dev/research/2022/dora-report/2022-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "No retrieved 2022 empirical study establishes that per-service SemVer tags, immutable tagged artifacts, or recorded deploys independently reduce deployment failure rate or shorten recovery time. The available DORA evidence is correlational and practice-specific causality is not shown.[1][2]",
+  "source": "DORA - Accelerate State of DevOps Report 2022",
+  "url": "https://dora.dev/research/2022/dora-report/2022-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved sources contain no 2022 figure for changelog completeness, and no randomized, quasi-experimental, or large-sample observational evidence that CI-enforced CHANGELOG entries improve changelog completeness or accuracy.[1][18]",
+  "source": "DORA; Method for Continuous Integration and Deployment Using a Pipeline Generator for Agile Software Projects",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9231338/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved sources contain no 2022 study or statistic showing that rollback drills or practiced rollback procedures shorten actual recovery time. DORA measures restoration time but does not attribute it to rollback rehearsal.[1]",
+  "source": "DORA - Accelerate State of DevOps Report 2022",
+  "url": "https://dora.dev/research/2022/dora-report/2022-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved sources contain no 2022 statistic showing that blocking deployment of untagged builds reduces incidents per deployment. No incident-rate figure per deployment was found for this control.[1][2]",
+  "source": "DORA - Accelerate State of DevOps Report 2022",
+  "url": "https://dora.dev/research/2022/dora-report/2022-dora-accelerate-state-of-devops-report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The available 2022 CI/CD academic source describes a pipeline-generation method intended to improve delivery and reduce failures, but the retrieved result provides no qualifying sample size, control comparison, deployment-failure percentage, MTTR, or causal estimate for versioning, changelogs, or rollback controls.[18]",
+  "source": "Method for Continuous Integration and Deployment Using a Pipeline Generator for Agile Software Projects",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9231338/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "DORA’s 2023 research surveyed approximately 36,000 IT professionals and used deployment frequency, lead time for changes, change failure rate, and failed deployment recovery time as delivery-performance metrics. In 2023, DORA renamed and narrowed MTTR to failed deployment recovery time, covering recovery from production impairment caused by a deployment rather than unrelated outages.",
+  "source": "DORA.dev; TechTarget",
+  "url": "https://dora.dev/insights/dora-metrics-history/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2023 DORA material reports performance bands rather than causal effects of release-versioning practices; the available result identifies elite performers as deploying on demand and recovering from failed deployments in under one hour, but the retrieved evidence does not establish a per-service tagging or artifact-immutability effect size.",
+  "source": "DORA 2023 Report Infographic",
+  "url": "https://dora.dev/research/2023/2023-DORA-Report-Infographic.v10.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2023 practitioner/academic-style report described a two-month observation comparing a conventional CI/CD setup with a convergence pipeline: deployment time reportedly fell 44.9%, failure rate fell from 14.5% to 4.1%, and rollback frequency fell 83%. The retrieved result does not provide a clear sample size, randomization, independent replication, or enough methodological detail to attribute the changes specifically to tagging, immutable artifacts, or rollback drills.",
+  "source": "IJSAT, The CI/CD Convergence Problem: Aligning Development ...",
+  "url": "https://www.ijsat.org/papers/2023/3/6522.pdf",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A 2023 empirical paper studied in-vivo testing and rollback of Java applications and reported that the performance overhead of its testing approach could be kept negligible with low-probability activation. The retrieved material does not report whether rollback practice shortened recovery time, nor does it provide a comparison of practiced versus unpracticed rollback.",
+  "source": "Wiley, In vivo test and rollback of Java applications as they are",
+  "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/stvr.1857",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved 2023 evidence contains no measured percentage for changelog completeness, no study showing that CI enforcement improves changelog completeness or accuracy, and no sample-based comparison of teams with and without mandatory CHANGELOG entries.",
+  "source": "Retrieved source set",
+  "url": "https://opsera.ai/resources/ebooks/the-new-dora-report-2023",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2023 evidence contains no measured incident rate per deployment for blocking untagged builds, and no randomized, quasi-experimental, or large-sample observational study isolating that policy’s effect on incidents.",
+  "source": "Retrieved source set",
+  "url": "https://dora.dev/research/2023/2023-DORA-Report-Infographic.v10.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved evidence does not establish that Semantic Versioning itself, per-service version tags, immutable container/package tags, or recorded deploy metadata reduce deployment failure rate or failed-deployment recovery time. DORA reports associations between delivery-performance bands and outcomes, not the causal effect of these controls.",
+  "source": "DORA.dev; DORA 2023 Report Infographic",
+  "url": "https://dora.dev/insights/dora-metrics-history/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA’s 2024 report defines deployment frequency, change-failure rate, and failed-deployment recovery time, but the available result does not provide a causal estimate for semantic-version tags, immutable artifacts, recorded deploys, or untagged-build blocking.",
+  "source": "DORA / Google Cloud - Accelerate State of DevOps Report 2024",
+  "url": "https://services.google.com/fh/files/misc/2024_final_dora_report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA defines change-failure rate as the percentage of deployments causing production failures that require hotfixes or rollbacks, and failed-deployment recovery time as time to recover from a failed deployment.",
+  "source": "DORA - Accelerate State of DevOps Report 2024",
+  "url": "https://services.google.com/fh/files/misc/2024_final_dora_report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2024 DORA report says high-performing teams perform well across deployment frequency, change-failure rate, and failed-deployment recovery time, while lower performers perform poorly across all four core metrics; this is observational benchmarking, not evidence that version tags or rollback drills produce the result.",
+  "source": "DORA / Google Cloud - Accelerate State of DevOps Report 2024",
+  "url": "https://services.google.com/fh/files/misc/2024_final_dora_report.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA’s 2024 material reports elite performers as deploying on demand, with change-failure rates in the lowest band and failed-deployment recovery times under one hour; the retrieved evidence does not provide exact worldwide percentages, sample size, or a breakdown by versioning practice.",
+  "source": "DORA - Accelerate State of DevOps Report 2024",
+  "url": "https://dora.dev/research/2024/dora-report/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "DORA changed the former MTTR concept to failed-deployment recovery time in 2023 and, in 2024, added deployment rework rate; therefore, generic MTTR figures should not be assumed equivalent to the 2024 DORA metric.",
+  "source": "DORA.dev - A history of DORA's software delivery metrics",
+  "url": "https://dora.dev/insights/dora-metrics-history/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DORA defines change failure rate as the ratio of deployments requiring immediate intervention, such as a rollback or hotfix. The available official guidance does not establish that semantic-version tags, immutable artifacts, or recorded deploys independently reduce this rate.",
+  "source": "DORA's software delivery metrics: the four keys",
+  "url": "https://dora.dev/guides/dora-metrics/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A retrospective observational case study of 30 microservices reported that moving from decentralized to centralized CI/CD reduced change failure rate by 88.2%, but increased MTTR by 63.0%. The study evaluates an architectural transition, not per-service SemVer, immutable artifacts, changelogs, or rollback drills.",
+  "source": "Abstracting Deployment Complexity with Platform Engineering Through Centralized Continuous Integration and Continuous Delivery",
+  "url": "https://ieeexplore.ieee.org/document/11699060/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The available DORA guidance identifies deployment frequency, change failure rate, and failed-deployment recovery time as delivery measures, but does not report current-period figures here for changelog completeness, rollback duration, incident rate per deployment, or the causal effect of tag enforcement.",
+  "source": "DORA's software delivery metrics: the four keys",
+  "url": "https://dora.dev/guides/dora-metrics/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2025 meta-analysis reports that mature CI/CD is associated with higher deployment frequency, lower lead time, lower change failure rate, and faster recovery, using secondary data from DORA, CircleCI, GitLab, and other reports. It is a synthesis of industry metrics rather than a randomized or quasi-experimental test of versioning or rollback controls.",
+  "source": "Redefining Speed and Stability: A Meta Analysis of CI/CD Performance through DORA Metrics",
+  "url": "https://journal.idscipub.com/digitus/article/view/952",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Automated deployment and rollback strategies for docker containers in continuous integration/continuous deployment (CI/CD) pipelines. This report explores the significance of automated deployment and rollback strategies within Continuous Integration/Continuous Deployment (CI/CD) pipelines, a cornerstone of modern software delivery practices.",
+  "source": "International Journal of Multidisciplinary Research and Growth Evaluation (2020) via OpenAlex",
+  "url": "https://doi.org/10.54660/.ijmrge.2020.1.5.125-130",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Developing End-to-End Concourse CI/CD Pipelines with Automated Testing, Scanning, Canary Deployments, and Rollback Logic. The increasing demand for rapid software delivery has elevated Continuous Integration and Continuous Delivery/Deployment (CI/CD) pipelines into mission-critical systems.",
+  "source": "International Journal of Emerging Trends in Computer Science and Information Technology (2026) via OpenAlex",
+  "url": "https://doi.org/10.63282/3050-9246.ijetcsit-v7i1p105",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Managing Build Artifacts Using Maven and Nexus in CI/CD Workflows. Build artifacts which include all compiled results from binaries to packages and images and other deployment objects function as the core components of continuous integration/continuous delivery (CI/CD).",
+  "source": "Journal of Software Engineering and Simulation (2023) via OpenAlex",
+  "url": "https://doi.org/10.35629/3795-09128094",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Artificial Intelligence in Managing Artifacts and Binaries in CI/CD. In contemporary software development, Continuous Integration (CI) and Continuous Deployment (CD) have become essential practices for boosting productivity, ensuring high code quality, and accelerating delivery times.",
+  "source": "Journal of Artificial Intelligence & Cloud Computing (2022) via OpenAlex",
+  "url": "https://doi.org/10.47363/jaicc/2022(1)340",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Self-Healing CI/CD Pipelines with Feedback-Loop Automation: Building Fault-Tolerant CI/CD Systems Using Anomaly Detection and Automated Rollback Logic. Modern continuous integration and delivery (CI/CD) pipelines are crucial for rapid software releases, yet they risk introducing failures into production.",
+  "source": "International Journal of Intelligent Systems and Applications in Engineering (2024) via OpenAlex",
+  "url": "https://openalex.org/W7217871687",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "It's a Feature, Not a Bug: Secure and Auditable State Rollback for Confidential Cloud Applications. Replay and rollback attacks threaten cloud application integrity by reintroducing authentic yet stale data through an untrusted storage interface to compromise application decision-making.",
+  "source": "IEEE Symposium on Security and Privacy (S&P) (2026) via OpenAlex",
+  "url": "https://doi.org/10.1109/sp63933.2026.00148",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Challenges and Solutions in the Deployment of CI/CD Pipelines Using Integrated DevOps Toolchains. Modern software engineering relies heavily on Continuous Integration and Continuous Delivery (CI/CD) pipelines, which allow teams to provide code quickly and consistently.",
+  "source": "International Journal of Engineering Development and Research (2026) via OpenAlex",
+  "url": "https://doi.org/10.56975/ijedr.v14i2.307549",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Self-Healing CI/CD Pipelines: Automating Kubernetes Deployments with Terraform and Ansible. In fast developing world of cloud-native DevOps, the dependability, and robustness of the CI/CD pipelines are essential.",
+  "source": "NORMA (2025) via OpenAlex",
+  "url": "https://openalex.org/W7148180339",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Multi-cloud IAC template versioning and rollback strategies: An empirical study with terraform and GITOPS. Infrastructure as Code (IAC) is foundational in DevOps, yet managing changes and rollbacks in multi-cloud contexts remains challenging.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.30574/wjarr.2024.22.2.1357",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Deployments in Release Engineering. Release engineering is a vital discipline in software engineering that encompasses the processes and practices involved in building, packaging, and deploying software.",
+  "source": "no listed venue (2019) via Exa",
+  "url": "https://doi.org/10.21275/sr24608135454",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Artifact Promotion as a Control Model for Stable Cloud Deployment. Part I of the implementation case study https://doi.org/10.5281/zenodo.20528903,restates this model in stricter form and adds a production record; this note remains the short version Modern production deployment is both a technical process and a control process.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.20451077",
+  "confidence": "MEDIUM"
+ }
+]

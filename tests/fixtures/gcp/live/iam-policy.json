@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "etag": "BwYexample=",
+ "bindings": [
+  {
+   "role": "roles/run.admin",
+   "members": [
+    "serviceAccount:deployer@example-project.iam.gserviceaccount.com"
+   ]
+  },
+  {
+   "role": "roles/monitoring.editor",
+   "members": [
+    "group:platform-oncall@example.com"
+   ]
+  },
+  {
+   "role": "roles/run.serviceAgent",
+   "members": [
+    "serviceAccount:service-123456789012@serverless-robot-prod.iam.gserviceaccount.com"
+   ]
+  },
+  {
+   "role": "roles/cloudsql.serviceAgent",
+   "members": [
+    "serviceAccount:service-123456789012@gcp-sa-cloud-sql.iam.gserviceaccount.com"
+   ]
+  },
+  {
+   "role": "roles/editor",
+   "members": [
+    "serviceAccount:123456789012@cloudservices.gserviceaccount.com"
+   ]
+  }
+ ]
+}

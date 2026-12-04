@@ -1,0 +1,350 @@
+[
+ {
+  "claim": "A 2025 peer-reviewed empirical study analyzed 812 open-source GitHub projects across AWS, Azure, and Google Cloud, using Checkov and Tfsec to scan Terraform configurations for scripted security practices. The study reports that \u201cAccess policy\u201d was the most widely adopted category, but the available result does not provide an over-privilege prevalence rate or static-analysis false-positive rate.",
+  "source": "Assessing the adoption of security policies by developers in terraform across different cloud providers",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11868142/",
+  "confidence": "HIGH",
+  "relevance": "Provides a directly relevant Terraform empirical sample and tools, but does not establish incident causation, IAM over-privilege prevalence, or CI false-positive rates.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "An empirical study of Terraform security practices selected and categorized recognized practices for AWS, Azure, and Google Cloud and scanned project configuration files with Checkov; its available abstract reports repository-level adoption correlations rather than measured incident association or detector accuracy.",
+  "source": "Exploring Security Practices in Infrastructure as Code: An Empirical Study",
+  "url": "https://arxiv.org/abs/2308.03952",
+  "confidence": "MEDIUM",
+  "relevance": "Supports studying IaC security through static analysis, while showing that the available evidence does not answer whether flagged IAM findings are true positives.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud states that primitive roles\u2014Owner, Editor, and Viewer\u2014are highly permissive predefined roles and recommends more narrowly scoped roles where possible; the retrieved result does not expose the exact current wording or a quantitative prevalence figure.",
+  "source": "Google Cloud IAM documentation",
+  "url": "https://cloud.google.com/iam/docs/understanding-roles",
+  "confidence": "MEDIUM",
+  "relevance": "Relevant to blocking Terraform grants of roles/owner, roles/editor, and roles/viewer, but the retrieved evidence contains no percentage showing how often these roles are overused.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud\u2019s service-account documentation states that roles/iam.serviceAccountUser permits a principal to attach a service account to a resource and does not permit creation of short-lived credentials or use of gcloud service-account impersonation; roles/iam.serviceAccountTokenCreator is required for those short-lived credentials and permits OAuth access tokens, OIDC ID tokens, signed JWTs, and related credentials.",
+  "source": "Roles for service account authentication | Identity and Access Management (IAM)",
+  "url": "https://docs.cloud.google.com/iam/docs/service-account-permissions",
+  "confidence": "HIGH",
+  "relevance": "Supports distinct CI rules for actAs versus token-creation/impersonation permissions and explains why project-wide grants deserve review.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud\u2019s IAM role reference lists the lowest-level grantable resource for both roles/iam.serviceAccountUser and roles/iam.serviceAccountTokenCreator as the service-account resource, while also listing project-related read permissions; the retrieved documentation therefore supports preferring service-account-level grants over broader project-level grants where operationally possible.",
+  "source": "Identity and Access Management roles - IAM",
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/iam",
+  "confidence": "HIGH",
+  "relevance": "Directly informs Terraform policy checks for resource scope and project-wide service-account impersonation.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud warns that granting Service Account User or its included permissions requires caution when the service account can perform highly privileged operations.",
+  "source": "Roles for service account authentication | Identity and Access Management (IAM)",
+  "url": "https://docs.cloud.google.com/iam/docs/service-account-permissions",
+  "confidence": "HIGH",
+  "relevance": "Supports blocking or requiring approval for broad actAs grants, especially where the target service account has administrative permissions.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved Google Cloud IAM Recommender role page documents permissions for retrieving, listing, and updating IAM recommendations, but the available result does not state the Recommender observation window in days.",
+  "source": "Recommender roles and permissions | Identity and Access Management (IAM)",
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/recommender",
+  "confidence": "HIGH",
+  "relevance": "Shows the official recommender control surface but does not verify the requested observation-window quantity.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud Resource Manager documentation states that a parent folder cannot contain more than 300 direct child folders and that folders can be nested up to 10 levels; projects can be created within an organization subject to project quotas, with quota increases available through Google Cloud.",
+  "source": "Quotas and usage limits | Resource Manager - Google Cloud",
+  "url": "https://docs.cloud.google.com/resource-manager/docs/limits",
+  "confidence": "HIGH",
+  "relevance": "A 1,000-client hierarchy may require multiple folder branches or a project-per-client design; quota and hierarchy limits must be validated in architecture and CI.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available official documentation does not establish that approximately 1,000 client organisations currently exist, nor that a particular deployment has exactly 1,000 projects or folders.",
+  "source": "Google Cloud Resource Manager documentation",
+  "url": "https://docs.cloud.google.com/resource-manager/docs/limits",
+  "confidence": "HIGH",
+  "relevance": "The requested organisation and project/folder counts are scenario assumptions, not verified current-world quantities.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved evidence contains no peer-reviewed percentage or odds ratio linking primitive roles, individual-user grants, project-wide service-account impersonation, or service-account keys to cloud incidents.",
+  "source": "Perplexity",
+  "url": "https://docs.cloud.google.com/iam/docs/roles-permissions/iam",
+  "confidence": "HIGH",
+  "relevance": "Incident association is a central design input, but the supplied evidence cannot support quantitative risk weighting for individual Terraform rules.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved evidence contains no verified static-analysis false-positive rate for Terraform IAM checks and no comparative quantitative evaluation of Terraform CI scanning versus usage-based IAM recommendations or post-deployment drift detection.",
+  "source": "Perplexity",
+  "url": "https://arxiv.org/abs/2308.03952",
+  "confidence": "HIGH",
+  "relevance": "A blocking CI policy cannot claim a measured precision or recall advantage from the available sources; staged enforcement and local validation data are needed.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Static Terraform analysis can inspect declared configuration but, from the retrieved sources, there is no demonstrated basis for concluding that it detects effective permissions created through inheritance, runtime use, dynamic identity relationships, or post-deployment drift.",
+  "source": "Perplexity",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11868142/",
+  "confidence": "MEDIUM",
+  "relevance": "These are plausible blind spots for design purposes, but the available retrieved sources do not empirically quantify them and they should not be presented as measured findings.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Security Analysis of IAM Misconfigurations in Cloud (AWS / Azure)",
+  "source": "SSRN Electronic Journal (2026) via OpenAlex",
+  "url": "https://doi.org/10.2139/ssrn.7287258",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Analyzing Identity and Access Management (IAM) Misconfigurations in Cloud Databases. Enterprises are more inclined towards cloud adaptation for services including cloud databases, but there is persistent concern about data security.",
+  "source": "Computers (2026) via OpenAlex",
+  "url": "https://doi.org/10.3390/computers15070409",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Identity and Access Management (IAM) in Zero Trust Cloud Security. This research paper examines the role of Identity and Access Management (IAM) in implementing Zero Trust security models within cloud environments.",
+  "source": "Zenodo (CERN European Organization for Nuclear Research) (2026) via OpenAlex",
+  "url": "https://doi.org/10.5281/zenodo.18359151",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Game to Dethrone: A Least Privilege CTF. Identity and Access Management (IAM) misconfiguration is one of the most critical threats to the security of cloud environments.",
+  "source": "IEEE International Conference on Smart Cloud (SmartCloud) (2021) via OpenAlex",
+  "url": "https://doi.org/10.1109/smartcloud52277.2021.00030",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 5. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2021",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Identity And Access Management In Cloud And On-Prem Infrastructure Environments. Identity and Access Management has become a foundational pillar of modern information security, governing how users, devices, and applications authenticate and gain access to organizational resources.",
+  "source": "Zenodo (CERN European Organization for Nuclear Research) (2022) via OpenAlex",
+  "url": "https://doi.org/10.5281/zenodo.18454079",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "INDUSTRY-SPECIFIC APPLICATIONS OF IAM AND INFRASTRUCTURE IN CLOUD SECURITY. This comprehensive article presents the dynamic evolution of Identity and Access Management (IAM) and cloud infrastructure security across diverse industry sectors.The article illuminates how organizations tackle complex security challenges through tailored IAM implementations wh",
+  "source": "INTERNATIONAL JOURNAL OF RESEARCH IN COMPUTER APPLICATIONS AND INFORMATION TECHNOLOGY (2025) via OpenAlex",
+  "url": "https://doi.org/10.34218/ijrcait_08_01_013",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 2. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Mitigating Security Risks in Cloud Infrastructures Using AWS IAM Policies and Controls. This paper looked at how well AWS Identity and Access Management (IAM) policies and controls reduced security concerns in cloud environments.",
+  "source": "Journal of Information Systems Engineering & Management (2024) via OpenAlex",
+  "url": "https://doi.org/10.52783/jisem.v9i4s.11087",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "CACLE - Automated Mitigation for Misconfiguration Vulnerabilities in Cloud Systems. Recent studies have highlighted the increasing risk to Cloud Systems of User Misconfiguration Errors.",
+  "source": "International Conference on Cloud and Big Data Computing (ICCBDC) (2023) via OpenAlex",
+  "url": "https://doi.org/10.1145/3616131.3616142",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Detecting Anomalous Misconfigurations in AWS Identity and Access Management Policies. In recent years, misconfigurations of cloud services have led to major security incidents and large-scale data breaches.",
+  "source": "no listed venue (2022) via Exa",
+  "url": "https://doi.org/10.1145/3560810.3564264",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 8. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Test-suite-guided discovery of least privilege for cloud infrastructure as code | Automated Software Engineering. Infrastructure as code (IaC) for the cloud, which automatically configures a system\u2019s cloud environment from source code, is an important practice thanks to its efficient, reproducible provisioning.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.1007/s10515-024-00420-5",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "General access control guidance for cloud systems. This document presents cloud access control characteristics and a set of general access control guidance for cloud service models: IaaS (Infrastructure as a Service), PaaS (Platform as a Service), and SaaS (Software as a Service).",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://doi.org/10.6028/nist.sp.800-210",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 13. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2020",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Minimizing Privilege Assignment Errors in Cloud Services. diverse services, each with unique privilege sets, is significantly more challenging than policy creation previously studied in other environments.",
+  "source": "no listed venue via Exa",
+  "url": "https://doi.org/10.1145/3176258.3176307",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "all",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Test-Based Least Privilege Discovery on Cloud Infrastructure as Code. Infrastructure as Code (IaC) for cloud is an important practice due to its efficient and reproducible provisioning of cloud environments.",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://doi.org/10.1109/cloudcom49646.2020.00007",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 6. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2020",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Techniques To Approach Least Privilege. This article will describe the lifecycle and techniques that access control practitioners should consider as they grant, validate, and refine permissions as they iterate toward least privilege.",
+  "source": "no listed venue (2022) via Exa",
+  "url": "https://doi.org/10.55621/idpro.88",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 4. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Closed-Loop Least Privilege for AWS Multi-Account Platforms and EKS Workloads. Least privilege in AWS platforms is usually treated as an access-review objective, but multi-account estates and Kubernetes workload identities make it a continuous systems problem.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.21870448",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Model Checking Access Control Policies: A Case Study using Google Cloud IAM. Authoring access control policies is challenging and prone to misconfigurations.",
+  "source": "arXiv (2023) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2303.16688",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ }
+]

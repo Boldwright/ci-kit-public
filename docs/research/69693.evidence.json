@@ -1,0 +1,158 @@
+[
+ {
+  "claim": "OpenTelemetry semantic conventions organize metrics for HTTP, RPC, databases, FaaS, systems, hardware, processes, and runtimes. They require duration measurements to use seconds and advise that units generally belong in metric metadata rather than metric names.[9]",
+  "source": "OpenTelemetry Metrics Semantic Conventions",
+  "url": "https://opentelemetry.opendocs.io/docs/specs/semconv/general/metrics/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Azure's VM reference lists Percentage CPU as an automatically collected platform metric with percent units and one-minute availability, and Available Memory Bytes as a platform metric with byte units and one-minute availability.[1][5]",
+  "source": "Microsoft Learn - Monitoring data reference for Azure Virtual Machines",
+  "url": "https://learn.microsoft.com/en-us/Azure/virtual-machines/monitor-vm-reference",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Azure distinguishes host/platform metrics from guest-OS metrics: host metrics are automatically sent to Azure Monitor Metrics, while guest CPU and memory require collection through an agent such as Azure Monitor Agent.[3][4]",
+  "source": "Microsoft Learn - Monitor virtual machines with Azure Monitor: Collect data",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/vm/monitor-virtual-machine-data-collection",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Azure VM and VM Scale Set resources emit basic host-level metrics by default; diagnostic collection can add guest-OS performance counters, including processor time, memory percentage or available bytes, and process counts.[8]",
+  "source": "Microsoft Learn - Azure Monitor autoscaling common metrics",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/autoscale/autoscale-common-metrics",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Azure documentation identifies host CPU, network, and disk as key platform metrics but explicitly notes that guest-OS memory counters are not included in the host view.[10]",
+  "source": "Microsoft Learn - Analyze virtual machines with Azure Monitor",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/vm/monitor-virtual-machine-analyze",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved empirical literature includes an OpenTelemetry Demo telemetry study using anomaly analysis and visualization, but the available material does not establish comparative detection or diagnosis performance against logs alone or traces alone.[11][12]",
+  "source": "ACM/peer-reviewed and arXiv OpenTelemetry-related studies",
+  "url": "https://acnsci.org/journal/index.php/jec/article/download/728/734",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The retrieved sources do not provide a verified current figure for startup time, request rate, latency histogram values, error rate, database pool usage, queue depth, batch-job duration, or outcome-counter counts at the requested geography and period.",
+  "source": "Source set retrieved for this question",
+  "url": "https://www.learn.microsoft.com/en-us/azure/azure-monitor/platform/metrics-supported",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Predictive Failure Detection and Scalable Enterprise Data Management through Intelligent Cloud Infrastructure Observability.",
+  "source": "IJETEMR (2024)",
+  "url": "https://doi.org/10.15662/ijetemr.2024.0904004",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Enhancing Site Reliability Engineering (SRE) Observability: A Comprehensive Approach.",
+  "source": "SJET (2025)",
+  "url": "https://doi.org/10.36347/sjet.2025.v13i01.008",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Predictive Reliability Engineering for IoT Devices Using Deep Learning-Driven Telemetry Analytics.",
+  "source": "AIJCST (2024)",
+  "url": "https://doi.org/10.63282/3117-5481/aijcst-v6i6p105",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Temporal Alignment of Heterogeneous Observability Signals for Intelligent Failure Prediction in Distributed Systems.",
+  "source": "Computer Science Bulletin (2026)",
+  "url": "https://doi.org/10.71465/csb215",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Machine Learning-Enabled Self-Healing Data Pipelines.",
+  "source": "AIJCST (2024)",
+  "url": "https://doi.org/10.63282/3117-5481/aijcst-v6i6p110",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Deploying AI-Augmented Infrastructure Observability Pipelines for Predictive Fault Detection Using Logs, Metrics, and Traces.",
+  "source": "ETJ (2025)",
+  "url": "https://doi.org/10.47191/etj/v10i08.46",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Observability-Driven DevOps for Distributed Systems Using Tracing and AI-Ops Based Anomaly Detection.",
+  "source": "ICSFT (2026)",
+  "url": "https://doi.org/10.1109/ICSFT66733.2026.11507063",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "From Observability to Understanding: Automated Incident Triage Using LLM Reasoning Over Logs, Metrics, and Traces.",
+  "source": "IJEETR (2023)",
+  "url": "https://doi.org/10.15662/ijeetr.2023.0505009",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The SRE Playbook: Multi-Cloud Observability, Security, and Automation.",
+  "source": "JAICC (2023)",
+  "url": "https://doi.org/10.47363/jaicc/2023(2)e136",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Future of SRE and Observability: Leveraging AI, Automation, and Culture for Resilience.",
+  "source": "ESISCS (2023)",
+  "url": "https://doi.org/10.58812/esiscs.v1i01.434",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Observability-Driven SRE Practices for Proactive Database Reliability and Rapid Incident Response.",
+  "source": "IJRITCC (2019)",
+  "url": "https://doi.org/10.17762/ijritcc.v7i8.11710",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Reframing Reliability and Observability in Legacy-to-Cloud Transitions.",
+  "source": "EIJMR (2025)",
+  "url": "https://openalex.org/W7215552485",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Metrics that Matter: Evolving Observability Practices for Scalable Infrastructure.",
+  "source": "IJAIBDCMS (2022)",
+  "url": "https://doi.org/10.63282/3050-9416.ijaibdcms-v3i3p107",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Observability: anomaly detection at scale with prometheus.",
+  "source": "IJCESEN (2025)",
+  "url": "https://doi.org/10.22399/ijcesen.4576",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Metrics, Logs, and Traces: A Unified Approach to Observability in Microservices.",
+  "source": "JAIMLD (2022)",
+  "url": "https://doi.org/10.51219/jaimld/pradeep-bhosale/458",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Informed and Assessable Observability Design Decisions in Cloud-native Microservice Applications.",
+  "source": "no listed venue (2024)",
+  "url": "https://doi.org/10.1109/icsa59870.2024.00015",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Deployment Tracking and Exception Tracking: monitoring design patterns for cloud-native applications.",
+  "source": "no listed venue",
+  "url": "https://doi.org/10.1145/3628034.3628038",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Too Many Cooks: Assessing the Need for Multi-Source Data in Microservice Failure Diagnosis.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.1109/issre66568.2025.00014",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Data Fusion of Observability Signals to Detect Anomalies and Failures in Microservices.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.48545/advance2025-fullpapers-3_2",
+  "confidence": "MEDIUM"
+ }
+]

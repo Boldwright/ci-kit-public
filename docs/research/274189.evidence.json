@@ -1,0 +1,86 @@
+[
+ {
+  "claim": "GitHub documents concurrency groups as a way to limit workflow or job execution. With cancel-in-progress:true, a newer run cancels an older running run in the same group; by default, a pending run is replaced by a newer pending run. This supports canceling superseded pull-request validation, but can be unsafe for deployments, releases, or checks whose side effects must complete.",
+  "source": "GitHub Docs - Control the concurrency of workflows and jobs",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+  "confidence": "HIGH",
+  "relevance": "Direct official guidance for reducing wasted CI compute and stale PR latency; it does not quantify savings or establish that cancellation is safe for every workflow.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 1
+ },
+ {
+  "claim": "GitHub requires workflows used by a merge queue to handle the merge_group event. GitHub also exposes a build-concurrency setting that throttles the number of merge_group builds dispatched concurrently, from 1 to 100.",
+  "source": "GitHub Docs - Managing Merge Queue",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+  "confidence": "HIGH",
+  "relevance": "Directly supports designing a queue-aware pipeline and controlling runner demand; the documentation does not compare serial and batched queue throughput or latency.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 2
+ },
+ {
+  "claim": "An empirical study analyzed 8.8 billion test executions from four industry-scale projects over two-month periods and found undetected flaky failures represented 9.8%\u201316.3% of failed pipeline runs. The study notes post-merge runs may batch multiple commits to manage resources.",
+  "source": "Technical University of Munich - An Empirical Study of Detected and Undetected Flaky Test Failures in Real-World CI Pipelines",
+  "url": "https://mediatum.ub.tum.de/doc/1862458/lln0eewy8ph5r7wdguaqanz31.pdf",
+  "confidence": "HIGH",
+  "relevance": "Strong empirical evidence that false failures and missed flaky failures materially affect rerun cost and queue behavior, although the study is not specific to self-hosted ephemeral runners or GitHub Actions.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 3
+ },
+ {
+  "claim": "A practitioner simulation comparing merge-queue batch sizes of 1, 4, 8, and 16 reports that batching can reduce CI cost by running fewer jobs, while failed batches require bisection and retesting that can increase latency and total cost. The source reports lower peak concurrency with larger batches under low logical-conflict conditions.",
+  "source": "Trunk - Fine-tuning merge queues to handle an increase in PRs from AI agents",
+  "url": "https://trunk.io/blog/merge-fast-or-merge-cheap-fine-tuning-merge-queues-to-handle-an-increase-in-prs-f",
+  "confidence": "MEDIUM",
+  "relevance": "Relevant practitioner evidence against unconditional advice to serialize or maximize batching; it is simulation-based, not a peer-reviewed production measurement, and its assumptions may not match a homemade one-at-a-time queue.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 4
+ },
+ {
+  "claim": "GitHub's path-based filtering documentation and examples support conditional execution based on changed files, including merge-queue workflows. Separating metadata-only validation from code-dependent tests is therefore technically feasible, but GitHub's official documentation does not provide an empirical estimate of compute or latency savings for that decomposition.",
+  "source": "GitHub Docs and Paths Changes Filter project documentation",
+  "url": "https://github.com/marketplace/actions/paths-changes-filter",
+  "confidence": "MEDIUM",
+  "relevance": "Supports event/path filtering as an implementation practice while highlighting the absence of authoritative quantitative evidence; the cited marketplace action is third-party and warns that filename outputs can be attacker-influenced on pull requests.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 5
+ },
+ {
+  "claim": "The available evidence supports treating reruns and post-merge validation as tradeoffs rather than universally beneficial. Flaky failures can make reruns necessary for diagnosis, while rerunning a full suite on an identical already-tested tree has no demonstrated incremental defect-detection benefit in the retrieved sources.",
+  "source": "Technical University of Munich - An Empirical Study of Detected and Undetected Flaky Test Failures in Real-World CI Pipelines; GitHub Docs - Managing Merge Queue",
+  "url": "https://mediatum.ub.tum.de/doc/1862458/lln0eewy8ph5r7wdguaqanz31.pdf",
+  "confidence": "LOW",
+  "relevance": "The first part is empirically supported, but the specific counterfactual about an identical PR head and post-merge main rerun was not directly studied in the retrieved material.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 6
+ }
+]

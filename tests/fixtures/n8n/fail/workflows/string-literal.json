@@ -1,0 +1,30 @@
+{
+  "id": "fixtureA}}insidea",
+  "name": "A }} inside a string literal",
+  "meta": {
+    "fixture": "Synthetic: a }} inside a string literal before the expression's end."
+  },
+  "nodes": [
+    {
+      "name": "Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "text",
+              "value": "={{ \"use }} to close\" + $json.x }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {}
+}

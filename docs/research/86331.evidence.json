@@ -1,0 +1,50 @@
+[
+ {
+  "claim": "In a controlled benchmark of one HTML fixture containing 30 seeded WCAG 2.2 defects, axe-core detected 16, Lighthouse detected 15, and 17% of defects were undetected by every tested tool. The study also reports that 40%–63% of seeded defects were detected depending on the tool, but it was not peer-reviewed and used a single page.",
+  "source": "Accessibility Testing Tools Benchmark 2026",
+  "url": "https://accessibility.build/research/accessibility-testing-tools-benchmark",
+  "confidence": "LOW",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2026 report-derived benchmark covering 250 page–criterion records from expert audits across 11 scholarly platforms found axe-core recall of 36% and precision of 90%; reference workers achieved 86% recall. The benchmark therefore indicates that axe findings are relatively precise but incomplete.",
+  "source": "Agentic Web Accessibility Auditing: A Criterion-Specific Evaluation",
+  "url": "https://arxiv.org/html/2609.09379v2",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A systematic mapping of 38 studies found substantial limitations in automated accessibility evaluation and compared automated assessment with expert inspection and testing involving disabled users.",
+  "source": "A Systematic Mapping of Accessibility Problems Encountered on Websites and Mobile Apps",
+  "url": "https://sol.sbc.org.br/journals/index.php/jis/article/download/1778/1848",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A controlled comparison of WAVE and Lighthouse reported deterministic results, overlap for missing alternative text, labels, and contrast, but low agreement for keyboard operation, focus order, and landmark structure; it concluded that no single tool provided complete WCAG 2.1 coverage.",
+  "source": "Analyzing Accessibility Issue Detection Differences Between Automated Web Accessibility Testing Tools",
+  "url": "https://openriver.winona.edu/rca/2026/schedule/70/",
+  "confidence": "LOW",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The official Google Cloud Terraform documentation says that terraform plan evaluates configuration and generates an execution plan, while separate Google documentation describes Terraform-based provisioning of Cloud Storage buckets and uploaded objects.",
+  "source": "Google Cloud Documentation — Terraform on Google Cloud; Provision Cloud Storage resources with Terraform",
+  "url": "https://docs.cloud.google.com/docs/terraform",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Terraform documentation states that ephemeral resources are available in Terraform 1.10 and later, providing an official mechanism relevant to temporary test environments.",
+  "source": "Terraform Registry — Use ephemeral resources in the Google Cloud provider",
+  "url": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/guides/using_ephemeral_resources",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ }
+]

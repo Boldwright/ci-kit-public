@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><testsuites>
+  <testsuite name="tests/platform.tftest.hcl" tests="10" skipped="0" failures="0" errors="0">
+    <testcase name="http_redirects_to_https" classname="tests/platform.tftest.hcl" time="0.100759904" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="http_redirect_names_each_host" classname="tests/platform.tftest.hcl" time="0.091002208" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="https_listener_and_tls" classname="tests/platform.tftest.hcl" time="0.072356928" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="certificates_per_host_and_site" classname="tests/platform.tftest.hcl" time="0.067032732" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="proxied_site_goes_to_origin" classname="tests/platform.tftest.hcl" time="0.073896345" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="bucket_site_goes_to_placeholder" classname="tests/platform.tftest.hcl" time="0.076913483" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="placeholder_is_private_and_cached" classname="tests/platform.tftest.hcl" time="0.074586693" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="placeholder_read_grant_when_allowed" classname="tests/platform.tftest.hcl" time="0.067210705" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="rejects_origin_with_scheme" classname="tests/platform.tftest.hcl" time="0.035127268" timestamp="2026-10-28T22:10:56Z"></testcase>
+    <testcase name="rejects_bad_site_id" classname="tests/platform.tftest.hcl" time="0.030686507" timestamp="2026-10-28T22:10:56Z"></testcase>
+  </testsuite>
+  <testsuite name="tests/tfvars.tftest.hcl" tests="1" skipped="0" failures="0" errors="0">
+    <testcase name="syn_site_proxies_framer_staging_only" classname="tests/tfvars.tftest.hcl" time="0.101327332" timestamp="2026-10-28T22:10:56Z"></testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,32 @@
+[
+ {
+  "claim": "Across 10 open-source projects, CI acceleration produced 2,237 gap mutants (0.11%-23.50% of studied mutants); 69% survived for deterministic reasons in six fault patterns.",
+  "source": "ACM Digital Library - A Mutation-Guided Assessment of Acceleration Approaches for Continuous Integration",
+  "url": "https://dl.acm.org/doi/10.1145/3643991.3644914",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "72% of 75 mutation-testing studies used mutant count as a cost surrogate; across 10 programs, sampled-mutant percentages differed from true execution time by 19%-91%, averaging 44%.",
+  "source": "ACM Digital Library - Cost measures matter for mutation testing study validity",
+  "url": "https://dl.acm.org/doi/10.1145/3368089.3409742",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Practitioner case study: runtime-aware sharding at Pinterest reduced the slowest shard runtime by about 55%; not a controlled experiment.",
+  "source": "InfoQ",
+  "url": "https://www.infoq.com/news/2025/12/pinterest-ci-build-reduction/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "GitHub documents a 72-hour maximum workflow-run duration and a 24-hour maximum queue time for self-hosted jobs; these are platform limits, not evidence that a job timeout detects stalled work.",
+  "source": "GitHub Docs - About self-hosted runners",
+  "url": "https://docs.github.com/en/enterprise-server@2.22/actions/hosting-your-own-runners/about-self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Self-hosted runners are not billed by GitHub; their infrastructure and maintenance are the user's responsibility.",
+  "source": "GitHub Docs - GitHub Actions billing",
+  "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+  "confidence": "HIGH"
+ }
+]

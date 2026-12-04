@@ -1,0 +1,140 @@
+[
+ {
+  "claim": "The generate-jitconfig REST endpoint requires a labels array containing the labels to add to the runner; the documented constraint is at least 1 and at most 100 labels. GitHub's example explicitly supplies self-hosted, X64, macOS, and no-gpu.",
+  "source": "GitHub Docs — REST API endpoints for self-hosted runners",
+  "url": "https://docs.github.com/en/rest/actions/self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub documents self-hosted as a default label when setting up a self-hosted runner, and says the --no-default-labels flag prevents that label from being applied.",
+  "source": "GitHub Docs — Choosing the runner for a job",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub's documented generate-jitconfig request example includes self-hosted, X64, and macOS in the labels array rather than showing those labels being inferred automatically.",
+  "source": "GitHub Docs — REST API endpoints for self-hosted runners",
+  "url": "https://docs.github.com/en/rest/actions/self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "For runs-on expressed as an array of labels, a job is eligible only when a runner matches all specified values. GitHub's example requires self-hosted, linux, x64, and gpu, so the documented required matching-label count is the number of labels in the array; the example count is 4.",
+  "source": "GitHub Docs — Choosing the runner for a job",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub documents that jobs can target runners by labels, runner groups, or both; when both are used, the runner must satisfy both the group and label requirements.",
+  "source": "GitHub Docs — Workflow syntax for GitHub Actions; Running jobs on larger runners",
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "SHCRGuard: Security risk analysis of self-hosted CI/CD runners in GitHub Actions",
+  "source": "Journal of Systems and Software (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1016/j.jss.2026.113018",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Migration of Jenkins Pipeline to GitHub Actions.",
+  "source": "International Journal For Multidisciplinary Research (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.36948/ijfmr.2023.v05i06.8905",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Sher: A Secure Broker for DevSecOps and CI/CD Workflows.",
+  "source": "Journal of Software Engineering and Applications (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.4236/jsea.2024.175018",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Software engineering to sustain a high-performance computing scientific application: QMCPACK.",
+  "source": "arXiv.org (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.5281/zenodo.10420938",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Pozawarszawska konspiracja więzienna na terenach okupowanych przez Niemców 1939-1945. (off-topic retrieval)",
+  "source": "Archives of Criminology (1998) via Semantic Scholar",
+  "url": "https://doi.org/10.7420/ak1997-1998e",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "FLOWSTEP: A Framework for Learning to Predict GitHub Actions Workflow STEPs.",
+  "source": "arXiv (Cornell University) (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2610.35650",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Cloud-Driven CI/CD Automation Model Using Jenkins, GitHub Actions, and Infrastructure-as-Code Tools.",
+  "source": "International Journal of Multidisciplinary Research and Growth Evaluation (2022) via OpenAlex",
+  "url": "https://doi.org/10.54660/.ijmrge.2022.3.6.935-948",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Creating Automated Microsoft Bicep Application Infrastructure from GitHub in the Azure Cloud.",
+  "source": "Future Internet (2025) via OpenAlex",
+  "url": "https://doi.org/10.3390/fi17080359",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Improving Proficiency and Efficiency of Android GUI Agents via Self-Generating Tool Actions.",
+  "source": "arXiv (Cornell University) (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2609.06792",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Quantified Self for Developers.",
+  "source": "RCAAP Project by FCT (2017) via OpenAlex",
+  "url": "https://doi.org/10.34626/djda-8g58",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Testing GitHub projects on custom resources using unprivileged Kubernetes runners.",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.1145/3569951.3597586",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Deploying Self-Hosted Runners on Almost Any Platform.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.18334079",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A comparative study of GitHub-hosted, self-hosted, and Kubernetes-based GitHub Runners for web applications GitHub Actions workflows.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "http://theseus.fi/handle/10024/882579",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Scaling Molecular Software Testing with Self-Hosted GitHub Actions Runners.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.13988223",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Vitis CI/CD & Containerization.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.2172/3019256",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Why We Built Our Own Self-hosted GitHub Actions Runner Tool.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.18334151",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Scalable Continuous Integration using Remote Execution.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.1109/icstw60967.2024.00030",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Self-hosted runners. Various resources to set up GitHub Actions on self-hosted hardware.",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.3904265",
+  "confidence": "MEDIUM"
+ }
+]

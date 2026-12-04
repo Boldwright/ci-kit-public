@@ -1,0 +1,12 @@
+# Synthetic fixture, never run by GitHub (it is not at a repository root): tells the performance check's runtime
+# detection that this stand-in repo runs something on its own.
+name: nightly
+on:
+  schedule:
+    - cron: "0 3 * * *"
+permissions: {}
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: python app.py

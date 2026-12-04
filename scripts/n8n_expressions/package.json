@@ -1,0 +1,12 @@
+{
+  "name": "ci-kit-n8n-expressions",
+  "private": true,
+  "description": "n8n's own expression parser (@n8n/tournament 1.7.1, the version n8n-workflow 2.31.3 in production n8n 2.31.5 uses), for scripts/check_n8n_expressions.py",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@n8n/tournament": "1.7.1",
+    "ast-types": "0.16.1",
+    "esprima-next": "5.8.4",
+    "recast": "0.22.0"
+  }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "n": 1,
+  "claim": "GitHub merge queues validate a pull request after combining it with the latest target branch and pull requests ahead of it in the queue; GitHub describes the ordering as first-in, first-out and uses temporary branches for validation.",
+  "source": "GitHub Docs - Managing a merge queue",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+  "confidence": "HIGH"
+ },
+ {
+  "n": 2,
+  "claim": "Required GitHub Actions checks must also trigger on the merge_group event when a repository uses a merge queue; otherwise the required status check is not reported and the merge fails.",
+  "source": "GitHub Docs - Managing a merge queue",
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+  "confidence": "HIGH"
+ },
+ {
+  "n": 3,
+  "claim": "For self-hosted runners, GitHub assigns a job to an online idle runner matching its labels and groups; if none is available, the job remains queued until a runner comes online. A job that remains queued for more than 24 hours fails, and an assignment not picked up within 60 seconds is re-queued.",
+  "source": "GitHub Docs - Self-hosted runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "n": 4,
+  "claim": "GitHub selects self-hosted runners by matching all specified labels and group constraints in runs-on.",
+  "source": "GitHub Docs - Choosing the runner for a job",
+  "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job",
+  "confidence": "HIGH"
+ },
+ {
+  "n": 5,
+  "claim": "A study analyzing 162,653 pull requests from 87 GitHub projects reported that Travis CI can shorten the time to deliver merged pull requests, while noting possible trade-offs involving quality and reviewer or maintainer workload.",
+  "source": "The Impact of a Continuous Integration Service on the Delivery Time of Merged Pull Requests",
+  "url": "https://arxiv.org/pdf/2305.16365.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "n": 6,
+  "claim": "A peer-reviewed conceptual replication reported that an earlier repository-mining study found only about half of examined open-source projects delivered pull requests faster after adopting CI, with small effect sizes; it also identified methodological concerns, including insufficient control for normal changes in PR delivery time.",
+  "source": "PeerJ - Studying the impact of CI on pull request delivery time in open source projects, a conceptual replication",
+  "url": "https://peerj.com/articles/cs-245",
+  "confidence": "HIGH"
+ },
+ {
+  "n": 7,
+  "claim": "A systematic review of 97 build-optimization studies published from 2006 through 2024 covers techniques intended to improve CI build efficiency, but the retrieved material does not expose verified dimension-specific effect sizes for merge queues, changelog fragments, mutation testing, or documentation gates.",
+  "source": "Build Optimization: A Systematic Literature Review",
+  "url": "http://arxiv.org/pdf/2501.11940.pdf",
+  "confidence": "LOW"
+ },
+ {
+  "n": 8,
+  "claim": "An empirical report on Uber's SubmitQueue across major Go, iOS, and Android monorepositories reported approximately 53% lower CI resource usage, 44% lower CPU usage, and 37% lower P95 waiting times.",
+  "source": "CI at Scale: Lean, Green, and Fast",
+  "url": "https://arxiv.org/pdf/2501.03440.pdf",
+  "confidence": "MEDIUM"
+ }
+]

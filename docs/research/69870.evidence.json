@@ -1,0 +1,182 @@
+[
+ {
+  "claim": "GitHub rounds each job's consumed minutes, including partial minutes, up to the next whole minute. This makes many short jobs potentially more expensive in billed minutes than one equivalent consolidated job.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "For private repositories, standard GitHub-hosted runner usage is billed against included compute minutes and then charged at the applicable rate. GitHub's example prices standard Linux at $0.006 per minute and Windows at $0.010 per minute after included usage.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved GitHub billing material states that standard GitHub-hosted runner usage in public repositories and self-hosted runner usage are free of GitHub Actions usage charges.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub's 2026 pricing table lists x64 larger-runner rates including Linux 4-core at $0.012/minute, Linux 8-core at $0.022/minute, Linux 16-core at $0.042/minute, Windows 8-core at $0.042/minute, and Windows 16-core at $0.082/minute.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub's 2026 table lists Arm larger-runner rates including Linux 2-core at $0.005/minute, Linux 4-core at $0.008/minute, and Linux 8-core at $0.014/minute.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub states that larger runners are billed only for the time workflows execute on them and that creating an unused larger runner has no associated charge.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub's retrieved billing documentation says usage metrics do not apply minute multipliers to the displayed metrics, so reported minutes may not equal billable-equivalent minutes when OS or runner multipliers apply.",
+  "source": "GitHub Docs",
+  "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A practitioner pricing summary reports monthly included minutes of 2,000 for Free, 3,000 for Pro and Team, and 50,000 for Enterprise Cloud.",
+  "source": "Nx",
+  "url": "https://nx.dev/docs/kb/github-actions-pricing",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved official material does not provide measured savings figures for concurrency groups with cancel-in-progress, path filters, job-level conditions, dependency caching, Docker layer caching, affected-only test selection, matrix pruning, timeouts, merge queues, reusable-workflow invocation overhead, service-container startup, or GitHub-hosted versus self-hosted runners.",
+  "source": "GitHub Docs and retrieved search results",
+  "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved results contain no peer-reviewed or controlled empirical CI study with sample size and design that quantifies billed-minute reductions for the requested GitHub Actions practices.",
+  "source": "Retrieved search results",
+  "url": "https://docs.github.com/en/enterprise-server@3.22/billing/reference/actions-runner-pricing",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Practicing Continuous Integration Continuous Delivery on AWS.",
+  "source": "IJLTEMAS (2025)",
+  "url": "https://doi.org/10.51583/ijltemas.2025.1413sp006",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Mern Stack and AWS Optimization of Left CI / CD Pipeline using Docker.",
+  "source": "ICCR (2025)",
+  "url": "https://doi.org/10.1109/ICCR67387.2025.11291839",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Performance Optimization of CI/CD Pipelines through Redundant Operation Elimination.",
+  "source": "Computational and Applied Science (2026)",
+  "url": "https://doi.org/10.68218/9vdq4332",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Adaptive CI/CD Automation Framework for Containerized Enterprise Applications Using Jenkins and Kubernetes.",
+  "source": "IJISRT (2026)",
+  "url": "https://doi.org/10.38124/ijisrt/26jun363",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Autonomous ETL Pipelines: Using Generative AI to Design, Validate, and Deploy Dataflows.",
+  "source": "IJAIDSML (2025)",
+  "url": "https://doi.org/10.63282/3050-9262.ijaidsml-v6i4p128",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "CONTINUOUS INTEGRATION PIPELINE WITH JENKINS.",
+  "source": "Jurnal Pilar Nusa Mandiri (2025)",
+  "url": "https://doi.org/10.33480/pilar.v21i1.6062",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Practical Pipeline-Aware Regression Test Optimization for Continuous Integration. Massive, multi-language, monolithic repositories form the backbone of many modern, complex software systems.",
+  "source": "ICST (2025)",
+  "url": "https://doi.org/10.1109/ICST62969.2025.10989002",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Enhancing DevOps Efficiency through AI-Driven Predictive Models for Continuous Integration and Deployment Pipelines.",
+  "source": "IJRPR (2025)",
+  "url": "https://doi.org/10.55248/gengpi.6.0125.0229",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Optimizing continuous integration and continuous deployment pipelines with machine learning: Enhancing performance and predicting failures.",
+  "source": "Advances in Science and Technology Research Journal (2025)",
+  "url": "https://doi.org/10.12913/22998624/197406",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "End-to-end time optimization of software build pipelines.",
+  "source": "OpenAlex (2025)",
+  "url": "https://openalex.org/W7199467346",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Failure Injection and Resilience Evaluation in Continuous Integration Pipelines",
+  "source": "SSRN (2026)",
+  "url": "https://doi.org/10.2139/ssrn.6519920",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "AI-Enabled Continuous Integration And Deployment Pipelines.",
+  "source": "Zenodo (2025)",
+  "url": "https://doi.org/10.5281/zenodo.19417780",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Mobile CI/CD Optimization: An Automated and Optimized Continuous Integration and Deployment Pipeline for Android Applications with Intelligent Failure Recovery",
+  "source": "SSRN (2026)",
+  "url": "https://doi.org/10.2139/ssrn.6853479",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Intelligent CICD Pipeline Optimization Using Machine Learning for Reliable and Continuous Software Delivery.",
+  "source": "IJSREM (2024)",
+  "url": "https://doi.org/10.55041/ijsrem38426",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Build Optimization: A Systematic Literature Review.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.1145/3757912",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Accelerating Continuous Integration by Caching Environments and Inferring Dependencies.",
+  "source": "no listed venue (2020)",
+  "url": "https://doi.org/10.1109/tse.2020.3048335",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Towards Build Optimization Using Digital Twins.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.1145/3727582.3728684",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Studying the Interplay Between the Durations and Breakages of Continuous Integration Builds.",
+  "source": "no listed venue (2023)",
+  "url": "https://doi.org/10.1109/tse.2022.3222160",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Does using Bazel help speed up continuous integration builds?",
+  "source": "no listed venue (2024)",
+  "url": "https://doi.org/10.1007/s10664-024-10497-x",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "CI at Scale: Lean, Green, and Fast.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.1109/icse-seip66354.2025.00044",
+  "confidence": "MEDIUM"
+ }
+]

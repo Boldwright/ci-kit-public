@@ -1,0 +1,8 @@
+# ci-kit ships CI checks only: nothing here runs as a service, so there are no traces, metrics or logs
+# to emit. The checker still fails if a database or LLM client, or a page, appears in this repo.
+[repo]
+name = "ci-kit"
+has_database = false
+calls_llm = false
+serves_pages = false
+no_runtime_reason = "ci-kit contains only CI scripts and a reusable workflow that run inside GitHub Actions jobs of other repositories"

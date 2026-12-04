@@ -1,0 +1,44 @@
+[
+ {
+  "name": "projects/example-project/alertPolicies/1001",
+  "displayName": "api: fast error budget burn",
+  "enabled": true,
+  "combiner": "AND"
+ },
+ {
+  "name": "projects/example-project/alertPolicies/1002",
+  "displayName": "api: slow error budget burn",
+  "enabled": true,
+  "combiner": "AND"
+ },
+ {
+  "name": "projects/example-project/alertPolicies/1003",
+  "displayName": "nightly: fast error budget burn",
+  "enabled": true,
+  "combiner": "AND"
+ },
+ {
+  "name": "projects/example-project/alertPolicies/1004",
+  "displayName": "nightly: slow error budget burn",
+  "enabled": true,
+  "combiner": "AND"
+ },
+ {
+  "name": "projects/example-project/alertPolicies/1005",
+  "displayName": "nightly: failed, slow, stuck or starved",
+  "enabled": true,
+  "combiner": "OR"
+ },
+ {
+  "name": "projects/example-project/alertPolicies/1006",
+  "displayName": "api: cpu",
+  "enabled": true,
+  "combiner": "OR"
+ },
+ {
+  "name": "projects/example-project/alertPolicies/1007",
+  "displayName": "example-project: log ingestion above 5 GiB a day",
+  "enabled": true,
+  "combiner": "OR"
+ }
+]

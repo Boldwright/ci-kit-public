@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""pre-push: run the tests a push touches, on the commit being pushed, before it reaches the slow CI queue.
+
+Why (ci-kit #129, 2026-11-25): a ci-kit pull request run spends about 7 minutes running jobs and up to 2 hours waiting
+for bw-gcp runners, so a failure CI finds costs hours. This hook finds most of them in under a minute on the laptop.
+It is advisory: `git push --no-verify` skips it, and merge-gate stays the only proof (Research Gate 243407: git
+documents pre-push as bypassable, and no study measures this design, so CI keeps authority and the hook logs its own
+timing so its worth can be measured).
+
+What it runs, for each pushed commit (never the working tree, so unstaged edits cannot pass a push):
+  * the commit is checked out into a throwaway worktree;
+  * changed files are read against the merge base with origin/main;
+  * a changed test file runs itself, a changed script runs every test that names it, and a change to a shared file
+    (conftest.py, requirements*.txt, pyproject.toml, action.yml, workflows) or a script no test names runs the whole
+    suite; Markdown and docs/ with no test naming them run nothing.
+
+Receipts: a passing run is recorded under .git/ci-kit-pre-push/, keyed by sha256 of the commit's git tree hash, the
+Python version and the installed packages (`pip freeze`). The tree hash covers every tracked file, so an amended or
+rebased commit with identical content is a hit, and a changed dependency or interpreter is a miss (Research Gate 243407:
+a cache keyed on the tree alone goes stale when the toolchain changes). Every push appends one line to log.jsonl
+there: commit, scope, cache hit, result and seconds.
+
+Enable once per clone:  git config core.hooksPath .githooks
+Run by hand:            tools/pre-push --commit HEAD
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ZERO = "0" * 40
+SHARED = re.compile(r"(^|/)(conftest\.py|requirements[^/]*\.txt|pyproject\.toml|setup\.cfg|pytest\.ini|action\.yml)$"
+                    r"|^\.github/workflows/")
+PROSE = re.compile(r"\.md$|^docs/")
+TEST = re.compile(r"^tests/test_[^/]+\.py$")
+FULL = "full"
+
+
+def git(*args: str, cwd: str | None = None) -> str:
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()  # nosec B603 B607
+
+
+def select_tests(changed: list[str], test_sources: dict[str, str]) -> list[str] | str:
+    """The tests a change needs: FULL, or a sorted list of test files (empty when only prose changed).
+    test_sources maps each tests/test_*.py path to its text, so selection needs no checkout."""
+    picked: set[str] = set()
+    for path in changed:
+        if SHARED.search(path):
+            return FULL
+        if TEST.match(path):
+            if path in test_sources:
+                picked.add(path)
+            continue
+        stem = pathlib.PurePosixPath(path).stem
+        name = pathlib.PurePosixPath(path).name
+        naming = {t for t, src in test_sources.items() if re.search(rf"\b{re.escape(stem)}\b", src) or name in src}
+        if naming:
+            picked |= naming
+        elif not PROSE.search(path):
+            return FULL   # code no test names: only the whole suite can say it broke nothing
+    return sorted(picked)
+
+
+def env_fingerprint() -> str:
+    """Python version and installed packages: a receipt from another toolchain is not proof for this one."""
+    freeze = subprocess.run([sys.executable, "-m", "pip", "freeze", "--all"], capture_output=True, text=True).stdout  # nosec B603
+    return hashlib.sha256((sys.version + "\n" + freeze).encode()).hexdigest()
+
+
+def receipt_key(tree: str, env: str) -> str:
+    return hashlib.sha256(f"{tree}\n{env}".encode()).hexdigest()
+
+
+def covered(receipt: dict | None, scope: list[str] | str) -> bool:
+    """A passing receipt covers this push when it ran the whole suite or every test this push needs."""
+    if not receipt or receipt.get("result") != "pass":
+        return False
+    ran = receipt.get("scope")
+    return ran == FULL or (scope != FULL and set(scope) <= set(ran or []))
+
+
+def run_tests(worktree: str, scope: list[str] | str) -> int:
+    args = ["tests"] if scope == FULL else list(scope)
+    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *args], cwd=worktree).returncode  # nosec B603
+
+
+def check_commit(repo: str, sha: str, base_ref: str, store: pathlib.Path, env: str, runner=run_tests) -> tuple[bool, dict]:
+    tree = git("rev-parse", f"{sha}^{{tree}}", cwd=repo)
+    base = git("merge-base", base_ref, sha, cwd=repo)
+    changed = [p for p in git("diff", "--name-only", base, sha, cwd=repo).splitlines() if p]
+    names = [n for n in git("ls-tree", "--name-only", sha, "tests/", cwd=repo).splitlines() if TEST.match(n)]
+    sources = {n: git("show", f"{sha}:{n}", cwd=repo) for n in names}
+    scope = select_tests(changed, sources)
+    key = receipt_key(tree, env)
+    path = store / f"{key}.json"
+    try:
+        receipt = json.loads(path.read_text())
+    except (OSError, ValueError):
+        receipt = None
+    entry = {"commit": sha[:12], "tree": tree[:12], "changed": len(changed),
+             "scope": scope if scope == FULL else len(scope), "cache_hit": False}
+    if scope != FULL and not scope:
+        entry.update(result="pass", seconds=0.0, note="prose only")
+        return True, entry
+    if covered(receipt, scope):
+        entry.update(cache_hit=True, result="pass", seconds=0.0)
+        return True, entry
+    start = time.monotonic()
+    worktree = tempfile.mkdtemp(prefix="ci-kit-pre-push-")
+    try:
+        git("worktree", "add", "--detach", "--force", worktree, sha, cwd=repo)
+        rc = runner(worktree, scope)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", worktree], cwd=repo, capture_output=True)  # nosec B603 B607
+        shutil.rmtree(worktree, ignore_errors=True)
+    entry.update(result="pass" if rc == 0 else "fail", seconds=round(time.monotonic() - start, 1))
+    if rc == 0:
+        store.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"result": "pass", "scope": scope, "tree": tree, "commit": sha}))
+    return rc == 0, entry
+
+
+def pushed_commits(stdin_text: str) -> list[str]:
+    """Commits to check from git's pre-push stdin (`local_ref local_sha remote_ref remote_sha` per line); deletes
+    push nothing and are skipped."""
+    out = []
+    for line in stdin_text.splitlines():
+        parts = line.split()
+        if len(parts) == 4 and parts[1] != ZERO:
+            out.append(parts[1])
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("remote", nargs="?")
+    ap.add_argument("url", nargs="?")
+    ap.add_argument("--commit", action="append", help="check this commit instead of reading git's stdin")
+    ap.add_argument("--base", default=os.environ.get("CI_KIT_PRE_PUSH_BASE", "origin/main"))
+    a = ap.parse_args(argv)
+    repo = git("rev-parse", "--show-toplevel")
+    store = pathlib.Path(git("rev-parse", "--git-common-dir", cwd=repo))
+    store = (store if store.is_absolute() else pathlib.Path(repo) / store) / "ci-kit-pre-push"
+    commits = [git("rev-parse", c, cwd=repo) for c in a.commit] if a.commit else pushed_commits(sys.stdin.read())
+    if not commits:
+        return 0
+    env = env_fingerprint()
+    ok_all = True
+    for sha in commits:
+        ok, entry = check_commit(repo, sha, a.base, store, env)
+        ok_all &= ok
+        store.mkdir(parents=True, exist_ok=True)
+        with open(store / "log.jsonl", "a") as log:
+            log.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **entry}) + "\n")
+        hit = " (receipt)" if entry["cache_hit"] else ""
+        print(f"pre-push: {sha[:7]} {entry['result']}{hit}, scope {entry['scope']}, {entry['seconds']}s", file=sys.stderr)
+    if not ok_all:
+        print("pre-push: blocked. Fix the failing tests, or push with --no-verify; merge-gate still decides.", file=sys.stderr)
+    return 0 if ok_all else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,572 @@
+[
+ {
+  "claim": "A 2022 empirical study evaluated GitHub Copilot using 33 LeetCode questions across four programming languages, producing 132 analyzed solutions; the reported design measures correctness and understandability, not abstention, clarification, hallucination, calibration, or verification-first behavior.",
+  "source": "Is GitHub’s Copilot as Bad as Humans at Introducing Vulnerabilities in Code?",
+  "url": "https://arxiv.org/html/2204.04741v5/",
+  "confidence": "HIGH",
+  "relevance": "Provides a 2022 coding-assistant sample size and shows that contemporaneous evaluation largely measured generated-code outcomes rather than uncertainty behavior.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2022 study assessed Copilot on 164 problems: 91.5% of outputs were valid, while 28.7% were fully correct, 51.2% partially correct, and 20.1% incorrect. The study does not report abstention, clarification-request rate, calibration error, or intervention effects.",
+  "source": "Assessing the quality of GitHub Copilot’s code generation",
+  "url": "https://dl.acm.org/doi/abs/10.1145/3558489.3559072",
+  "confidence": "HIGH",
+  "relevance": "Supplies a directly relevant 2022 task-success/correctness figure, while documenting the absence of the requested uncertainty metrics.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A randomized 2022 GitHub study recruited 95 professional developers to write an HTTP server; Copilot users completed the task at 78% versus 70% without Copilot and finished 55% faster. This is a productivity intervention study, not an abstention or clarification study.",
+  "source": "Research: quantifying GitHub Copilot’s impact on developer productivity and happiness",
+  "url": "https://github.blog/2022-09-07-research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/",
+  "confidence": "HIGH",
+  "relevance": "Offers a 2022 randomized intervention effect and sample size useful for CI/CD design decisions, but does not establish safer behavior under missing information.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2022 controlled study with 21 participants compared Copilot pair programming with human pair-programming roles. Copilot increased lines added but produced code with more subsequent deletions, suggesting higher apparent productivity can coexist with lower code quality.",
+  "source": "Is GitHub Copilot a substitute for human pair-programming?",
+  "url": "https://dl.acm.org/doi/10.1145/3510454.3522684",
+  "confidence": "HIGH",
+  "relevance": "Contradicts the common assumption that more generated code necessarily means better outcomes and supports mandatory tests/review in agentic repositories.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A large Microsoft-led experiment began in September 2022 with 1,746 developers, primarily in the United States; the retrieved material describes randomized Copilot access but does not provide 2022 figures for abstention, clarification, hallucination, calibration, or verification-first behavior.",
+  "source": "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Generative AI",
+  "url": "https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf",
+  "confidence": "MEDIUM",
+  "relevance": "Shows that substantial 2022 field evidence existed, but the available result does not support the requested uncertainty-behavior quantities or a geography-free estimate.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The 2022 evidence retrieved contains no reported abstention rate for LLM-based coding agents, no clarification-request rate, no hallucination rate defined as such, and no ECE or Brier calibration score for the requested period and geography level.",
+  "source": "Multiple 2022 empirical Copilot studies listed above",
+  "url": "https://www.diva-portal.org/smash/get/diva2:1775041/FULLTEXT01.pdf",
+  "confidence": "HIGH",
+  "relevance": "The absence of these measures is itself a design constraint: repository evaluations should instrument them directly rather than infer them from correctness or productivity.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Later empirical work on clarification is outside the requested 2022 period but indicates why direct measurement matters: on HumanEvalComm, more than 60% of code-model responses generated code instead of asking questions on manually introduced ambiguity; an agent approach increased communication rate by 58 percentage points and test pass rate by 7 points.",
+  "source": "HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agents",
+  "url": "https://dl.acm.org/doi/10.1145/3715109",
+  "confidence": "MEDIUM",
+  "relevance": "Period mismatch prevents using these figures as 2022 estimates, but they support adding explicit ambiguity tests and clarification metrics to an AI coding-agent pipeline.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2023 exploratory study evaluated uncertainty estimation across four LLMs and four NLP tasks, plus code generation on two datasets; it reports that uncertainty methods can potentially identify buggy generated programs. The available record does not provide abstention, clarification, success, hallucination, ECE/Brier, intervention-effect, or code-task sample-size figures.",
+  "source": "arXiv - Look Before You Leap: An Exploratory Study of Uncertainty Measurement for Large Language Models",
+  "url": "https://arxiv.org/abs/2307.10236v1",
+  "confidence": "MEDIUM",
+  "relevance": "Supports verification or uncertainty scoring before accepting generated code, but the retrieved evidence is insufficient to quantify agent abstention or clarification behavior.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The 2023 study tested twelve uncertainty-estimation methods and four LLMs, including code generation experiments on two datasets; its stated result is that uncertainty estimation may reveal buggy programs. No numerical calibration or intervention effect is available in the retrieved record.",
+  "source": "arXiv - Look Before You Leap: An Exploratory Study of Uncertainty Measurement for Large Language Models",
+  "url": "https://arxiv.org/abs/2307.10236v1",
+  "confidence": "MEDIUM",
+  "relevance": "Suggests a measurable design direction: use uncertainty signals to trigger tests, retrieval, or human review rather than allowing unverified edits.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "MLAgentBench, a 2023 benchmark of 13 machine-learning experiment tasks, evaluates agents that design approaches, write and execute code, inspect results, and iterate; success requires beating a baseline metric by at least 10%. The retrieved third-party summary reports a 37.5% average success rate for Claude v3 Opus, but that model and result are outside the requested 2023-period evidence and are therefore not usable as a 2023 figure.",
+  "source": "Elamur Research - MLAgentBench — paper by Huang et al. (2023)",
+  "url": "https://research.elamur.ai/free/en/papers/huang-2023-mlagentbench-evaluating-language-agents/",
+  "confidence": "LOW",
+  "relevance": "Shows an empirical benchmark structure relevant to agentic coding—execution, observation, and iteration—but the available quantitative result is temporally mismatched and should not inform a 2023 estimate.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The 2023 paper Can LLMs express their uncertainty? is referenced in later retrieval results, but no primary-page results or quantitative details were retrieved. Consequently, no abstention rate, clarification rate, calibration score, or intervention effect can be reported from it here.",
+  "source": "Search result referencing Xiong et al. (2023)",
+  "url": "https://arxiv.org/html/2611.10063v1",
+  "confidence": "LOW",
+  "relevance": "The topic is directly relevant, but the evidence retrieved is insufficient for repository or CI/CD design decisions.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved 2023 software-engineering literature includes a methodological warning that experiments involving LLMs are affected by numerous interacting factors and require careful interpretation. This supports controlled evaluations with fixed prompts, model versions, repositories, tool permissions, and verification procedures.",
+  "source": "arXiv - Breaking the Silence: the Threats of Using LLMs in Software Engineering",
+  "url": "https://arxiv.org/pdf/2312.08055.pdf",
+  "confidence": "MEDIUM",
+  "relevance": "Directly supports experimental design for an AI coding-agent pipeline and cautions against treating single benchmark results as general behavioral guarantees.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "In a 2024 empirical study, HumanEvalComm modified programming problems to contain inconsistent, ambiguous, or incomplete requirements and evaluated multiple code LLMs plus the Okanagan clarification agent. More than 60% of baseline responses generated code instead of asking questions; Pass@1 fell 35–52% and test-pass rate fell 17–35% on modified tasks. Okanagan increased clarification rate by 58 percentage points and good-question rate by 38 points, while improving Pass@1 by 8 points and test-pass rate by 7 points.",
+  "source": "ACM Digital Library - HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agents",
+  "url": "https://dl.acm.org/doi/10.1145/3715109",
+  "confidence": "MEDIUM",
+  "relevance": "Directly supports a CI design that detects ambiguity before implementation and measures clarification behavior separately from code correctness. The result is a benchmark study, not evidence from production repositories.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The HumanEvalComm study evaluates modified HumanEval-style tasks, but the retrieved record does not state the total number of tasks or runs. Therefore, a defensible sample-size figure is unavailable from the available source excerpt.",
+  "source": "ACM Digital Library - HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agents",
+  "url": "https://dl.acm.org/doi/10.1145/3715109",
+  "confidence": "LOW",
+  "relevance": "Repository experiments should report task count, model count, repeated-run count, and confidence intervals rather than copying percentage improvements without denominators.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved 2024 source does not report an abstention rate, hallucination rate, expected calibration error, Brier score, or a conventional intervention effect size such as Cohen's d for coding agents. It reports communication and correctness changes instead.",
+  "source": "ACM Digital Library - HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agents",
+  "url": "https://dl.acm.org/doi/10.1145/3715109",
+  "confidence": "HIGH",
+  "relevance": "A pipeline should instrument these missing quantities explicitly: abstain/defer, clarification, verify-first, unauthorized action, false completion, calibration, and task success.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2024 preprint, Contrastive Decoding with Abstention, proposes a training-free decoding method that uses knowledge-source relevance to decide whether to answer or abstain across four knowledge-access scenarios. The retrieved record does not expose coding-agent-specific rates, sample size, or intervention magnitude.",
+  "source": "arXiv - When to Speak, When to Abstain: Contrastive Decoding with Abstention",
+  "url": "https://arxiv.org/html/2412.12527v2",
+  "confidence": "MEDIUM",
+  "relevance": "It provides a potentially testable model-side abstention intervention, but its applicability to repository-editing agents and CI actions remains unestablished.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The 2024 Stanford AI Index technical-performance material identifies HumanEval as a coding benchmark, but the retrieved excerpt provides no 2024 coding-agent measurements for clarification, abstention, hallucination, calibration, or intervention effects.",
+  "source": "Stanford HAI - AI Index Report 2024, Technical Performance",
+  "url": "https://hai.stanford.edu/assets/files/hai_ai-index-report-2024_chapter2.pdf",
+  "confidence": "LOW",
+  "relevance": "Completion benchmarks alone are insufficient for designing safe agent action boundaries; evaluation should include underspecified issues and environment-mediated verification.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "ClarifyCoder fine-tuning on synthetic ambiguity data produced a 63% communication rate, a 40-percentage-point increase, and a 52% good-question rate, a 30-point increase, on ambiguous coding tasks while maintaining code-generation performance. The result is from a 2025 preprint; the retrieved summary does not state the evaluation sample size.",
+  "source": "arXiv",
+  "url": "https://arxiv.org/abs/2504.16331",
+  "confidence": "MEDIUM",
+  "relevance": "Supports training or fine-tuning specifically for clarification-seeking, but the missing sample size and preprint status limit strength.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "HumanEvalComm experiments found that more than 60% of responses from code LLMs generated code rather than asked questions on manually modified inconsistent, ambiguous, or incomplete requirements. An agent-based clarification approach reportedly increased communication and good-question rates by 58 and 38 percentage points and increased Pass@1 and test-pass rate by 8 and 7 points; the retrieved result identifies the study as 2024, so it does not satisfy the requested 2025 period.",
+  "source": "ACM Digital Library",
+  "url": "https://dl.acm.org/doi/10.1145/3715109",
+  "confidence": "MEDIUM",
+  "relevance": "Useful contradictory baseline against advice to simply prompt agents to ask questions, but explicitly out of period and therefore not a qualifying 2025 figure.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2025 empirical study of hallucinated GenAI responses in coding reports detrimental effects on task performance, with higher developer expertise mitigating the negative effect and team settings experiencing a greater negative effect. The retrieved record does not provide hallucination percentages, agent-specific rates, intervention effect sizes, or sample size.",
+  "source": "AIS Electronic Library, ICIS 2025",
+  "url": "https://aisel.aisnet.org/icis2025/gen_ai/gen_ai/27/",
+  "confidence": "LOW",
+  "relevance": "Indicates that verification and human expertise matter, but it does not quantify the requested coding-agent uncertainty behaviors.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2025 empirical repository study analyzed 1,202,? commits? The retrieved summary actually reports more than 1.2 million commits across 2,168 repositories, including 48,563 coding-agent commits. Agent commits modified tests in 23% of cases versus 13% for non-agent commits, and added mocks in 36% versus 26%, suggesting agents may optimize for easy-to-generate tests rather than independent behavioral verification.",
+  "source": "ACM Digital Library",
+  "url": "https://dl.acm.org/doi/10.1145/3793302.3793362",
+  "confidence": "LOW",
+  "relevance": "The study is dated 2026, not 2025, so it is not admissible for the requested period; it nevertheless supports designing CI to test real interactions rather than trusting agent-generated mocks.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved 2025-period evidence does not supply a qualifying global or geography-specific abstention rate, clarification-request rate, task-success rate, hallucination rate, ECE/Brier score, or intervention effect size for LLM-based coding agents with a clearly reported sample size. The strongest numerical clarification results found are either a 2025 preprint with unspecified sample size or a 2024 study.",
+  "source": "Search results for 2025 LLM coding-agent uncertainty and clarification studies",
+  "url": "https://arxiv.org/abs/2504.16331",
+  "confidence": "HIGH",
+  "relevance": "This is the principal evidence limitation and argues against using a single benchmark percentage to configure autonomy thresholds.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A code-specific benchmark evaluated 200 human-verified tasks requiring no code changes across five recent models and four agent harnesses. Agents made unnecessary edits in 35–65% of cases; even the best reported correct-abstention rate was below 67%.",
+  "source": "Coding Agents Don’t Know When to Act",
+  "url": "https://arxiv.org/html/2605.07769",
+  "confidence": "MEDIUM",
+  "relevance": "Directly supports repository safeguards that detect already-satisfied tasks and block unverified mutations.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The same study found that an explicit verify-then-abstain instruction substantially improved abstention, but also caused over-abstention when an existing patch was incorrect and still needed repair.",
+  "source": "Coding Agents Don’t Know When to Act",
+  "url": "https://arxiv.org/html/2605.07769",
+  "confidence": "MEDIUM",
+  "relevance": "Shows a measurable prompting intervention with a genuine trade-off; CI should test both missed repairs and spurious edits.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A counterfactual audit of 32 support-state cases reported 41.7% overcommitment under direct execution prompting, 58.3% accuracy for scalar-confidence deferral, and 91.7% typed-deferral accuracy after categorical prompting.",
+  "source": "Don’t Start What You Can’t Finish: A Counterfactual Audit of Support-State Triage in LLM Agents",
+  "url": "https://ar5iv.labs.arxiv.org/html/2604.16752",
+  "confidence": "LOW",
+  "relevance": "Suggests typed states such as complete, blocked, and underspecified may outperform generic confidence prompts, but the small benchmark limits generalization.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2026 coding-agent study evaluated two frontier models, Claude Sonnet 4.5 and Kimi K2.6, using scaffolds that require checking for underspecification and asking the user when detected; the available report describes calibration-oriented clarification behavior but does not expose a task count or clarification percentage in the retrieved material.",
+  "source": "Ask or Assume? Uncertainty-Aware Clarification-Seeking in Coding Agents",
+  "url": "https://aclanthology.org/2026.findings-emnlp.15.pdf",
+  "confidence": "LOW",
+  "relevance": "Supports explicit clarification gates, while the missing denominator prevents quantitative deployment targets.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A study of test-related failures examined 500 merged pull requests, 100 per agent across five AI coding agents. Runtime failures accounted for 62.6% and compile-time failures 37.4%; assertion failures were the largest category at 28.6%.",
+  "source": "An Empirical Analysis of Test Failures in AI-Generated Pull Requests",
+  "url": "https://dl.acm.org/doi/10.1145/3793302.3793606",
+  "confidence": "MEDIUM",
+  "relevance": "Supports mandatory compilation, test execution, and failure classification before accepting agent-authored changes; it measures failures rather than abstention.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A benchmark of 500 real-world source-test co-evolution cases from 15 open-source Java projects found that combining failure symptoms, source changes, and supporting context improved LLM test repair, and applying the resulting guidance to a Codex agent improved repair success by 66.7%.",
+  "source": "Finding the Pivots to Repair Broken Source-Test Evolution Using LLMs",
+  "url": "https://www.semanticscholar.org/paper/873d969ca2c16ab4ea6093047ac7bde107f6e01b",
+  "confidence": "LOW",
+  "relevance": "Supports tool and context design that exposes test failures, diffs, and relevant code before retrying; the retrieved result does not define the baseline or effect metric sufficiently.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A source-code study analyzed 11 production coding harnesses and roughly four million lines of Python, TypeScript, and Rust. It reports that all examined systems used hand-rolled asynchronous loops and deterministic retrieval, while none used vector-embedding code retrieval or a general-purpose agent framework.",
+  "source": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents - A Source-Code Study of Eleven Systems",
+  "url": "https://arxiv.org/abs/2609.00006",
+  "confidence": "LOW",
+  "relevance": "Supports deterministic repository retrieval, explicit orchestration, and inspectable runtime controls over opaque retrieval pipelines; it is an architecture audit, not an outcome experiment.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A broader agent-abstention benchmark evaluated 13 LLM-agent systems and two agent scaffolds on more than 28,000 tasks across web shopping, terminal environments, and question answering, concluding that deciding when to abstain is a central difficulty.",
+  "source": "Do Agents Know When to Stop Instead of Act?",
+  "url": "https://arxiv.org/html/2606.28733v1",
+  "confidence": "LOW",
+  "relevance": "Provides scale and cross-domain evidence for action bias, but it is not coding-specific and the retrieved material does not provide the requested coding-agent rates.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Structured Uncertainty guided Clarification for LLM Agents. LLM agents with tool-calling capabilities often fail when user instructions are ambiguous or incomplete, leading to incorrect invocations and task failures.",
+  "source": "Annual Meeting of the Association for Computational Linguistics (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2511.08798",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 56. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Learning When to Remember: Risk-Sensitive Contextual Bandits for Abstention-Aware Memory Retrieval in LLM-Based Coding Agents. Large language model (LLM)-based coding agents increasingly rely on external memory to reuse prior debugging experience, repair traces, and repository-local operational knowledge.",
+  "source": "arXiv.org (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2604.27283",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 6. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Ask or Assume? Uncertainty-Aware Clarification-Seeking in Coding Agents. As Large Language Model (LLM) agents are increasingly deployed in open-ended domains like software engineering, they frequently encounter underspecified instructions that lack crucial context.",
+  "source": "Conference on Empirical Methods in Natural Language Processing (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2603.26233",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 25. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Uncertainty-Aware Clarification in LLM Agents with Information Gain. Large Language Model (LLM) agents often operate under underspecified user instructions, where latent uncertainty over user intent leads to erroneous tool actions.",
+  "source": "arXiv.org (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2606.03135",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 14. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Uncertainty Decomposition for Clarification Seeking in LLM Agents. Recent position papers argue that the classical aleatoric/epistemic uncertainty framework is insufficient for interactive large language model (LLM) agents and call for underspecification-aware, decomposed, and communicable uncertainty representations that can unlock new agent ca",
+  "source": "arXiv.org (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2606.19559",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 4. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Assessing Correctness in LLM-Based Code Generation via Uncertainty Estimation. In this work, we explore uncertainty estimation as a proxy for correctness in LLM-generated code.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2502.11620",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 26. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "LLM-based Agent Simulation for Maternal Health Interventions: Uncertainty Estimation and Decision-focused Evaluation. Agent-based simulation is crucial for modeling complex human behavior, yet traditional approaches require extensive domain knowledge and large datasets.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2503.22719",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 4. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Can Vibe Coding Beat Graduate CS Students? An LLM vs. Human Coding Tournament on Market-driven Strategic Planning. The rapid proliferation of Large Language Models (LLMs) has revolutionized AI-assisted code generation.",
+  "source": "Adaptive Agents and Multi-Agent Systems (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.65109/SEOT8410",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "When silence is safer: a review and decision-theoretic framework for LLM abstention in healthcare. Large language models (LLMs) are designed to generate answers to user prompts, which often drives them to respond even when uncertainty is high, information is incomplete, or a refusal would be more appropriate.",
+  "source": "npj Digital Medicine (2026) via OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-02882-1",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 7. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "The Anatomy of Uncertainty in LLMs. Understanding why a large language model (LLM) is uncertain about the response is important for their reliable deployment.",
+  "source": "arXiv (Cornell University) (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2603.24967",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 6. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Agentic Abstention: Do Agents Know When to Stop Instead of Act?. LLM agents are expected to act over multiple turns, using search, browsing interfaces, and tools to complete user goals.",
+  "source": "arXiv (Cornell University) (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2606.28733",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 20. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "When to Answer and When to Defer: A Decision Framework for Reliable Code Predictions | Proceedings of the IEEE/ACM 48th International Conference on Software Engineering. This work introduces a unified framework that integrates uncertainty estimation, model calibration, and tool-based abstention handling for code models.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.1145/3786582.3786845",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Knowing When to Stop: The Evidence-Action Gap in Coding Agents. Coding agents are trained to complete tasks, and they keep trying even when the environment makes completion impossible.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2610.31895",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Budget-Constrained Abstention and Deferral for Tool-Using LLM Agents | Zenodo. policy. This is the ReDAct design transplanted into the agent setting.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://zenodo.org/records/23101669",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Task Abstention for Large Language Models in Code Generation. Large language models (LLMs) have revolutionized automated code generation.",
+  "source": "arXiv (2026) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2605.17029",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ }
+]

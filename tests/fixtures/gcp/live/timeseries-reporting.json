@@ -1,0 +1,8 @@
+{
+  "timeSeries": [
+    {"metric": {"type": "run.googleapis.com/request_count", "labels": {"response_code_class": "2xx"}},
+     "resource": {"type": "cloud_run_revision", "labels": {"project_id": "example-project", "service_name": "api"}},
+     "metricKind": "DELTA", "valueType": "INT64"}
+  ],
+  "unit": "1"
+}

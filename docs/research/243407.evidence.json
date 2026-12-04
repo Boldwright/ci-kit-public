@@ -1,0 +1,32 @@
+[
+ {
+  "claim": "The pre-push hook runs on git push and is skipped by --no-verify, so a local check is advisory unless CI or the server enforces.",
+  "source": "Git Documentation \u2014 githooks",
+  "url": "https://git-scm.com/docs/githooks/2.46.1",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A conceptual replication found only small delivery-time effects after CI adoption and raised method concerns about earlier findings.",
+  "source": "PeerJ Computer Science",
+  "url": "https://peerj.com/articles/cs-245",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "77,354 CI failures from seven open-source projects: CI latency and recent failure history help identify unrelated failures; local hooks were not evaluated.",
+  "source": "Empirical Software Engineering",
+  "url": "https://link.springer.com/article/10.1007/s10664-026-10874-8",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Practitioner guidance recommends narrow changed-file checks, caching and a hard time budget, and measuring repository-specific CI failures; no controlled effect size.",
+  "source": "Codacy Blog (practitioner)",
+  "url": "https://blog.codacy.com/pre-commit-vs-ci-quality-gates-when-fast-shipping-moves-the-checks-upstream",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Hooks slower than about five seconds may lead to routine --no-verify; no observed bypass rate.",
+  "source": "Agentic AI Case Studies (practitioner)",
+  "url": "https://prethiv.github.io/Agentic-AI-case-studies/case-studies/06-git-prehooks-slm-judge/",
+  "confidence": "LOW"
+ }
+]

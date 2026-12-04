@@ -1,0 +1,132 @@
+[
+ {
+  "claim": "A 2026 empirical study of 307 pull requests using Chromatic visual-regression-test results and 299 pull requests containing image attachments without visual-regression results found no statistically significant acceptance-rate difference: 91.9% versus 86.6%. Visual-regression PRs had 3.75 times longer median resolution time and substantially more discussion comments.",
+  "source": "arXiv - What Are Developers Actually Discussing When Visual Regression Testing Results Appear in Pull Requests?",
+  "url": "https://arxiv.org/html/2608.07020",
+  "confidence": "MEDIUM",
+  "relevance": "Directly informs whether visual evidence changes review outcomes and review time, but the result is observational, concerns Chromatic results rather than ordinary before/after screenshots, and is dated 2026 rather than an established historical consensus.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "The same study reports that visual-regression-test PRs generated 10 times more discussion comments and 1.75 to 4.5 times larger code changes than image-only visual PRs.",
+  "source": "arXiv - What Are Developers Actually Discussing When Visual Regression Testing Results Appear in Pull Requests?",
+  "url": "https://arxiv.org/html/2608.07020",
+  "confidence": "MEDIUM",
+  "relevance": "Supports treating screenshots or visual-test evidence as review-context aids that may increase discussion, not as proven defect-detection mechanisms.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "Empirical code-review research reports that comment usefulness is associated with comprehensibility, politeness, reviewer experience, and review context; larger modified line counts and longer review intervals are negatively associated with usefulness.",
+  "source": "arXiv - What Makes a Code Review Useful to OpenDev Developers? An Empirical Investigation",
+  "url": "https://ar5iv.labs.arxiv.org/html/2302.11686",
+  "confidence": "MEDIUM",
+  "relevance": "Supports requiring concise, contextual visual evidence rather than assuming that adding an image alone improves review quality.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "GitHub documents that REST API requests may return HTTP redirects, that redirects should be followed, and that authenticated requests receive higher rate limits than unauthenticated requests.",
+  "source": "GitHub Docs - Best practices for using the REST API",
+  "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+  "confidence": "HIGH",
+  "relevance": "A verification check should follow redirects, treat a successful final response—not merely the initial response—as resolution, and authenticate API requests.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "GitHub documents authenticated REST endpoints for pull requests and shows bearer-token authorization in API requests.",
+  "source": "GitHub Docs - REST API endpoints for pull requests",
+  "url": "https://docs.github.com/en/rest/pulls/pulls",
+  "confidence": "HIGH",
+  "relevance": "A private-repository checker should use an installation token, GitHub App token, or suitably scoped token and avoid assuming that an unauthenticated image request can access private content.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "GitHub’s REST documentation distinguishes public and private authenticated-user responses and states that token scopes affect access to private information.",
+  "source": "GitHub Docs - REST API endpoints for users",
+  "url": "https://docs.github.com/en/rest/users/users",
+  "confidence": "HIGH",
+  "relevance": "Supports explicit authentication and least-privilege scope handling; however, the cited page does not establish that every pull-request image URL can be validated through the REST contents endpoint.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "The available sources provide no measured false-positive or false-negative rates for classifying visual changes from changed file paths.",
+  "source": "No authoritative figure located in the retrieved sources",
+  "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+  "confidence": "HIGH",
+  "relevance": "Path-based detection should be treated as a heuristic, not a validated classifier; the CI design should expose an override or require a stronger signal such as rendered visual-diff output.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "The available sources provide no evidence establishing a universally correct set of viewport widths for code review of responsive UI changes.",
+  "source": "No authoritative figure located in the retrieved sources",
+  "url": "https://docs.github.com/en/rest/users/users",
+  "confidence": "HIGH",
+  "relevance": "Viewport policy should be project-specific and derived from supported-device requirements, with at least the project’s documented responsive breakpoints tested rather than adopting an unsupported universal width list.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "The available sources provide no current-period percentage for GitHub user-attachment image-resolution success in private repositories.",
+  "source": "No authoritative figure located in the retrieved sources",
+  "url": "https://www.rapidnative.com/blogs/collaborate-on-code",
+  "confidence": "HIGH",
+  "relevance": "The check must perform an actual authenticated fetch of each embedded image, follow redirects, validate the final HTTP status and image decoding, and report failures; no success-rate assumption is evidence-supported.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ },
+ {
+  "claim": "The available sources provide no current-period percentage for abuse of written opt-out reasons.",
+  "source": "No authoritative figure located in the retrieved sources",
+  "url": "https://ar5iv.labs.arxiv.org/html/2302.11686",
+  "confidence": "HIGH",
+  "relevance": "An opt-out reason cannot be treated as a measured anti-abuse control; require a structured reason, preserve audit data, rate-limit repeated exemptions, and consider reviewer or owner approval for high-risk changes.",
+  "method": "search_snippet",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ]
+ }
+]

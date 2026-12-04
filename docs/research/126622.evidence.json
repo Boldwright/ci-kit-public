@@ -1,0 +1,26 @@
+[
+ {
+  "claim": "VulnBump evaluated 307 vulnerability-upgrade tasks covering 2,066 vulnerability instances in 43 repositories and six package managers. A basic package-manager bump passed all gates—resolution, targeted vulnerability removal, build, and tests—in 46.9% of tasks, showing that simply applying an update frequently fails an integrated correctness/security criterion.",
+  "source": "VulnBump benchmark",
+  "url": "https://arxiv.org/html/2610.17374v1",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2026 large-scale empirical study analyzed 9,586 open-source Java projects and evaluated Safer, an automated vulnerable-dependency updater using existing build and test automation. Safer significantly reduced vulnerabilities while preserving build and test compatibility; its paired effect size was Θ12=0.83, and it recommended updates closer to the current version than Dependabot.",
+  "source": "ACM Digital Library",
+  "url": "https://dl.acm.org/doi/10.1145/3748522.3779872",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A study of 924 real-world npm repositories, plus Maven and PyPI repository samples, found that CVSS-first and Dependabot-style ordering could defer the first actively exploited vulnerability to upgrade step 18, whereas a KEV-aware planner fixed it at step 1 in the npm evaluation. The study evaluated prioritization, not whether teams should immediately merge every available patch.",
+  "source": "KEVGraph study",
+  "url": "https://arxiv.org/abs/2609.24164",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Practitioner guidance from Qualys describes remediation waves in which high-reliability patches are automated, while vulnerabilities with no patch or end-of-life software receive compensating controls until a fix exists.",
+  "source": "Qualys",
+  "url": "https://blog.qualys.com/product-tech/2026/11/13/november-patch-tuesday-how-to-sort-through-the-patches",
+  "confidence": "MEDIUM"
+ }
+]

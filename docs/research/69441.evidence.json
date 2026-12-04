@@ -1,0 +1,164 @@
+[
+ {
+  "claim": "NIST states that systematic combinatorial testing can discover most system defects through interactions involving 2 to 6 parameter values, but the cited publication provides no universal defect-detection percentage or required test-record count per category.",
+  "source": "NIST - Combinatorial Testing for Building Reliable Systems",
+  "url": "https://www.nist.gov/publications/combinatorial-testing-building-reliable-systems",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2026 benchmark evaluated t-way suites with interaction strengths from 2-way to 6-way and value counts from 2 to 10 across 30 experiments, repeating each configuration five times; it reported comparative optimizer performance rather than a defect-detection rate.",
+  "source": "JAMRIS - Implementation of Sand Cat Swarm Optimization for Test Case Generation",
+  "url": "https://www.jamris.org/index.php/JAMRIS/article/view/1926",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2026 systematic survey concerns construction of t-way test suites and the One-Parameter-at-a-Time approach, but the available result does not report a validated percentage of defects detected or a CI category-coverage threshold.",
+  "source": "Frontiers in Computer Science - Constructing t-way Test Suites: A Systematic Survey and Qualitative Synthesis of the One-Parameter-at-a-Time Approach",
+  "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1946723/full",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A 2026 evaluation of synthetic medical data found that synthetic records could leak information through membership inference, linkage, reconstruction, and attribute-inference attacks; one reported setting recovered 122 of 449 original records at 80% precision, while another method showed about 20% membership-inference risk.",
+  "source": "Pebblous - Synthetic Medical Data Gave Up One Quarter of the Original Records",
+  "url": "https://blog.pebblous.ai/report/synthetic-medical-data-reidentification/en/",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A 2026 synthetic-social-media study reported authorship-attribution accuracy of 16.5% to 29.7% on synthetic posts, compared with 81% on real posts; the authors characterized the remaining 20% to 30% range as reduced but non-negligible risk.",
+  "source": "arXiv - Measuring Privacy vs. Fidelity in Synthetic Social Media Datasets",
+  "url": "https://arxiv.org/html/2603.03906v2",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Research on synthetic-data privacy warns that similarity-based privacy metrics can pass even when severe membership and other privacy attacks remain possible; robust guarantees are associated with differential privacy rather than ad hoc similarity checks.",
+  "source": "arXiv - The Inadequacy of Similarity-based Privacy Metrics: Privacy Attacks against Truly Anonymous Synthetic Datasets",
+  "url": "https://arxiv.org/pdf/2312.05114.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2026 membership-disclosure study found that risk varied substantially across synthesizers and datasets and did not support the common assumption that outliers are universally the most vulnerable.",
+  "source": "Zenodo - Identifying and Protecting Records at Risk for Membership Inference Attacks",
+  "url": "https://zenodo.org/records/21991998",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A 2025 scoping review found no consensus standard for evaluating privacy and utility in medical synthetic data and identified a wide variety of evaluation methods.",
+  "source": "PMC - A Scoping Review of Privacy and Utility Metrics in Medical Synthetic Data",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11772694/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Testing Model Transformations: A Case for Test Generation from Input Domain Models.",
+  "source": "no listed venue (2013)",
+  "url": "https://doi.org/10.1002/9781118558096.CH3",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Using Static Information of Programs to Partition the Input Domain in Search-based Test Data Generation.",
+  "source": "no listed venue (2021)",
+  "url": "https://doi.org/10.29252/JIST.8.32.219",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Variable Strength Combinatorial Test Data Generation Using Enhanced Bird Swarm Algorithm.",
+  "source": "SNPD (2018)",
+  "url": "https://doi.org/10.1109/SNPD.2018.8441104",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "An EFSM-Based Test Data Generation Approach in Model-Based Testing.",
+  "source": "Computers Materials & Continua (2022)",
+  "url": "https://doi.org/10.32604/cmc.2022.023803",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Applying combinatorial test data generation to big data applications",
+  "source": "ASE (2016)",
+  "url": "https://doi.org/10.1145/2970276.2970325",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Choice Relation Framework for Supporting Category-Partition Test Case Generation",
+  "source": "IEEE Trans. Software Eng. (2003)",
+  "url": "https://doi.org/10.1109/TSE.2003.1214323",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Software test data generation technology based on polymorphic particle swarm evolutionary algorithm.",
+  "source": "no listed venue (2021)",
+  "url": "https://doi.org/10.3233/JIFS-189811",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Gravitational search algorithm based strategy for combinatorial t-way test suite generation.",
+  "source": "J. King Saud Univ. CIS (2021)",
+  "url": "https://doi.org/10.1016/j.jksuci.2021.06.020",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Combinatorial Test Suites Generation Strategy Utilizing the Whale Optimization Algorithm.",
+  "source": "IEEE Access (2020)",
+  "url": "https://doi.org/10.1109/access.2020.3032851",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "An Empirical Comparison of Combinatorial Testing, Random Testing and Adaptive Random Testing.",
+  "source": "IEEE Transactions on Software Engineering (2018)",
+  "url": "https://doi.org/10.1109/tse.2018.2852744",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "mSITG-MD: A Metadata-Aware Particle Swarm Optimization Framework for Combinatorial Test Data Generation in IoT and Multimedia Systems",
+  "source": "Research Square (2026)",
+  "url": "https://doi.org/10.21203/rs.3.rs-11209004/v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "An Analysis and Extension of Category Partition Testing in the Presence of Constraints.",
+  "source": "no listed venue (2017)",
+  "url": "https://doi.org/10.22215/etd/2017-11952",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The category-partition method for specifying and generating functional tests.",
+  "source": "no listed venue (1988)",
+  "url": "https://doi.org/10.1145/62959.62964",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Category partition method and satisfiability modulo theories for test case generation.",
+  "source": "no listed venue (2012)",
+  "url": "https://doi.org/10.5555/2663608.2663622",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Experimenting with Category Partition's 1-Way and 2-Way Test Selection Criteria.",
+  "source": "no listed venue (2013)",
+  "url": "https://doi.org/10.1109/icstw.2013.41",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Combinatorial Coverage Measurement.",
+  "source": "no listed venue (2012)",
+  "url": "https://doi.org/10.6028/nist.ir.7878",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Extending Category Partition's Base Choice criterion to better support constraints.",
+  "source": "no listed venue (2017)",
+  "url": "https://doi.org/10.1002/smr.1868",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Comparison of coverage criteria for the category partition method using automatically generated test suites with melba.",
+  "source": "no listed venue (2012)",
+  "url": "https://doi.org/10.22215/etd/2012-07238",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Automated Tool Support for Category-Partition Testing: Design Decisions, UI and Examples of Use.",
+  "source": "arXiv (2026)",
+  "url": "https://doi.org/10.48550/arxiv.2601.12559",
+  "confidence": "MEDIUM"
+ }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "claim": "A five-repository empirical study evaluated 10,071,875 mutants across 288 commits. Commit-relevant selection reduced analyzed mutants by up to 93% and reduced required test executions by 4.28x on average, or 16x when using subsuming commit-relevant mutants, compared with analyzing all mutants.",
+    "source": "ACM Digital Library - Studying the Relevance of Mutants to Code Evolution",
+    "url": "https://dl.acm.org/doi/fullHtml/10.1145/3530786",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The same study found that 81% of commit-relevant mutants were located outside the changed program region. It therefore reports evidence against treating changed files or changed lines as a complete proxy for relevant mutants.",
+    "source": "ACM Digital Library - Studying the Relevance of Mutants to Code Evolution",
+    "url": "https://dl.acm.org/doi/fullHtml/10.1145/3530786",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The change-aware study reports a 30-40% difference in fault detection when targeting commit-relevant mutants compared with random selection and mutants located on modifications. It also reports that standard selection techniques missed approximately 45% of subsuming commit-relevant mutants when analyzing scopes of up to 20 mutants.",
+    "source": "ACM Digital Library - Change-aware mutation testing for evolving systems",
+    "url": "https://dl.acm.org/doi/pdf/10.1145/3540250.3558911",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "An ICST study evaluated file-level static and dynamic regression-test selection for mutation testing. Ekstazi reduced executed tests by 78.30% and executed mutants by 86.24%; STARTS reduced executed tests by 73.31% and executed mutants by 84.79%.",
+    "source": "ICST 2018 - Speeding up Mutation Testing via Regression Test Selection",
+    "url": "https://lingming.cs.illinois.edu/publications/icst2018.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A Google study evaluated more than 70,000 code diffs, 1.1 million mutants, and 150,000 actionable findings using probabilistic diff-based mutation analysis. It reports that the approach trims mutants from thousands in a representative file to a few and that more than 87% of generated mutants were killed by the initial test suite.",
+    "source": "ACM/Google - State of Mutation Testing at Google",
+    "url": "https://eecs481.org/readings/mutation-google.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The ICST study concluded that file-level static and dynamic selection could be precise and efficient, while finer-grained method-level dynamic selection tended to be less precise.",
+    "source": "ICST 2018 - Speeding up Mutation Testing via Regression Test Selection",
+    "url": "https://lingming.cs.illinois.edu/publications/icst2018.pdf",
+    "confidence": "HIGH"
+  }
+]

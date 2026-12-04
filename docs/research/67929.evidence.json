@@ -1,0 +1,331 @@
+[
+ {
+  "claim": "The OpenTelemetry Metrics SDK specification defines cardinality as the number of unique attribute combinations and recommends a default limit of 2000 per metric stream when no view or reader-specific limit is configured. The limit applies during collection and should be enforced after attribute filtering.",
+  "source": "OpenTelemetry Specification",
+  "url": "https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/metrics/sdk.md",
+  "confidence": "HIGH",
+  "relevance": "Provides the authoritative SDK cardinality figure and enforcement semantics.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "When cardinality is exceeded, the specification requires an overflow aggregator marked with boolean attribute otel.metric.overflow=true. Measurements must be reflected exactly once and must not be double-counted or dropped, although attributes for overflowed combinations are lost.",
+  "source": "OpenTelemetry Specification",
+  "url": "https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/metrics/sdk.md",
+  "confidence": "HIGH",
+  "relevance": "Defines the behavior a CI check can assert when deliberately generating excess attribute combinations.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "OpenTelemetry documentation warns against using TraceId or SpanId as metric attributes because each trace context creates high-cardinality combinations; it recommends exemplars for sampled metric-to-trace correlation instead.",
+  "source": "OpenTelemetry .NET Metrics Best Practices",
+  "url": "https://opentelemetry.io/docs/languages/dotnet/metrics/best-practices/",
+  "confidence": "HIGH",
+  "relevance": "Contradicts the common idea that copying request-level trace identifiers into metrics is a reliable correlation strategy.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available peer-reviewed and research results describe observability, distributed tracing, multimodal failure diagnosis, or instrumentation experiments, but do not establish a standardized CI test design in which a fault asserts exported spans, logs, and attributes together. Reported evaluations include proof-of-concept microservice stress tests, serverless fault-observability studies, and real-world failure diagnosis, but sample sizes and failure-mode measurements for this exact CI pattern are not provided in the retrieved evidence.",
+  "source": "Sensors; FaaSter Troubleshooting; Robust Failure Diagnosis of Microservice System through Multimodal Data",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8915136/",
+  "confidence": "MEDIUM",
+  "relevance": "Shows adjacent empirical work while identifying the lack of direct evidence for the requested blocking CI check.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved evidence contains no verified current figure for stack-trace capture CPU or latency overhead, code-location capture CPU or latency overhead, span attribute count, or log-entry field population rate. It also does not provide Google Cloud documentation evidence for the exact trace, spanId, sourceLocation, or Error Reporting stack-trace requirements, nor exporter-specific population behavior.",
+  "source": "Retrieved evidence set",
+  "url": "https://github.com/open-telemetry/opentelemetry-specification/blob/v1.60.0/specification/metrics/sdk.md",
+  "confidence": "HIGH",
+  "relevance": "Prevents unsupported performance and field-completeness claims from being used as CI requirements.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "5GC-Tracer: A Novel Non-Intrusive Distributed Tracing for Enhanced 5G Core Network Observability. The advent of 5G has introduced complex network architectures with stringent Quality of Service (QoS) needs, requiring robust observability solutions for telco operators.",
+  "source": "IEEE/IFIP Network Operations and Management Symposium (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/NOMS57970.2025.11073675",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 5. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Observability-Driven DevOps for Distributed Systems Using Tracing and AI-Ops Based Anomaly Detection. Fintech platforms such as payment gateways, digital banks, and trading systems increasingly adopt micro services and cloud-native architectures, which makes traditional monitoring approaches insufficient for ensuring reliability and regulatory compliance.",
+  "source": "2026 International Conference on Smart Futuristic Technology (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICSFT66733.2026.11507063",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 3. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Runtime Observability in Micro-Frontend Architectures: Distributed Tracing, Error Boundary Instrumentation, and Performance Budget Monitoring at Scale. Micro-frontend architectures distribute UI ownership across independently deployed modules, each maintained by a separate team.",
+  "source": "International Journal of Emerging Trends in Computer Science and Information Technology (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.63282/3050-9246.ijetcsit-v5i4p124",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "From Observability to Causality: Detecting Production Failures in Microservices with Distributed Tracing. Modern microservice architectures introduce significant operational complexity, making it difficult to detect, localize, and diagnose production failures using traditional logging and monitoring techniques.",
+  "source": "2026 9th International Conference on Computer Information Science and Application Technology (CISAT) (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/CISAT71030.2026.11682113",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Enterprise Observability Platform for SAP Systems using Distributed Tracing and Log Intelligence. Large SAP landscapes span applications, databases, middleware, APIs, and cloud services, and a single business transaction may traverse all of them, making failures hard to localise and performance degradation hard to anticipate.",
+  "source": "International journal of research publications in engineering, technology and management (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.15662/ijrpetm.2026.0901030",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Non-intrusive observability leveraging distributed tracing for AI-driven root cause analysis in 5G System. (Observabilit\u00e9 non intrusive exploitant le tra\u00e7age distribu\u00e9 pour une analyse des causes racines pilot\u00e9e par l'IA dans les syst\u00e8mes 5G). L'arriv\u00e9e de la 5G a introduit des architectures de r\u00e9seau complexes avec des exigences strictes en qualit\u00e9 de service (QoS) pour les op\u00e9rateurs t\u00e9l\u00e9com.",
+  "source": "no listed venue (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.70675/6f70796bz978dz45a9z9083z1fefdd0ada9e",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "TRIDENT: An AI-Powered Observability Framework for Distributed Microservices. Observability in microservices remains difficult due to heterogeneous telemetry (logs, metrics, traces), evolving topologies, and limited high-quality labels.",
+  "source": "2025 IEEE 1st International Conference on Recent Trends in Computing and Smart Mobility (RCSM) (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/RCSM67767.2025.11507217",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "WaterLLMarks: In-data User Tracing for Distributed LLMaaS Environments. Due to their size and cost of operation, Large Language Models (LLMs) are often deployed in the cloud on Large Language Model as a Service (LLMaaS) platforms.",
+  "source": "International Conference on Distributed Computing Systems Workshops (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICDCSW63273.2025.00065",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Accurate Distributed Tracing for Large-Scale AI Infrastructure: Time Synchronization as a Foundation for Reliable Observability. Distributed tracing in large-scale AI infrastructure fails silently when clock accuracy is insufficient: causal events are misordered, fault attribution is corrupted, and performance diagnoses are unreliable.",
+  "source": "arXiv (Cornell University) (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2609.23301",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Observability-Centric DevOps for Clinical Data Pipelines: Logging, Tracing, and Runtime Assurance. Clinical analytics platforms continuously ingest streaming data from electronic health systems, medical devices, laboratory results, and administrative sources.As hospitals modernize their infrastructures using containerized micro services and real-time ETL, incomplete visibility",
+  "source": "International Journal of Computer Applications Technology and Research (2026) via OpenAlex",
+  "url": "https://doi.org/10.7753/ijcatr1207.1017",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Distributed Latency Profiling through Critical Path Tracing. Low latency is an important feature for many Google applications such as Search, and latency-analysis tools play a critical role in sustaining low latency at scale.",
+  "source": "Queue (2022) via OpenAlex",
+  "url": "https://doi.org/10.1145/3526967",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 10. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Enhancing observability and resiliency in hybrid cloud CI/CD platforms. Hybrid cloud environments provide optimal CI/CD infrastructure by balancing security, performance, and scalability, but present challenges in observability and resiliency across distributed systems.",
+  "source": "Global Journal of Engineering and Technology Advances (2025) via OpenAlex",
+  "url": "https://doi.org/10.30574/gjeta.2025.23.1.0111",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 2. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Shift-Left Observability in Cloud-Native DevOps: Tracing-First SLO Engineering for Micro Services. Distributed tracing has become a practical foundation for understanding micro service behavior under change.",
+  "source": "International Journal For Multidisciplinary Research (2023) via OpenAlex",
+  "url": "https://doi.org/10.36948/ijfmr.2023.v05i04.68796",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "TELEOS: VALUE-AWARE ADAPTIVE TELEMETRY FOR PRIVACY-CONSTRAINED AND CAUSALLY USEFUL OBSERVABILITY IN AGENTIC AI SYSTEMS. Agentic artificial intelligence systems generate model, prompt, retrieval, memory, tool, policy, security, application, and infrastructure telemetry, yet current observability practice largely treats collection as a static configuration problem.",
+  "source": "World Journal of Advanced Research and Reviews (2025) via OpenAlex",
+  "url": "https://doi.org/10.30574/wjarr.2025.27.3.3148",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "An Adaptive Rule-Driven Data Quality Model for Distributed Telemetry Systems. In distributed telemetry, machines produce a constant stream of signals as input to be used for observation, experimentation, prediction, and decision-making.",
+  "source": "International Journal of Computer Information Systems and Industrial Management Applications (2026) via OpenAlex",
+  "url": "https://doi.org/10.70917/ijcisim-2026-4745",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Spanergy: Energy-Aware Distributed Tracing for Microservices. Cloud computing is gaining popularity by giving access to seemingly unlimited virtual resources.",
+  "source": "IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGrid) (2026) via OpenAlex",
+  "url": "https://doi.org/10.1109/ccgrid68966.2026.00036",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Observability-driven development with OpenTelemetry. Testing large systems with multiple microservices is hard to understand.",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.5446/61900",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Shift-Left Observability: Embedding Insights from Code to Production. Usually adopted late in the development process, conventional methods of observability are not sufficient in guaranteeing system stability, performance, and user satisfaction as modern software systems get ever more sophisticated and distributed.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.63282/3050-9416.ijaibdcms-v5i2p107",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Implementing End-to-End Traceability in Cloud-Native FinTech Workflows. The financial technology (FinTech) sector has been revolutionized by adopting cloud-native architectures that enable scalable, resilient, and lean service delivery.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.35629/3795-11014552",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "CQAMS: A Continuous Quality Assurance Framework for Cloud-Native Microservices - Contract Testing, Fault Tolerance Validation, and Distributed Observability. Cloud-native microservices architectures have become the dominant deployment paradigm for enterprise software systems, offering independent scalability, fault isolation, and continuous delivery capabilities.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.19324698",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Shaping QA Coverage with Production Telemetry: Risk-Based Test Selection Under CI Budget Constraints. Continuous integration (CI) pipelines for cloud-native microservices face a resource allocation problem in which test suites grow beyond time budgets, forcing subset selection.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.1109/icaiset66439.2026.11541865",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Open tracing tools: Overview and critical comparison \u2606. Coping with the rapid growing complexity in contemporary software architecture, tracing has become an increasingly critical practice and been adopted widely by software engineers.",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.1016/j.jss.2023.111793",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 28. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ }
+]

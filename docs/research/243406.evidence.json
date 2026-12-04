@@ -1,0 +1,32 @@
+[
+ {
+  "claim": "A check suite is associated with a required head commit SHA; check runs can be listed and rerequested for that suite.",
+  "source": "GitHub Docs \u2014 REST API endpoints for check suites",
+  "url": "https://docs.github.com/en/rest/checks/suites",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A workflow is re-run by its workflow run ID and earlier attempts stay visible on the run; jobs left out of a re-run keep their earlier outputs.",
+  "source": "GitHub Docs \u2014 Re-running workflows and jobs",
+  "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Check-run status and workflow-run identity are separate objects; a rerequest does not update an existing check run by itself.",
+  "source": "GitHub Docs \u2014 REST API endpoints for check runs",
+  "url": "https://docs.github.com/en/rest/checks/runs",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Check suites can be rerequested without pushing new code, so several executions can exist for one head SHA.",
+  "source": "GitHub Docs \u2014 REST API endpoints for check suites",
+  "url": "https://docs.github.com/en/rest/checks/suites",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Retrieved empirical studies of GitHub Actions do not measure race windows, stale-link rates or run-resolution failures.",
+  "source": "Search notes over arXiv 2103.12224, 2206.14118, 2409.02366, 2501.16495",
+  "url": "https://arxiv.org/pdf/2409.02366.pdf",
+  "confidence": "MEDIUM"
+ }
+]

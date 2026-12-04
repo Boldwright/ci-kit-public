@@ -1,0 +1,302 @@
+[
+  {
+    "claim": "GitHub recommends ephemeral self-hosted runners for autoscaling and says persistent self-hosted runners are not recommended. An ephemeral runner receives one job and is then automatically deregistered; this limits exposure to sensitive resources from previous jobs and helps mitigate a compromised runner receiving later jobs.",
+    "source": "GitHub Docs — Self-hosted runners reference",
+    "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub states that ephemeral runners should have their logs forwarded to external storage before production deployment, because the runner is deregistered after one job.",
+    "source": "GitHub Docs — Autoscaling with self-hosted runners",
+    "url": "https://docs.github.com/fr/actions/hosting-your-own-runners/autoscaling-with-self-hosted-runners",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub documents webhook-based autoscaling for self-hosted runners: organizations can increase or decrease capacity in response to webhook events carrying a runner label.",
+    "source": "GitHub Docs — Autoscaling with self-hosted runners",
+    "url": "https://docs.github.com/fr/actions/hosting-your-own-runners/autoscaling-with-self-hosted-runners",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub documents that standard self-hosted runner usage is free, while private-repository GitHub-hosted usage draws against plan-specific included compute and additional usage is billed.",
+    "source": "GitHub Docs — Billing and usage",
+    "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub's current pricing documentation lists per-minute rates for GitHub-hosted runners, including Linux 1-core at $0.002/minute and Linux 2-core at $0.006/minute; these current rates do not establish 2022 prices.",
+    "source": "GitHub Docs — Actions runner pricing",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub documentation says larger runners are billed only while workflows execute and that unused larger-runner creation has no charge; the retrieved material does not document a self-hosted runner platform charge per minute or per runner per month.",
+    "source": "GitHub Docs — Actions runner pricing",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "The retrieved sources contain no 2022 figure for Google Cloud Spot VM preemption rate, CI job failure rate caused by preemption, Google Compute Engine small-scale monthly cost, runner-pool size, or autoscaling response time.",
+    "source": "Retrieved search results",
+    "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub documents that self-hosted runners are free for GitHub Actions usage, while private-repository GitHub-hosted jobs consume included compute and may incur additional billing. The retrieved pricing page lists Linux 2-core hosted usage at USD 0.006 per minute, but the page is currently updated rather than specific to 2023.",
+    "source": "GitHub Docs",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub states that jobs remain queued when no matching online and idle self-hosted runner exists; a runner that does not accept an assigned job within 60 seconds causes the job to be re-queued, and a job queued for more than 24 hours fails.",
+    "source": "GitHub Docs",
+    "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Google defines Spot VM preemption rate as the fraction of Spot VMs of a specified machine type and zone that were preempted among those that stopped running on a given day. The documented rate ranges from 0.00 to 1.00, and Google says it varies by day, zone, and resource.",
+    "source": "Google Cloud Documentation",
+    "url": "https://docs.cloud.google.com/compute/docs/instances/view-spot-preemption-price",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Google states that Spot VM preemption probability is generally low but variable, and that a VM preempted less than one minute after creation is not billed. No retrieved source reports a 2023 preemption percentage or CI failure percentage attributable to preemption.",
+    "source": "Google Cloud Documentation",
+    "url": "https://docs.cloud.google.com/compute/docs/instances/spot",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A retrieved empirical paper studies GitHub Actions workflow maintenance across almost 200 mature GitHub projects and ten programming languages, but it concerns workflow evolution rather than self-hosted-runner security, startup latency, Spot preemption, or cost.",
+    "source": "arXiv",
+    "url": "http://arxiv.org/pdf/2409.02366.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub documents that self-hosted runners are free for private repositories, while private-repository jobs on standard GitHub-hosted runners consume included compute usage and incur additional billing after that allowance is exhausted.[3][6]",
+    "source": "GitHub Docs — Billing and usage; GitHub Actions billing",
+    "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub’s documented standard Linux 2-core GitHub-hosted runner rate is USD 0.006 per minute; GitHub rounds each job’s minutes and partial minutes up to the nearest whole minute.[1][6]",
+    "source": "GitHub Docs — Actions runner pricing",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub’s current documentation records no GitHub platform charge for self-hosted runners; self-hosted usage remains free independently of included compute usage.[3][6]",
+    "source": "GitHub Docs — Billing and usage; GitHub Actions billing",
+    "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Google defines the Spot VM historical preemption rate as preempted Spot VMs divided by all Spot VMs that stopped running on a given day, for a specific machine type and zone; this is not a universal global rate.[7]",
+    "source": "Google Cloud Documentation — Understand preemption rate and pricing for Spot VMs",
+    "url": "https://docs.cloud.google.com/compute/docs/instances/view-spot-preemption-price",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Google states that Spot VM preemption provides 30 seconds for shutdown handling and that managed instance groups automatically recreate preempted instances when capacity is available.[9]",
+    "source": "Google Cloud — Spot VMs",
+    "url": "https://cloud.google.com/solutions/spot-vms",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The available 2024 peer-reviewed or empirical search results do not report a measured GitHub Actions job-start latency, self-hosted runner pool size, Spot VM preemption percentage, or CI failure percentage caused by preemption for the requested Google Cloud/private-repository scope.",
+    "source": "Available 2024 search results, including arXiv performance studies",
+    "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A 2024 empirical study found that GitHub Actions could detect performance changes up to 4.41% for sequential workloads, but it studied observability overhead and runtime environments rather than self-hosted-runner security, autoscaling, or CI reliability on Google Cloud.[11]",
+    "source": "arXiv — Overhead Measurement Noise in Different Runtime Environments",
+    "url": "http://arxiv.org/pdf/2411.05491.pdf",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "GitHub documents that self-hosted runners are free to use, while the organisation bears the cost of maintaining the runner machines; runner groups can restrict access to selected workflows, organisations, and repositories.",
+    "source": "GitHub Docs, About self-hosted runners",
+    "url": "https://docs.github.com/en/enterprise-server@3.13/actions/concepts/runners/about-self-hosted-runners",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub's current Actions runner-pricing documentation lists standard GitHub-hosted Linux rates including USD 0.002 per minute for 1-core x64 Linux, USD 0.006 per minute for 2-core x64 Linux, and USD 0.005 per minute for 2-core arm64 Linux; partial job minutes are rounded up to a whole minute.",
+    "source": "GitHub Docs, Actions runner pricing",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub's plans documentation states that standard GitHub-hosted runner usage in public repositories and self-hosted runner usage are free, while private-repository usage draws on included compute and additional usage is billed according to the account's plan.",
+    "source": "GitHub Docs, GitHub's Plans",
+    "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A contemporaneous third-party report says GitHub announced a USD 0.002-per-minute charge for self-hosted runners executing private-repository jobs from March 1, 2026, then postponed the change after user feedback; it also reports GitHub's claim that 96% of customers would see no bill change and that the affected remainder would have a median increase of about USD 13 per month.",
+    "source": "The Register, GitHub walks back plan to charge for self-hosted runners",
+    "url": "https://www.theregister.com/software/2025/12/17/github-walks-back-plan-to-charge-for-self-hosted-runners/2064954",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "The retrieved academic literature includes a large empirical study of GitHub Actions workflow maintenance covering almost 200 mature GitHub projects across ten programming languages, but its snippet does not report runner start latency, VM preemption, CI failure rates, or self-hosted-versus-hosted cost.",
+    "source": "arXiv, The Hidden Costs of Automation: An Empirical Study on GitHub Actions Workflow Maintenance",
+    "url": "http://arxiv.org/pdf/2409.02366.pdf",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A peer-reviewed paper describes Sher, a broker using ephemeral self-hosted runners and static workflow analysis to address GitHub Actions security risks, but the retrieved evidence does not provide a controlled comparison, sample size, measured job-start latency, or quantified reduction in compromise probability.",
+    "source": "Scientific Research Publishing, Sher: A Secure Broker for DevSecOps and CI/CD Workflows",
+    "url": "https://www.scirp.org/journal/paperinformation?paperid=133473",
+    "confidence": "LOW"
+  },
+  {
+    "claim": "GitHub’s current pricing documentation lists GitHub-hosted Linux runner rates of $0.002/minute for 1-core x64, $0.006/minute for 2-core x64, and $0.005/minute for 2-core arm64; billing rounds each job’s partial minutes up to the next whole minute. The cited documentation is dated October 2026, which is outside the requested current period if current means before that date.",
+    "source": "GitHub Docs - Actions runner pricing",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub announced a $0.002/minute Actions cloud-platform charge applying to workflows on both GitHub-hosted and self-hosted runners, with self-hosted billing beginning March 1, 2026. The retrieved announcement is dated December 15, 2025 and marked updated October 29, 2026.",
+    "source": "GitHub Resources - Pricing changes for GitHub Actions",
+    "url": "https://github.com/resources/insights/2026-pricing-changes-for-github-actions",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub’s billing documentation states that self-hosted runners are free independently of included compute usage, while private-repository GitHub-hosted usage consumes plan-included compute and additional eligible usage is billed. The same page lists standard public-repository GitHub-hosted runners as free.",
+    "source": "GitHub Docs - GitHub Actions billing",
+    "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The retrieved peer-reviewed or empirical results do not provide measured job-start latency, self-hosted-runner failure rates, Spot VM preemption rates, CI failures caused by preemption, autoscaling response times, or small-scale monthly Google Cloud costs for the requested comparison. The listed studies concern workflow use, maintenance, developer perception, or marketplace ecosystems rather than controlled runner infrastructure measurements.",
+    "source": "Search results for empirical GitHub Actions research",
+    "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A study of GitHub Marketplace automation examined 8,318 tools, comprising 440 Apps and 7,878 Actions across 32 categories; this is an ecosystem study, not a measurement of runner security, latency, reliability, or cost.",
+    "source": "arXiv - GitHub Marketplace for Automation and Innovation in Software Production",
+    "url": "http://arxiv.org/pdf/2407.05519.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "An empirical study of workflow maintenance examined almost 200 mature GitHub projects across ten programming languages; it addresses evolution and maintenance of workflow files, not self-hosted versus GitHub-hosted runner performance or security.",
+    "source": "arXiv - The Hidden Costs of Automation: An Empirical Study on GitHub Actions Workflow Maintenance",
+    "url": "http://arxiv.org/pdf/2409.02366.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "SHCRGuard: Security risk analysis of self-hosted CI/CD runners in GitHub Actions",
+    "source": "Journal of Systems and Software (2026) via Semantic Scholar",
+    "url": "https://doi.org/10.1016/j.jss.2026.113018",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Security regression visualization in CI/CD using trivy and GitHub actions",
+    "source": "CSDP (2025) via Semantic Scholar",
+    "url": "https://www.semanticscholar.org/paper/57c019b36db2c8b7d323a6f9011ecb049bc23670",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A Secure CI/CD Pipeline using GitHub Actions and Open Policy Agent (OPA) for Kubernetes Applications. As Kubernetes deployments become pervasive, risk of developer/configuration error causing severe misconfigurations continues to grow.",
+    "source": "2026 International Conference on Artificial Intelligence, Systems, and Emerging Technologies (ICAISET) (2026) via Semantic Scholar",
+    "url": "https://doi.org/10.1109/ICAISET66439.2026.11541481",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Migration of Jenkins Pipeline to GitHub Actions. Moving your continuous integration and continuous deployment (CI/CD) pipelines from Jenkins to GitHub Actions offers several benefits, including savings and a more flexible and secure hybrid model.",
+    "source": "International Journal For Multidisciplinary Research (2023) via Semantic Scholar",
+    "url": "https://doi.org/10.36948/ijfmr.2023.v05i06.8905",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Automated Application Deployment on Ubuntu Server Using GitHub Actions CI/CD Pipeline. In contemporary software development practices, the need to deploy applications quickly and accurately cannot be overemphasized to enable perpetual delivery.",
+    "source": "2026 International Conference on Innovations in Emerging Technologies for Sustainable Development (ICIETSD) (2026) via Semantic Scholar",
+    "url": "https://doi.org/10.1109/ICIETSD68684.2026.11584713",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A Self-Hosted Approach to Automatic CI/CD Using Open-Source Tools on Low-Power Devices. The software development process has widely adopted Continuous Integration and delivery (CI/CD), offering a comprehensive approach to streamlining the development process.",
+    "source": "Informatics (2024) via Semantic Scholar",
+    "url": "https://doi.org/10.1109/Informatics62280.2024.10900901",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Implementation of CI/CD Architecture Based on GitHub Actions and Docker on Low Resource Servers. Manual application integration and deployment often introduce severe operational bottlenecks, including high human error configuration risks and strict dependency on individual system administrators.",
+    "source": "Nuansa Informatika (2026) via Semantic Scholar",
+    "url": "https://doi.org/10.25134/ilkom.v20i2.596",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "An Empirical Study on Workflows and Security Policies in Popular GitHub Repositories. In open-source projects, anyone can contribute, so it is important to have an active continuous integration and continuous delivery (CI/CD) pipeline in addition to a protocol for reporting security concerns, especially in projects that are widely used and belong to the software s",
+    "source": "International Workshop on Support Vector Machines (2023) via Semantic Scholar",
+    "url": "https://doi.org/10.1109/SVM59160.2023.00006",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "GitHub Actions Beyond CI/CD: What You're Missing. Episode summary: Most developers treat GitHub Actions as a simple CI/CD tool — push code, run tests, done.",
+    "source": "Zenodo (CERN European Organization for Nuclear Research) (2026) via OpenAlex",
+    "url": "https://doi.org/10.5281/zenodo.19812229",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Automatic Security Assessment of GitHub Actions Workflows. The demand for quick and reliable DevOps operations pushed distributors of repository platforms to implement workflows.",
+    "source": "no listed venue (2022) via OpenAlex",
+    "url": "https://doi.org/10.1145/3560835.3564554",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Mitigating Security Issues in GitHub Actions. Collaborative practices have revolutionised the software development process, enabling distributed teams to seamlessly work together.",
+    "source": "no listed venue (2024) via OpenAlex",
+    "url": "https://doi.org/10.1145/3643662.3643961",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Quantifying Security Issues in Reusable JavaScript Actions in GitHub Workflows. GitHub's integrated automated workflow mechanism called GitHub Actions promotes the use of Actions as reusable building blocks in workflows.",
+    "source": "International Conference on Mining Software Repositories (MSR) (2024) via OpenAlex",
+    "url": "https://doi.org/10.1145/3643991.3644899",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Sher: A Secure Broker for DevSecOps and CI/CD Workflows. GitHub Actions, a popular CI/CD platform, introduces significant security challenges due to its integration with GitHub’s open ecosystem and its use of flexible workflow configurations.",
+    "source": "Journal of Software Engineering and Applications (2024) via OpenAlex",
+    "url": "https://doi.org/10.4236/jsea.2024.175018",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "CI/CD in the Wild: Mining GitHub Actions and GitLab CI/CD. Em anos recentes, a procura por métodos de desenvolvimento e entrega de software flexíveis tem vindo a aumentar.As empresas procuram formas de se adaptarem rapidamente a mudanças no mercado para conseguirem aproveitar tendências e evitarem serem superadas pela concorrência.No ent",
+    "source": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT) (2026) via OpenAlex",
+    "url": "https://openalex.org/W7202063746",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Unpacking Security Scanners for GitHub Actions Workflows. GitHub Actions is a widely used platform to automate the build and deployment of software projects through configurable workflows.",
+    "source": "arXiv (Cornell University) (2026) via OpenAlex",
+    "url": "https://doi.org/10.48550/arxiv.2601.14455",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Applying zero trust principles to self-hosted build agents in cloud environments. Unlike platform-hosted build agents, self-hosted CI/CD build agents are managed by the organization that uses them.",
+    "source": "no listed venue (2026) via Exa",
+    "url": "http://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Amdh%3Adiva-77412",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Konzeption und prototypische Realisierung einer sicheren Deployment-Architektur für selbst gehostete GitHub-Runner an der WHZ. Selbst gehostete GitHub-Runner ermöglichen die Ausführung von CI/CD-Workflows innerhalb organisationsspezifischer Infrastrukturen, sind jedoch mit Herausforderungen hinsichtlich Isolation, Persistenz und Wartbarkeit verbunden.",
+    "source": "no listed venue (2026) via Exa",
+    "url": "https://libdoc.whz.de/opus4/frontdoor/index/index/docId/19192",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Revisiting Security Practices for Github Actions Workflows. GitHub Actions, a built-in CI/CD service of GitHub released in 2019, has become one of the most widely adopted tools among developers for automating software development workflows.",
+    "source": "no listed venue (2025) via Exa",
+    "url": "https://doi.org/10.1109/icpc66645.2025.00016",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Testing GitHub projects on custom resources using unprivileged Kubernetes runners. GitHub is a popular repository for hosting software projects, both due to ease of use and the seamless integration with its testing environment.",
+    "source": "no listed venue (2023) via Exa",
+    "url": "https://doi.org/10.1145/3569951.3597586",
+    "confidence": "MEDIUM"
+  }
+]

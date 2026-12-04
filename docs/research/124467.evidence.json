@@ -1,0 +1,44 @@
+[
+  {
+    "claim": "There is no generally valid relative or absolute regression threshold: the appropriate threshold depends on context. A performance-regression dataset describes detection using either an absolute difference or a relative ratio, but explicitly says the required magnitude cannot be answered in general.[10]",
+    "source": "SAP performance-regression-data-set",
+    "url": "https://github.com/SAP/performance-regression-data-set",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "For operations below 1 ms, five repeated measurements are described as inconclusive because noise or chance error can dominate; the practitioner source recommends larger workloads and many repetitions.[5]",
+    "source": "Tangram Vision",
+    "url": "https://www.tangramvision.com/blog/how-to-benchmark-postgresql-queries-well",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Benchmarking guidance recommends warming the database before measurement so startup costs and cold caches do not affect results.[1]",
+    "source": "PlanetScale",
+    "url": "https://planetscale.com/blog/on-benchmarking",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A database benchmark methodology measures connection setup separately and excludes it from query execution timings; its reported PostgreSQL connection times are 18–20 ms for the listed workloads.[4]",
+    "source": "InsightTrack PERFORMANCE_BENCHMARK.md",
+    "url": "https://github.com/NishikantaRay/InsightTrack/blob/main/docs/PERFORMANCE_BENCHMARK.md",
+    "confidence": "LOW"
+  },
+  {
+    "claim": "A database benchmark source reports that initial connection time was 2.352 ms and advises avoiding network connections where possible because network-stack copying and context switches add measurement noise.[5]",
+    "source": "Tangram Vision",
+    "url": "https://www.tangramvision.com/blog/how-to-benchmark-postgresql-queries-well",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A serverless Postgres methodology intentionally measures both an activation request that includes startup overhead and subsequent connection times during normal operation, treating them as different latency questions.[3]",
+    "source": "Neon documentation",
+    "url": "https://neon.com/docs/guides/benchmarking-latency",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Official/practitioner examples use both relative and absolute thresholds: a Rust performance-testing API exposes a relative degradation threshold and an absolute duration threshold, while Chromium reports bot regressions in both terms.[2][7]",
+    "source": "sklears-compose documentation; Chromium Git documentation",
+    "url": "https://docs.rs/sklears-compose/0.2.0/sklears_compose/performance_testing/struct.RegressionThresholds.html; https://chromium.googlesource.com/chromium/src/+show/1d9d8e10e3ab307931662a9c413a7a7c6fcd4d11/docs/speed/addressing_performance_regressions.md",
+    "confidence": "MEDIUM"
+  }
+]

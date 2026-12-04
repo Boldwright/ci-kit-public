@@ -1,0 +1,64 @@
+{
+ "version": "1.182.1",
+ "errors": [
+  {
+   "code": 2,
+   "level": "warn",
+   "type": "Timeout",
+   "rule_id": "r1",
+   "message": "Timeout when running r1 on big.py:\n ",
+   "path": "big.py"
+  },
+  {
+   "code": 2,
+   "level": "warn",
+   "type": "Timeout",
+   "rule_id": "r3",
+   "message": "Timeout when running r3 on big.py:\n ",
+   "path": "big.py"
+  },
+  {
+   "code": 2,
+   "level": "warn",
+   "type": "Timeout",
+   "rule_id": "r4",
+   "message": "Timeout when running r4 on big.py:\n ",
+   "path": "big.py"
+  }
+ ],
+ "paths": {
+  "scanned": [
+   "big.py",
+   "small.py"
+  ]
+ },
+ "results": [
+  {
+   "check_id": "r1",
+   "path": "small.py",
+   "start": {
+    "line": 2,
+    "col": 1,
+    "offset": 10
+   }
+  },
+  {
+   "check_id": "r4",
+   "path": "small.py",
+   "start": {
+    "line": 2,
+    "col": 1,
+    "offset": 10
+   }
+  },
+  {
+   "check_id": "r1",
+   "path": "small.py",
+   "start": {
+    "line": 2,
+    "col": 11,
+    "offset": 20
+   }
+  }
+ ]
+}

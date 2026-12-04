@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" install"}]}
+    ],
+    "PreToolUse": [
+      {"matcher": "mcp__.*__(execute_sql|apply_migration)",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" run sql_guard"}]},
+      {"matcher": "Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" run open_pr_guard"}]},
+      {"matcher": "Bash|SendUserMessage",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" run deploy_claim_guard"}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "mcp__.*__execute_sql",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" run sql_guard"}]},
+      {"matcher": "Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" run push_tracking_guard"}]},
+      {"matcher": "Bash",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/bw_guards.py\" run deploy_claim_guard"}]}
+    ]
+  }
+}

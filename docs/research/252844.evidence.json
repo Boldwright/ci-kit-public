@@ -1,0 +1,98 @@
+[
+  {
+    "claim": "Git defines pre-commit as a client-side hook invoked before a commit is finalized and pre-push as a hook that can prevent a push; either hook can be bypassed or disabled by the developer, so server-side CI remains necessary for authoritative enforcement.",
+    "source": "Git Documentation; pre-commit documentation",
+    "url": "https://git-scm.com/docs/githooks",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The pre-commit framework documents using the same hooks in CI, including `pre-commit run --all-files`, while noting that checking only changed revisions can be faster.",
+    "source": "pre-commit",
+    "url": "https://pre-commit.com/",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "OWASP guidance recommends avoiding full test suites, slow SAST scans, and network-dependent checks in pre-commit; it assigns those checks to CI and says local hooks should be mirrored server-side.",
+    "source": "OWASP DevSecOps Guideline",
+    "url": "https://owasp.github.io/DevSecOpsGuideline/2-Process/2-2-Develop/2-2-1-Pre-commit/2-2-1-1-Pre-commit/",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A peer-reviewed study of CI failures analyzed 34,182 failing builds, representing 26% of observed builds, across 418 ING projects and 349 open-source Java projects; it reports 26% failing builds in both contexts.",
+    "source": "Vassallo et al., A Tale of CI Build Failures: an Open Source and an Industrial Case Study",
+    "url": "https://www.ifi.uzh.ch/seal/people/vassallo/vassalloICSME17.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The same study reports that ING used local unit-test execution before pushing, while relying on the build server mainly to verify integration among developers' changes.",
+    "source": "Vassallo et al., A Tale of CI Build Failures: an Open Source and an Industrial Case Study",
+    "url": "https://www.ifi.uzh.ch/seal/people/vassallo/vassalloICSME17.pdf",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A 2026 empirical study reports that 10–20% of Travis CI builds in cited prior work contain test failures and that a median 52% of failed builds were preceded by another failed build; these are CI-failure findings, not evidence that local mirrors reduce failures.",
+    "source": "Test Alert Snooze: An Empirical Study of Consecutive Test Failures on CI",
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol394-esem2026/LIPIcs.ESEM.2026.24/LIPIcs.ESEM.2026.24.pdf",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Oops, My Tests Broke the Build: An Explorative Analysis of Travis CI with GitHub. Continuous Integration (CI) has become a best practice of modern software development.",
+    "source": "International Conference on Mining Software Repositories (MSR) (2017) via OpenAlex",
+    "url": "https://doi.org/10.1109/msr.2017.62",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Continuous Integration Build Failures in Practice. Automated software testing is a popular method of quality control that aims to detect bugs before software is released to the end user.",
+    "source": "UWSpace (University of Waterloo) (2016) via OpenAlex",
+    "url": "https://openalex.org/W2524407269",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Managing Build Artifacts Using Maven and Nexus in CI/CD Workflows. Build artifacts which include all compiled results from binaries to packages and images and other deployment objects function as the core components of continuous integration/continuous delivery (CI/CD).",
+    "source": "Journal of Software Engineering and Simulation (2023) via OpenAlex",
+    "url": "https://doi.org/10.35629/3795-09128094",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Building Binary Extensions with pybind11, scikit-build, and cibuildwheel. Building binary extensions is easier than ever thanks to several key libraries.",
+    "source": "no listed venue (2022) via OpenAlex",
+    "url": "https://doi.org/10.25080/majora-212e5952-033",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Leveraging continuous integration in space avionics - a design using declarative build automation paradigm. There are several benefits when Continuous Integration (CI) is adopted for a software development project.",
+    "source": "OPUS Publication Server of the University of Stuttgart (University of Stuttgart) (2017) via OpenAlex",
+    "url": "https://doi.org/10.18419/opus-9295",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "HEART: automated build and test infrastructure for real-time controller development. The Herzberg Extensible Adaptive optics Real-Time Toolkit (HEART) is a complete framework written in C and Python for building next-generation Adaptive Optics (AO) system real-time controllers, with the performance needed for extremely large telescopes.",
+    "source": "SPIE Software and Cyberinfrastructure for Astronomy (2024) via OpenAlex",
+    "url": "https://doi.org/10.1117/12.3019134",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Leveraging pre-commit hooks for context-sensitive checklists: a case study.. The need to increase the efficiency of software development creates a demand for unobtrusive in-process means of software quality assurance that align well with agile processes.",
+    "source": "no listed venue (2015) via Exa",
+    "url": "https://subs.emis.de/LNI/Proceedings/Proceedings239/219.pdf",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Discipline: universal CI/CD gatekeeper and AI coding agent diff sentinel. Discipline is a CI/CD diff sentinel and AI coding agent gatekeeper built in Rust.",
+    "source": "no listed venue (2026) via Exa",
+    "url": "https://doi.org/10.5281/zenodo.23142152",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Approaches to Automating Architectural Structure Generation and Integrity Verification. The study focuses on engineering techniques that automate the generation of architectural structures and systematic verification of their integrity in large front-end codebases for state-regulated digital services in education and healthcare.",
+    "source": "no listed venue (2025) via Exa",
+    "url": "https://doi.org/10.70315/uloap.ulirs.2025.0204014",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "bartulem/usv-playpen: v0.10.6 — CI fix: prettier drift; harden pre-push gate. v0.10.6 — CI fix: prettier drift; harden pre-push gate Two non-runtime changes resolving the v0.10.5 CI failure and closing the gap that let it slip past the local gate: _metadata.yaml reformatted by prettier (single - double quotes on schema_version and empty-string scalars).",
+    "source": "no listed venue (2026) via Exa",
+    "url": "https://doi.org/10.5281/zenodo.20127627",
+    "confidence": "MEDIUM"
+  }
+]

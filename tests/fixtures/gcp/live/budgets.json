@@ -1,0 +1,28 @@
+[
+ {
+  "name": "billingAccounts/000000-000000-000000/budgets/b-1",
+  "displayName": "example-project monthly",
+  "budgetFilter": {
+   "projects": [
+    "projects/123456789012"
+   ],
+   "creditTypesTreatment": "INCLUDE_ALL_CREDITS"
+  },
+  "amount": {
+   "specifiedAmount": {
+    "currencyCode": "USD",
+    "units": "200"
+   }
+  },
+  "thresholdRules": [
+   {
+    "thresholdPercent": 0.5,
+    "spendBasis": "CURRENT_SPEND"
+   },
+   {
+    "thresholdPercent": 1,
+    "spendBasis": "FORECASTED_SPEND"
+   }
+  ]
+ }
+]

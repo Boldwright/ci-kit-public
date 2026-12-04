@@ -1,0 +1,128 @@
+[
+ {
+  "claim": "The Google SRE Workbook defines precision as the proportion of detected events that are significant and recall as the proportion of significant events detected. It presents detection time and reset time as additional evaluation dimensions, but does not report empirical sensitivity, specificity, precision, recall, or time-to-detect measurements from a controlled study.",
+  "source": "Google SRE Workbook - Alerting on SLOs",
+  "url": "https://sre.google/workbook/alerting-on-slos/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Workbook’s illustrative 30-day SLO configuration uses page alerts at 14.4x over 1 hour plus 5 minutes, page alerts at 6x over 6 hours plus 30 minutes, and ticket alerts at 1x over 3 days plus 6 hours. The long-window budget-consumption examples are 2%, 5%, and 10%, respectively.",
+  "source": "Google SRE Workbook - Alerting on SLOs",
+  "url": "https://sre.google/workbook/alerting-on-slos/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Google design rationale is that the long window establishes that enough error budget has been consumed to matter, while the short window confirms that the burn is ongoing; the Workbook suggests a short window approximately one-twelfth the long window.",
+  "source": "Google SRE Workbook - Alerting on SLOs",
+  "url": "https://sre.google/workbook/alerting-on-slos/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Workbook explicitly notes a trade-off: a 35x burn-rate strategy can have good precision and fast detection characteristics but low recall because some significant events may not persist in the required pattern. This contradicts any claim that higher burn-rate thresholds uniformly improve alert quality.",
+  "source": "Google SRE Workbook - Alerting on SLOs",
+  "url": "https://sre.google/workbook/alerting-on-slos/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The available evidence does not show a peer-reviewed or otherwise empirical head-to-head comparison of SLO burn-rate alerts against raw-metric threshold alerts reporting sensitivity, specificity, precision, recall, or time-to-detect.",
+  "source": "Search results covering peer-reviewed SLO burn-rate alert empirical studies",
+  "url": "https://www.linkedin.com/posts/cloudcockpit_microsoftcsp-riskmanagement-msp-activity-7496607923033444352-ubsQ",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The available sources do not provide empirical evaluations of the specific Google combinations—14.4x/1-hour/5-minute, 6x/6-hour/30-minute, or 1x/3-day/6-hour—for detection latency, precision, or recall.",
+  "source": "Google SRE Workbook - Alerting on SLOs",
+  "url": "https://sre.google/workbook/alerting-on-slos/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Azure Monitor can support scheduled-query-style alerting and telemetry-based rules, but the retrieved sources do not document a peer-reviewed or official Azure study measuring SLO burn-rate alert sensitivity, specificity, false-positive rate, false-negative rate, or broken-alert rate.",
+  "source": "Azure Monitor Alerts",
+  "url": "https://sre.azure.com/docs/capabilities/azure-monitor-alerts",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved material provides no empirical evidence that CI-enforced proof of SLI metric emission reduces broken-alert rates, and it reports no broken-alert percentage, study design, sample size, or before-and-after comparison.",
+  "source": "Search results for CI SLO alert metric emission broken-alert empirical study",
+  "url": "https://github.com/DrHazemAli/enterprise-system-design/blob/main/principles/reliability-and-operations/04-governed-change-canaries-and-rollback.md",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Error Budgeting Frameworks in Financial SRE Teams: A Practical Model.",
+  "source": "IJNS (2026)",
+  "url": "https://doi.org/10.55640/ijns-06-01-02",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "SRE-Llama: fine-tuned Llama, federated learning, blockchain and NFT enabled SRE platform.",
+  "source": "BCCA (2025)",
+  "url": "https://doi.org/10.1109/BCCA66705.2025.11229660",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "From Reactive to Predictive Reliability: AI-Driven Incident Management Pipelines for Enterprise-Scale SRE.",
+  "source": "JAICC (2025)",
+  "url": "https://doi.org/10.47363/jaicc/icaicc/2025(4)46",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Site Reliability Engineering Practices for Error Budget Management in Large-Scale Systems.",
+  "source": "IJAM (2025)",
+  "url": "https://doi.org/10.12732/ijam.v38i5s.366",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Survey on Automated Incident Management Practices in SRE for Cloud-Native Environments.",
+  "source": "ICEC2NT (2025)",
+  "url": "https://doi.org/10.1109/ICEC2NT65402.2025.11380120",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Reducing Alert Fatigue in Cloud Operations: A Practitioner's Approach to Scalable SRE Monitoring.",
+  "source": "no listed venue (2026)",
+  "url": "https://doi.org/10.36227/techrxiv.176765375.53124342/v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "SRE-Driven Reliability Framework for Enterprise Data Platforms.",
+  "source": "IJRPETM (2026)",
+  "url": "https://doi.org/10.15662/ijrpetm.2026.0904004",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Implementing Site Reliability Engineering (SRE) in Legacy Retail Infrastructure.",
+  "source": "TAJET (2025)",
+  "url": "https://doi.org/10.37547/tajet/volume07issue07-16",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Site Reliability Engineering (SRE): Bridging the Gap Between Development and Operations.",
+  "source": "TIJER (2025)",
+  "url": "https://doi.org/10.56975/tijer.v12i5.158197",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Creating Effective Alerts for Monitoring Distributed Systems.",
+  "source": "IJCTT (2025)",
+  "url": "https://doi.org/10.14445/22312803/ijctt-v73i5p122",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Site Reliability Engineering Practices for Enhancing Reliability of Large-Scale Cloud Services.",
+  "source": "IJCTT (2026)",
+  "url": "https://doi.org/10.14445/22312803/ijctt-v74i6p104",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Autonomous Observability: ML-Optimized SLO/SLA Enforcement.",
+  "source": "no listed venue (2024)",
+  "url": "https://doi.org/10.52710/cfs.915",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Review of Machine Learning Approaches for Real-Time Alerting in Service Level Objective Monitoring.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.1109/sse67621.2025.00026",
+  "confidence": "MEDIUM"
+ }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "claim": "A 2020 six-month empirical study of GitLab projects investigated configuration smells in continuous delivery pipelines and developed a linter for detecting pipeline-configuration problems. The available result does not report service-detection accuracy, missed services, false-positive rates, or manifest-to-production drift.",
+    "source": "Vassallo et al., Configuration smells in continuous delivery pipelines: a linter and a six-month study on GitLab",
+    "url": "https://zenodo.org/record/3860985/files/VassalloFSE2020.pdf",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A study on DevOps-toolchain anomaly detection describes comparing an incoming release with previous releases using predefined metrics before production, with human operators handling false positives and false negatives. The result is a proof of concept rather than a measured comparison of repository-derived service topology against declared inventories.",
+    "source": "Anomaly Detection in DevOps Toolchain",
+    "url": "http://arxiv.org/pdf/1909.12682.pdf",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A 2026 survey of API security in CI/CD reports uneven runtime coverage: many pipelines perform configuration checks and static scans but lack systematic behavioral baselining, anomaly alerts, and correlation between pipeline events and production API calls. It also reports false positives in some malware-analysis pipelines and missing validation logic in API-testing tools, but gives no service-topology detection rate.",
+    "source": "A Defence-Oriented Study of API Security in CI/CD Pipelines",
+    "url": "https://dl.acm.org/doi/10.1145/3785520.3785526",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Elastic’s CI/CD observability documentation recommends querying runtime service-health data after deployment and using observed error rates to continue or roll back deployments. This operational guidance favors runtime evidence for enforcement, but it is product documentation rather than a peer-reviewed accuracy study.",
+    "source": "Elastic Observability, CI/CD",
+    "url": "https://www.elastic.co/docs/solutions/observability/cicd",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The available evidence does not provide a validated comparison showing that systemd unit files, container files, deployment descriptors, or CI workflow definitions achieve a known service-detection accuracy, false-negative count, false-positive rate, or manifest-to-production drift percentage.",
+    "source": "Search results reviewed for peer-reviewed and empirical CI/CD, systemd, observability, and manifest-drift studies",
+    "url": "http://devsecopsschool.com/blog/sanitization/",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "AI-Powered Governance-as-Code for Secure Linux Operations in FinTech Infrastructure. FinTech infrastructures operate under strict requirements for confidentiality, integrity, availability, and regulatory compliance.",
+    "source": "Computer fraud & security (2025) via Semantic Scholar",
+    "url": "https://doi.org/10.52710/cfs.854",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "FractalX: Automated Migration of Modular Spring Boot Monoliths to Production-Ready Microservices via AST-Driven Static Decomposition. Migrating monolithic applications to microservices yields strategic benefits but incurs high costs from manual decomposition, infrastructure provisioning, and data consistency challenges.",
+    "source": "International Conference on Computing: Theory and Applications (2026) via Semantic Scholar",
+    "url": "https://doi.org/10.1109/ICCTA70480.2026.11706429",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Towards System-of-Systems Bill of Material Solution for Vulnerability Operational Impact Analysis. Modern systems rely on numerous third-party software components from various vendors and open-source repositories.",
+    "source": "International Conference on Trust, Security and Privacy in Computing and Communications (2025) via Semantic Scholar",
+    "url": "https://doi.org/10.1109/Trustcom66490.2025.00275",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Intelligent Policy Control Planes : AI-Driven Governance for Cloud, Data, and Autonomous Infrastructure. As enterprises accelerate cloud adoption and modernize distributed data platforms, managing infrastructure policies has become increasingly complex, driven by rapid service proliferation, ephemeral compute patterns, and the need to maintain consistent governance across heterogene",
+    "source": "International Journal of Scientific Research in Science and Technology (2023) via Semantic Scholar",
+    "url": "https://doi.org/10.32628/ijsrst2221193",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Urban Digital Twins and Infrastructure Resilience: A Quantum Topological Data Analysis Framework for Sustainable Smart Cities. Abstract Urban digital twins are evolving from asset-visualization platforms into analytical infrastructures for anticipating disruption, coordinating interdependent services, and governing sustainable urban transformation.",
+    "source": "no listed venue (2026) via OpenAlex",
+    "url": "https://doi.org/10.62311/nesx/rb4jy-978-81-689097-6-2",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "AI DRIVEN MISSION AWARE VULNERABILITY PRIORITIZATION FOR CLOUD NATIVE CRITICAL INFRASTRUCTURE. Objective: Cloud-native critical infrastructure concentrates operational responsibility in elastic, highly connected systems whose software composition and runtime topology change continuously.",
+    "source": "Journal for Technology and Science. (2026) via OpenAlex",
+    "url": "https://doi.org/10.61796/ipteks.v3i4.626",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Advanced Computing Frameworks for Distributed Training, Deployment, and Monitoring of Artificial Intelligence and Machine Learning Models. This study addresses a persistent operational problem in distributed AI and ML: many organizations can scale model training, but still experience reliability and governance breakdowns because training, deployment, and monitoring are implemented as fragmented toolchains rather tha",
+    "source": "no listed venue (2025) via OpenAlex",
+    "url": "https://doi.org/10.63125/rxb2cb66",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A topological analytics framework for preserving decision structure in supply chain inventory classification. Ineffective inventory classification compromises supply chain resilience when criteria selection methods conflate statistical prominence with decision utility.",
+    "source": "Supply Chain Analytics (2026) via OpenAlex",
+    "url": "https://doi.org/10.1016/j.sca.2026.100229",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Inferring and applying def-use like configuration couplings in deployment descriptors. When building enterprise applications on Java frameworks (e.g., Spring), developers often specify components and configure operations with a special kind of XML files named \"deployment descriptors (DD)\".",
+    "source": "no listed venue (2020) via Exa",
+    "url": "https://doi.org/10.1145/3324884.3416577",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Static Analysis of Infrastructure as Code: a Survey. The increasing use of Infrastructure as Code (IaC) in DevOps leads to benefits in speed and reliability of deployment operation, but extends to infrastructure challenges typical of software systems.",
+    "source": "no listed venue (2022) via Exa",
+    "url": "https://doi.org/10.1109/icsa-c54293.2022.00049",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Analyzing Declarative Deployment Code with Large Language Models. In the cloud-native era, developers have at their disposal an unprecedented landscape of services to build scalable distributed systems.",
+    "source": "no listed venue (2023) via Exa",
+    "url": "https://doi.org/10.5220/0011991200003488",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "Infrastructure as Code and Software Architecture Conformance Checking. This article asks the question whether it is possible to take advantage of infrastructure as code to improve the structure and behavior of the software through realizing the deployment concerns of a system's software architecture.",
+    "source": "no listed venue (2022) via Exa",
+    "url": "https://doi.org/10.1109/ms.2022.3213880",
+    "confidence": "MEDIUM"
+  }
+]

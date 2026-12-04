@@ -1,0 +1,27 @@
+name: issue-research
+
+# A fix or change proposed in an issue cites its research, like a pull request does (ported from
+# client-a/ci-kit-fork #26, Research Gate 69741). Labels the issue needs-research while it does not,
+# and removes the label once it does or once the issue stops being a proposal. Runs on issue events only,
+# so it is outside merge-gate; label changes made with the job token start no new run.
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  proposal:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write   # adds or removes the needs-research label
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout (the default branch's records)
+        with:
+          check: issue-research

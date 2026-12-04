@@ -1,0 +1,18 @@
+# Synthetic fixture: the grants example-project is meant to hold. No real project or account.
+scope = "projects/example-project"
+
+[[grant]]
+member = "serviceAccount:deployer@example-project.iam.gserviceaccount.com"
+role = "roles/run.admin"
+reason = "deploys the api service and the nightly job from the main branch through Workload Identity Federation"
+
+[[grant]]
+member = "group:platform-oncall@example.com"
+role = "roles/monitoring.editor"
+reason = "the on-call group tunes alert policies and snoozes during an incident they are handling"
+
+[[grant]]
+member = "serviceAccount:nightly@example-project.iam.gserviceaccount.com"
+role = "roles/secretmanager.secretAccessor"
+resource = "//secretmanager.googleapis.com/projects/123456789012/secrets/nightly-db-password"
+reason = "the nightly job reads its own database password and no other secret in the project"

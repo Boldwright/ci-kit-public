@@ -1,0 +1,2 @@
+<testsuites><testsuite name="pytest"><testcase classname="clip.tests.test_checks" name="test_cosine_matches_known_angles_and_rejects_bad_input" file="clip/tests/test_checks.py" line="26" time="0.000"><properties><property name="doc" value="Face similarity math is right on known angles and refuses embeddings of different sizes or all zeros." /></properties></testcase><testcase name="a record built from the plan passes with no errors" time="0.005141" classname="test" />
+	</testsuite></testsuites>

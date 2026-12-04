@@ -1,0 +1,226 @@
+[
+ {
+  "claim": "OpenTelemetry semantic conventions define common attribute names and meanings across traces, metrics, logs, profiles, and resources, intended to support standardized correlation and analysis across polyglot systems.",
+  "source": "OpenTelemetry - Semantic Conventions",
+  "url": "https://opentelemetry.io/docs/specs/otel/semantic-conventions/",
+  "confidence": "HIGH",
+  "relevance": "Provides the standard vocabulary for a CI completeness check.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The code conventions define code.function.name, code.line.number, code.file.path, and code.stacktrace. The cited current page explicitly specifies function, line, and stacktrace semantics; the supplied excerpt does not provide the code.file.path definition or a stability designation.",
+  "source": "OpenTelemetry - Code Attributes",
+  "url": "https://opentelemetry.io/docs/specs/semconv/registry/attributes/code/",
+  "confidence": "HIGH",
+  "relevance": "These attributes can identify the source location, but the available evidence does not establish universal runtime population or stability for every attribute.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "OpenTelemetry exception events must be named exception, and exception.message, exception.stacktrace, and exception.type should be populated. An exception should be recorded on the span when it remains unhandled at span end and causes an ERROR status.",
+  "source": "OpenTelemetry - Exceptions",
+  "url": "https://opentelemetry.io/docs/specs/otel/trace/exceptions/",
+  "confidence": "HIGH",
+  "relevance": "A CI test can inject an exception and assert event name, error status, type, message, and stacktrace.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "For exception log records, exception.message and exception.type are conditionally required and exception.stacktrace is recommended; instrumentations that also create spans should associate the exception event with the corresponding span context.",
+  "source": "OpenTelemetry - Semantic conventions for exceptions in logs",
+  "url": "https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/",
+  "confidence": "HIGH",
+  "relevance": "Supports checking that logs retain exception details and correlation context rather than relying on traces alone.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "OpenTelemetry trace semantic conventions have overall status Mixed, and the supplied evidence does not establish a universal stability status for every requested code, host, cloud, container, trace-log correlation, or tenant attribute.",
+  "source": "OpenTelemetry - Trace semantic conventions",
+  "url": "https://opentelemetry.io/docs/specs/semconv/general/trace/",
+  "confidence": "HIGH",
+  "relevance": "A blocking check must version and scope its required attributes instead of assuming all conventions are stable or mandatory.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The supplied OpenTelemetry sources define semantic requirements and recommendations but report no measured time-to-diagnosis, root-cause-identification accuracy, instrumentation CPU or latency overhead, stack-trace capture rate, or metric cardinality figure.",
+  "source": "OpenTelemetry - Semantic Conventions and Exceptions documentation",
+  "url": "https://opentelemetry.io/docs/specs/semconv/",
+  "confidence": "HIGH",
+  "relevance": "The standards establish data shape, not empirical proof that telemetry improves diagnosis or has acceptable production cost.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The supplied peer-reviewed or research-oriented results do not provide a verifiable sample size, diagnosis-time figure, root-cause accuracy percentage, or runtime-overhead percentage for the requested production scenario.",
+  "source": "ACNSCI Journal - Telemetry to solve dynamic analysis of a distributed system",
+  "url": "https://acnsci.org/journal/index.php/jec/article/download/728/734",
+  "confidence": "MEDIUM",
+  "relevance": "Evidence is insufficient to quantify benefits or validate a 1,000-tenant platform design.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available evidence contains no Google Cloud documentation figure for tenant identifier cardinality, SDK cardinality limits, metric-label cost, or a supported maximum of 1,000 tenants.",
+  "source": "Google Cloud documentation",
+  "url": "https://opentelemetry.io/docs/concepts/semantic-conventions/",
+  "confidence": "LOW",
+  "relevance": "Tenant propagation should not be approved on the basis of an unverified cardinality or cost assumption.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Enjoy your observability: an industrial survey of microservice tracing and analysis",
+  "source": "Empirical Software Engineering (2021) via OpenAlex",
+  "url": "https://doi.org/10.1007/s10664-021-10063-9",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 120. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2021",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Improving microservice failure diagnosis with llms and observability evidence. Large language model agents can synthesize heterogeneous operational telemetry, but a plausible explanation may still cite the wrong entity, confuse a downstream symptom with the initiating fault, or rely on observations that do not support a valid propagation path.The objective ",
+  "source": "CyberLeninK (CyberLeninka) via OpenAlex",
+  "url": "https://openalex.org/W7223485775",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "all",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your Microservices in Zero Code. Microservices are becoming more complicated, posing new challenges for traditional performance monitoring solutions.",
+  "source": "ACM SIGCOMM Conference (SIGCOMM) (2023) via OpenAlex",
+  "url": "https://doi.org/10.1145/3603269.3604823",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 50. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Observability in Microservices: From Traditional Monitoring to Distributed System Intelligence. The adoption of microservices structures has transformed the world of software development with unmatched scalability and responsiveness through which monolithic software can be broken down to separate units of manageable software.",
+  "source": "International Journal of Computer Technology and Electronics Communication (2022) via OpenAlex",
+  "url": "https://doi.org/10.15680/ijctece.2022.0506023",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Integration Platform Observability: Building End-to-End Tracing Across MuleSoft, Kafka, and Microservices. The overwhelming popularity of microservices and driving towards event-driven architectures are making it increasingly difficult to ensure visibility across an enterprise integration landscape.",
+  "source": "International Journal For Multidisciplinary Research (2025) via OpenAlex",
+  "url": "https://doi.org/10.36948/ijfmr.2025.v07i06.75739",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Designing a Comprehensive Observability Framework for Cloud-Native Microservices Using Monitoring Platforms to Improve System Visibility, Reliability, and Performance Analysis. Cloud native microservices architectures have transformed enterprise application development, yet their distributed and ephemeral nature has introduced significant challenges in system visibility, fault diagnosis, and performance assurance.",
+  "source": "Zenodo (CERN European Organization for Nuclear Research) (2019) via OpenAlex",
+  "url": "https://doi.org/10.5281/zenodo.19347227",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2019",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Observability and Fault-Tolerance Techniques for LLM-Agent Pipelines: A Systematic Comparison with Traditional Microservice Architectures. The deterministic failure and observability assumptions of blocking concurrent systems, such as microservice systems, impose hard constraints on introducing the non-deterministic failures that Large Language Model (LLM) agents can introduce into enterprise automation pipelines.",
+  "source": "International Journal of Intelligent Systems and Applications in Engineering (2025) via OpenAlex",
+  "url": "https://openalex.org/W7221580455",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Localizing and Explaining Faults in Microservices Using Distributed Tracing. Finding the exact location of a fault in a large distributed microservices application running in containerized cloud environments can be very difficult and time-consuming.",
+  "source": "no listed venue (2022) via Exa",
+  "url": "https://doi.org/10.1109/cloud55607.2022.00072",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 14. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Automated Analysis of Distributed Tracing: Challenges and Research Directions | Journal of Grid Computing. Distributed tracing can be used to help operators maintain observability in this highly distributed context, and find problems such as latency, and analyse their context and root cause.",
+  "source": "no listed venue (2021) via Exa",
+  "url": "https://doi.org/10.1007/s10723-021-09551-5",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2021",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Leveraging Distributed Tracing and Container Cloning for Replay Debugging of Microservices. Microservice architectures have gained prominence in recent years for building large-scale industrial distributed systems.",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://escholarship.org/uc/item/7dp9q7j5",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 4. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2020",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ }
+]

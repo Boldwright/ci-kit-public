@@ -1,0 +1,38 @@
+[
+ {
+  "claim": "GitHub recommends ephemeral self-hosted runners for autoscaling and explicitly does not recommend persistent self-hosted runners. An ephemeral runner receives one job and is then automatically deregistered; GitHub says this provides a clean environment per job and helps limit exposure to resources left by previous jobs or a compromised runner.",
+  "source": "GitHub Docs — Self-hosted runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub documents that a runner that does not pick up an assigned job within 60 seconds is re-queued, and that a job can remain queued until failing after 24 hours when no matching runner is available.",
+  "source": "GitHub Docs — Self-hosted runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "GitHub states that ephemeral runners are automatically deregistered after one job and recommends separate automation to wipe the runner afterward.",
+  "source": "GitHub Docs — Self-hosted runners reference",
+  "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A large empirical study examined GitHub Actions workflow evolution in almost 200 mature GitHub projects across ten programming languages, focusing on workflow maintenance.",
+  "source": "The Hidden Costs of Automation: An Empirical Study on GitHub Actions Workflow Maintenance",
+  "url": "http://arxiv.org/pdf/2409.02366.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved GitHub Actions research includes a benchmark-building study that uses GitHub Actions to collect and execute reproducible bug fixes, but the available result does not report whether mandatory executable changes or pre-fix-failing regression tests reduce later bug recurrence.",
+  "source": "GitBug-Actions: Building Reproducible Bug-Fix Benchmarks with GitHub Actions",
+  "url": "http://arxiv.org/pdf/2310.15642.pdf",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "How developers engage with static analysis tools in different contexts (Empirical Software Engineering, 2019); abstract-level evidence only.",
+  "source": "Empirical Software Engineering (2019) via OpenAlex",
+  "url": "https://doi.org/10.1007/s10664-019-09750-5",
+  "confidence": "HIGH"
+ }
+]

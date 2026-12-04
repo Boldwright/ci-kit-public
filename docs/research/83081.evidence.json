@@ -1,0 +1,101 @@
+[
+  {
+    "claim": "Semgrep documentation states that scan time generally scales linearly with the number of files, while file size matters; interfile rules scale worse than linearly as their number increases. No empirical scaling ratio for CPU cores or memory is provided.",
+    "source": "Semgrep documentation",
+    "url": "https://docs.semgrep.dev/kb/rules/rule-file-perf-principles",
+    "confidence": "HIGH",
+    "relevance": "Supports larger runners and rule/file reduction as plausible optimizations, but does not quantify expected speedup.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "The CLI default parallelism is --jobs=3 in the referenced CLI documentation; another Semgrep guide says local scan jobs normally correspond to detected cores, while --pro uses one job unless configured otherwise. The sources do not establish a benchmarked relationship between --jobs and runtime.",
+    "source": "Semgrep CLI reference; Semgrep local scans guide",
+    "url": "https://docs.semgrep.dev/cli-reference",
+    "confidence": "HIGH",
+    "relevance": "Shows that CPU parallelism is configurable, but provides no reliable speedup ratio for a 2-vCPU runner or larger runner.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "Semgrep recommends running full scans on the main branch and diff-aware scans on pull or merge requests; a diff-aware scan reports findings newly introduced after a baseline. Semgrep documentation also says managed scans run full scans at scheduled intervals.",
+    "source": "Semgrep documentation",
+    "url": "https://docs.semgrep.dev/deployment/add-semgrep-to-ci",
+    "confidence": "HIGH",
+    "relevance": "Supports scheduled full scans plus push/PR diff-aware scans as a practical time-saving pattern.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "Diff-aware scanning does not eliminate all scan work: Semgrep states that it performs scans at both the current head and the baseline ref. Findings already present at the baseline are not reported as newly introduced.",
+    "source": "Semgrep documentation",
+    "url": "https://docs.semgrep.dev/kb/semgrep-appsec-platform/missing-pr-comments",
+    "confidence": "HIGH",
+    "relevance": "Limits the expected speedup and identifies the principal coverage tradeoff: pre-existing findings are not surfaced in the diff result.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "The documented default per-rule/per-file timeout is 5 seconds, with three attempts by default. Lowering the timeout or threshold can speed scans but increases timeouts; increasing them can complete complex rules at the cost of runtime.",
+    "source": "Semgrep CLI reference; Semgrep CI environment variables",
+    "url": "https://docs.semgrep.dev/cli-reference",
+    "confidence": "HIGH",
+    "relevance": "Supports timeout tuning as a high-risk performance lever, but the source does not quantify missed-findings rates.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "Semgrep documents --max-target-bytes with a default of 1,000,000 bytes; files exceeding the limit are ignored. This can reduce runtime but creates a direct possibility of missed findings in skipped files.",
+    "source": "Semgrep CLI reference",
+    "url": "https://docs.semgrep.dev/cli-reference",
+    "confidence": "HIGH",
+    "relevance": "Provides a clear cost/coverage tradeoff for excluding large files.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "Semgrep states that when the default timeout is reached without completion, the rule/file attempt is retried according to --timeout-threshold; after the allowed attempts, the scan can time out that rule/file combination. The retrieved documentation does not explicitly quantify or fully describe which findings from that file remain available.",
+    "source": "Semgrep documentation",
+    "url": "https://docs.semgrep.dev/kb/rules/rule-file-perf-principles",
+    "confidence": "MEDIUM",
+    "relevance": "Indicates that timeout tuning can suppress analysis for particular rule/file combinations, but the precise finding-loss behavior is insufficiently documented in the retrieved material.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "Semgrep recommends reducing parallel jobs to one when memory usage is a problem, indicating a memory-versus-runtime tradeoff rather than a universally beneficial increase in parallelism.",
+    "source": "Semgrep troubleshooting documentation",
+    "url": "https://docs.semgrep.dev/kb/semgrep-code/semgrep-scan-troubleshooting",
+    "confidence": "HIGH",
+    "relevance": "Relevant to choosing larger runners: additional cores may help only if memory and workload parallelism support them.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "The retrieved Semgrep documentation recommends avoiding duplicate full-scan findings across branches and limiting full scans to the main branch, but it does not provide a quantitative rule-overlap count or a measured reduction from removing overlap between platform rules and open rule packs.",
+    "source": "Semgrep documentation",
+    "url": "https://docs.semgrep.dev/kb/semgrep-ci/why-duplicate-findings",
+    "confidence": "MEDIUM",
+    "relevance": "Supports deduplication operationally, but not a ranked, quantified performance benefit from removing overlapping rules.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "A peer-reviewed or empirical study directly measuring Semgrep Pro engine runtime versus CPU cores, memory, parallel CI jobs, timeout settings, scheduled scans, or rule overlap was not identified in the retrieved sources.",
+    "source": "Retrieved evidence set",
+    "url": "https://docs.semgrep.dev/semgrep-ci/ci-environment-variables-1",
+    "confidence": "LOW",
+    "relevance": "Prevents defensible numerical ranking of scan-time reduction, cost, or missed-findings risk.",
+    "period": "current",
+    "method": "search_snippet"
+  },
+  {
+    "claim": "The retrieved sources contain no current, environment-specific figures for the requested 20-minute job duration, 2-vCPU runner memory allocation, runner price per minute, scan-time scaling factor, rule execution seconds, missed-findings percentage, files skipped, findings suppressed, or rule-overlap count.",
+    "source": "Retrieved evidence set",
+    "url": "https://zenodo.org/records/10648093/files/online%20appendix%20build%20timeouts.pdf",
+    "confidence": "HIGH",
+    "relevance": "The available evidence supports qualitative ranking only; substituting vendor defaults for the actual shared CI kit would be misleading.",
+    "period": "current",
+    "method": "search_snippet"
+  }
+]

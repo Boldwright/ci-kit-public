@@ -1,0 +1,158 @@
+[
+ {
+  "claim": "A peer-reviewed empirical study analyzed more than 37,000 continuous-integration test logs and 76,000 version-control commits to evaluate information useful for regression-test optimization. The result is directly relevant to automated CI evidence, but the available result does not report a regression-detection percentage.",
+  "source": "ACM Digital Library",
+  "url": "https://dl.acm.org/doi/abs/10.1145/3460319.3464834",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2025 empirical study of open-source projects analyzed 739 commits and 1,499 method-level changes, with 958 changes receiving labels. It reports that 32.7% of method-level changes produced measurable performance impacts and that regressions occurred 1.3 times as often as improvements.",
+  "source": "arXiv",
+  "url": "https://arxiv.org/html/2508.07084v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The same study recommends integrating automated performance-regression detection into continuous integration and describes lightweight microbenchmarking as a way to detect regressions before production.",
+  "source": "arXiv",
+  "url": "https://arxiv.org/html/2508.07084v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A forecasting-benchmark study found that selectively choosing four datasets could make 46% of methods appear best in class and 77% rank in the top three; increasing tested datasets from three to six reduced the risk of incorrectly identifying the best method by about 40%.",
+  "source": "arXiv",
+  "url": "https://arxiv.org/html/2412.14435v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2026 large-scale study of 1,130 agent-authored and 1,130 human-authored performance pull requests found that roughly half of validated PRs reported no quantitative performance metric, and relevant trade-offs were rarely quantified.",
+  "source": "Semantic Scholar record",
+  "url": "https://www.semanticscholar.org/paper/b92e61fd726f9b230ef885bf90be47098beb6230",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "GitHub's ReviewBench documentation describes an open, reproducible benchmark built from real-world pull requests with human-reviewed ground truth, while warning that its 25-PR test set is small and not suitable for broad leaderboard conclusions.",
+  "source": "GitHub, ReviewBench",
+  "url": "https://github.com/review-bench/ReviewBench/blob/main/README.md",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Reproducibility and baseline reporting for dynamic multi-objective benchmark problems. Dynamic multi-objective optimization problems (DMOPs) are widely accepted to be more challenging than stationary problems due to the time-dependent nature of the objective functions and/or constraints.",
+  "source": "Annual Conference on Genetic and Evolutionary Computation (2022) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3512290.3528791",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Generic Performance Measurement in CI: The GeoMap Case Study",
+  "source": "Softwaretechnik-Trends (2023) via Semantic Scholar",
+  "url": "https://www.semanticscholar.org/paper/fc1f34bebe9c77dec708c5caa89add08e8df9939",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Investigating Reproducibility Challenges in LLM Bugfixing on the HumanEvalFix Benchmark. Benchmark results for large language models often show inconsistencies across different studies.",
+  "source": "Softw. (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.3390/software4030017",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Benchmarking the reproducibility of all-solid-state battery cell performance. The interlaboratory comparability and reproducibility of all-solid-state battery cell cycling performance are poorly understood due to the lack of standardized set-ups and assembly parameters.",
+  "source": "Nature Energy (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.1038/s41560-024-01634-3",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Reproducibility and accuracy of microscale thermophoresis in the NanoTemper Monolith: a multi laboratory benchmark study. Microscale thermophoresis (MST), and the closely related Temperature Related Intensity Change (TRIC), are synonyms for a recently developed measurement technique in the field of biophysics to quantify biomolecular interactions, using the (capillary-based) NanoTemper Monolith and ",
+  "source": "European Biophysics Journal (2021) via Semantic Scholar",
+  "url": "https://doi.org/10.1007/s00249-021-01532-6",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Sober Look at Progress in Language Model Reasoning: Pitfalls and Paths to Reproducibility. Reasoning has emerged as the next major frontier for language models (LMs), with rapid advances from both academic and industrial labs.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2504.07086",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "fev-bench: A Realistic Benchmark for Time Series Forecasting. Benchmark quality is critical for meaningful evaluation and sustained progress in time series forecasting, particularly with the rise of pretrained models.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2509.26468",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Interlaboratory Empirical Reproducibility Study Based on a GD&T Benchmark. The ASME Y14.5 geometric dimensioning and tolerancing (GD&T) and ISO-GPS (geometrical product specifications) standards define tolerances that can be added to components to achieve the necessary functionality and performance.",
+  "source": "Applied Sciences (2020) via Semantic Scholar",
+  "url": "https://doi.org/10.3390/app10144704",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Principles for Automated and Reproducible Benchmarking. The diversity in processor technology used by High Performance Computing (HPC) facilities is growing, and so applications must be written in such a way that they can attain high levels of performance across a range of different CPUs, GPUs, and other accelerators.",
+  "source": "International Conference for High Performance Computing, Networking, Storage and Analysis (SC) (2023) via OpenAlex",
+  "url": "https://doi.org/10.1145/3624062.3624133",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "RSRBENCH: REPRODUCIBILITY AND PERFORMANCE BENCHMARKING FOR REGIONAL SEISMIC RISK WORKFLOWS. Regional seismic risk assessment involves computational workflows that integrate hazard mapping, structural response analysis, and damage-and-loss estimation.",
+  "source": "Academic Journal of Architecture and Civil Engineering (2025) via OpenAlex",
+  "url": "https://doi.org/10.61784/ajace4020",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "exaCB: Reproducible Continuous Benchmark Collections at Scale Leveraging an Incremental Approach. The increasing heterogeneity of high-performance computing (HPC) systems and the transition to exascale architectures require systematic and reproducible performance evaluation across diverse workloads.",
+  "source": "arXiv (Cornell University) (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2603.22251",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "MooBench: A micro-benchmark for performance overhead measurement of observability tools. Understanding the runtime behavior of software is inherently difficult due to the unpredictability of the software's behavior itself and the non-determinism of underlying layers, such as Just-In-Time (JIT) compilation in virtual machines, operating system scheduling, and CPU freq",
+  "source": "The Journal of Open Source Software (2026) via OpenAlex",
+  "url": "https://doi.org/10.21105/joss.10400",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Performance Analysis of CI/CD Pipelines for Terraform-based Docker Deployments. Cloud-native software is heavily dependent on Continuous Integration and Continuous Delivery (CI/CD) pipelines to facilitate the process of automated, scalable and efficient deployment of applications.",
+  "source": "TRAP@NCI (National College of Ireland) (2025) via OpenAlex",
+  "url": "https://openalex.org/W7207990862",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Standardized and reproducible measurement of decision-making in mice. Progress in science requires standardized assays whose results can be readily shared, compared, and reproduced across laboratories.",
+  "source": "eLife (2021) via OpenAlex",
+  "url": "https://doi.org/10.7554/elife.63711",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Scaffold-Aware Evaluation Reveals Substantial Performance Inflation in EGFR pIC50 Benchmarks: A Reproducible Analysis on ChEMBL v33. Background. Quantitative structure–activity relationship (QSAR) modelling underpins computational drug discovery.",
+  "source": "ChemRxiv (2026) via OpenAlex",
+  "url": "https://doi.org/10.26434/chemrxiv.15002802/v1",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Towards Continuous Benchmarking. We present an automated performance evaluation framework that enables an automated workflow for testing and performance evaluation of software libraries.",
+  "source": "no listed venue (2019) via Exa",
+  "url": "https://doi.org/10.1145/3324989.3325719",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Automated System Performance Testing at MongoDB. Distributed Systems Infrastructure (DSI) is MongoDB's framework for running fully automated system performance tests in our Continuous Integration (CI) environment.",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://doi.org/10.1145/3395032.3395323",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Towards Collaborative Continuous Benchmarking for HPC. Benchmarking is integral to procurement of HPC systems, communicating HPC center workloads to HPC vendors, and verifying performance of the delivered HPC systems.",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.1145/3624062.3624135",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Practical Benchmarking Configurations for Reproducible Execution-Time Measurements of CI/CD-Style Workloads. Early detection of performance regressions during software development enables precise attribution of performance changes to specific code revisions and significantly reduces debugging effort and development costs.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.1145/3838807",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Toward Well-Provenanced Computer System Benchmarking: An Update (Technical Report) | OSTI.GOV. This report provides an update on the current design, implementation, and usage of bueno, a Python framework enabled by container technology that supports gradations of reproducibility for wellprovenanced benchmarking of sequential and parallel programs.",
+  "source": "no listed venue (2021) via Exa",
+  "url": "https://doi.org/10.2172/1822697",
+  "confidence": "MEDIUM"
+ }
+]

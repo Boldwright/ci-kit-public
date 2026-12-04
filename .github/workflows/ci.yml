@@ -1,0 +1,546 @@
+name: ci
+
+# ci-kit's own merge-gate: its tests, its mutation check, and its own action run on itself.
+
+on:
+  pull_request:
+    # edited: a changed description re-runs merge-gate, so fixing "In three sentences" clears the check.
+    # labeled/unlabeled: the type label decides which pr-summary sections apply, so a label change re-checks it.
+    # On either the heavy jobs reuse their passing result for the same commit (scripts/prior_result.py).
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]   # a branch push used to run everything a second time next to its pull_request run
+  schedule:
+    - cron: "17 11 * * 1"   # Mondays: every canary and the full scan, so a scanner update that stops catching shows up
+  workflow_dispatch:
+
+# Actions minutes (Research Gate 69870, 2026-10-30): GitHub bills every job rounded up to a whole
+# minute, and ci-kit alone billed about 1,270 minutes on 10-29, mostly 9 canaries x ~3.3 minutes on
+# every push AND every pull request event. A newer push to a pull request cancels the older run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+# Every job runs on Boldwright's own runners (bw-ci-runners), which use no Actions minutes. The org's Actions budget is
+# $0 since 2026-11-03 (n8n-platform #146), so a job that asks for a GitHub-hosted runner is refused before it starts,
+# as every job on ci-kit #106 was on 2026-11-17. tests/test_ci_minutes.py fails if a hosted runner comes back.
+# Two runner classes (CI runner latency plan, Research Gate 192869): light gate jobs ask for vars.RUNS_ON_FAST and the
+# test, scan and mutation jobs for vars.RUNS_ON_HEAVY. Both default to ubuntu-latest in this public repo (never a self-hosted runner); a repo variable
+# (a JSON list of labels) is set. tests/test_ci_minutes.py pins both defaults and which jobs belong to which class.
+jobs:
+  pytest:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: read   # prior_result.py reads this commit's earlier check runs on a description edit
+    outputs:
+      canaries: ${{ steps.canaries.outputs.list }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 2   # the pull request merge commit and its base, for the changed-file list
+      - name: Which canaries this run needs (scripts/canary_plan.py)
+        id: canaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/canary_plan.py >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - uses: ./   # ci-kit captures its own tests' telemetry, the same step every repo runs (ci-kit #12)
+        with:
+          check: capture
+      - name: n8n's expression parser for the n8n-expressions tests (pinned, from its lockfile)
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix scripts/n8n_expressions
+      - name: Browser and media tools for the quality-gate tests (axe-core and Lighthouse pinned, Playwright, ffmpeg)
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix scripts/site_gate_js
+          # Our runner VMs (bw-gcp, #108) cannot sudo without a password: the browser installs without its system
+          # libraries (a missing one fails the browser tests by name), and ffmpeg comes from pinned packages.
+          pip install -q playwright==1.63.0
+          python -m playwright install --with-deps chromium || python -m playwright install chromium
+          python scripts/install_browser_libs.py   # Chromium's libraries without sudo; LD_LIBRARY_PATH for later steps
+          bash scripts/install_media_tools.sh
+      - name: Run tests
+        run: python -m pytest -q tests --junitxml=junit.xml
+      - name: Every test with its rule (run Summary page)
+        if: always()
+        run: test -f junit.xml && python scripts/junit_summary.py junit.xml --tests >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: junit
+          path: junit.xml
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: telemetry-capture
+          path: telemetry-capture.json
+          if-no-files-found: error
+
+  mutation-check:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    # One pytest run per entry. Run one after another, 443 entries took 13m48s on the stacked #48 (2026-11-01). Since
+    # 2026-11-02 entries run in parallel (one worker per CPU) and a pull request runs only the entries it can affect;
+    # push and the weekly run still run every entry. The limit only stops a hung run; a passing run bills what it uses.
+    # 45 since 2026-11-19 (#116): on bw-gcp the full set (773 entries) took 24.5 minutes on main (8d9f9fc, 6572f38),
+    # and #116's 776 went past the 30-minute limit twice (run 44638393373, attempts 1 and 2), as VM speed varies.
+    # 60 since 2026-11-25: the full set (834) took 31 minutes on main at 3b22794 (run 45534389635), then went past 45
+    # on main at 6e4baa4 (run 45721285405) and on #135 twice (runs 45721584829, 45732444605) with no entry added.
+    # Locally the 834 entries need 33.5 minutes of pytest in all; most of the gap is VM speed.
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # --base needs the pull request's base commit
+      - name: Description edit only? Reuse this commit's passing result
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/prior_result.py mutation-check
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        if: steps.reuse.outputs.hit != 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+        if: steps.reuse.outputs.hit != 'true'
+      - name: n8n's expression parser for the n8n-expressions tests (pinned, from its lockfile)
+        if: steps.reuse.outputs.hit != 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix scripts/n8n_expressions
+      - name: Browser and media tools, so the quality-gate mutants meet the same tests as in pytest
+        if: steps.reuse.outputs.hit != 'true'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix scripts/site_gate_js
+          # Our runner VMs (bw-gcp, #108) cannot sudo without a password: the browser installs without its system
+          # libraries (a missing one fails the browser tests by name), and ffmpeg comes from pinned packages.
+          pip install -q playwright==1.63.0
+          python -m playwright install --with-deps chromium || python -m playwright install chromium
+          python scripts/install_browser_libs.py   # Chromium's libraries without sudo; LD_LIBRARY_PATH for later steps
+          bash scripts/install_media_tools.sh
+      - name: Every break is caught by its test
+        if: steps.reuse.outputs.hit != 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          args=()
+          if [ -n "$BASE_SHA" ]; then args+=(--base "$BASE_SHA"); fi
+          python scripts/mutation_check.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  descriptions:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: descriptions
+
+  otel-contract:
+    needs: pytest
+    if: always()
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read   # the files a PR changes (change-aware signals, Client A #24)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: otel-contract
+          junit-artifact: junit
+
+  security:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Description edit only? Reuse this commit's passing result
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/prior_result.py security
+      - uses: ./   # ci-kit tests its own action from this checkout
+        if: steps.reuse.outputs.hit != 'true'
+        with:
+          check: security
+          semgrep-app-token: ${{ secrets.SEMGREP_APP_TOKEN }}
+          semgrep-packs-job: "true"   # ci-kit #74: the free packs run in the semgrep-packs job below
+
+  # ci-kit #74 (Research Gate 83081): the free Semgrep packs in their own job, so each scan has its own time limit.
+  # ci-kit runs the split on itself; the canaries run security without it, so both paths run on every change.
+  semgrep-packs:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: read   # prior_result.py reads this commit's earlier check runs on a description edit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # the merge base for the diff-aware scan on a pull request
+      - name: Description edit only? Reuse this commit's passing result
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/prior_result.py semgrep-packs
+      - uses: ./
+        if: steps.reuse.outputs.hit != 'true'
+        with:
+          check: semgrep-packs
+          semgrep-app-token: ${{ secrets.SEMGREP_APP_TOKEN }}   # the same rules as when the packs ran in security
+
+  # n8n-expressions (ci-kit #16): the action passes on expressions n8n parses and fails on the PR #58 body and its kin.
+  n8n-expressions:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: n8n-expressions
+          n8n-workflows: tests/fixtures/n8n/pass/workflows/*.json
+      - id: broken
+        uses: ./
+        continue-on-error: true   # must fail; the next step requires that it did
+        with:
+          check: n8n-expressions
+          n8n-workflows: tests/fixtures/n8n/fail/workflows/*.json
+      - name: The check failed on the expressions n8n cannot parse
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+        run: test "$OUTCOME" = failure || { echo "n8n-expressions passed the c0915cfd body"; exit 1; }
+
+  pr-summary:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read   # looks up the run the summary links: this repo, this branch, this head commit, passed
+      issues: read    # looks up the planned-test issue each "Not tested" item links
+      pull-requests: write   # writes this run's link into "In three sentences" when it has none (ci-kit #22)
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: pr-summary
+
+  # ── process checks, ported from client-a/ci-kit-fork (2026-10-31) ──────────────────────────────
+  # Actions minutes (Research Gate 69870): fix-proof and socket finish in seconds when there is nothing to check
+  # (a pull request that fixes nothing, a push to main), about one billed minute each. They run on every event and
+  # pass by themselves there, because merge-gate counts a skipped job as failed. Neither reuses an earlier result
+  # on a description edit: an edit can add "Fixes #n", and Socket's answer is read again in seconds.
+  fix-proof:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # the pull request's base commit, checked out beside the head for the base run
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: fix-proof
+          fix-proof-setup: pip install -q -r requirements-dev.txt
+
+  # Ported from ci-kit-fork #87, #88, #89 (ci-kit #103). Report-only until each earns blocking (scripts/gate_rollout.py),
+  # so they are not in merge-gate's needs yet: a skipped job there counts as failed, and these run on pull requests only.
+  wiring:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write   # sets the gate:wiring label on a flagged pull request
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: wiring
+
+  fix-shape:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: fix-shape
+
+  pre-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: pre-review
+
+  socket:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: read   # reads Socket's Pull Request Alerts check run on the head commit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: socket
+
+  skips:
+    needs: pytest
+    if: always()
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write   # finds or opens the issue that tracks each ci-skips.toml entry
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: skips
+          junit-artifact: junit
+
+  # No real client name in any tracked file (TrustWright T1, 2026-12-03). The list is salted hashes in two repository
+  # secrets, so it never enters the repo or the log. A fork pull request gets no secrets and passes with a note, and
+  # the push to main after the merge runs it with the list (scripts/client_name_check.py).
+  client-names:
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - name: No real client name in any tracked file (scripts/client_name_check.py)
+        env:
+          CLIENT_NAME_HASHES: ${{ secrets.CLIENT_NAME_HASHES }}
+          CLIENT_NAME_SALT: ${{ secrets.CLIENT_NAME_SALT }}
+          CLIENT_NAME_FORK: ${{ github.event.pull_request.head.repo.fork || false }}
+        run: python3 scripts/client_name_check.py
+
+  # Weekly (and on demand): every open planned-test issue is inside its due date (Research Gate 70342).
+  # Not in merge-gate: a late promise is the repo's, not this pull request's, and it turns the Monday run red.
+  planned-tests:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # ci-kit tests its own action from this checkout
+        with:
+          check: planned-tests
+
+  # The security check must keep catching what it claims to catch. Each canary plants one known
+  # violation into this run's checkout (never pushed) and the security check must FAIL on it. The
+  # plain `security` job above is the control: the same check passing on the clean tree. A scanner
+  # that quietly stops catching something turns this job red. (Audit and canaries, 2026-10-28.)
+  #
+  # Which canaries run is decided in the pytest job (scripts/canary_plan.py): all of them weekly, on
+  # demand, and on any pull request that changes the security check or the canaries themselves; on
+  # other pull requests and pushes to main one placeholder entry ("none") that does no scanning.
+  # merge-gate still needs this job, so a failed or skipped canaries job still blocks.
+  canaries:
+    needs: pytest
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        canary: ${{ fromJSON(needs.pytest.outputs.canaries) }}   # each planted by scripts/plant_canary.sh
+    name: "canary: ${{ matrix.canary }}"
+    steps:
+      - name: No canary needed for this change
+        if: matrix.canary == 'none'
+        run: echo "This change does not touch the security check or the canaries (scripts/canary_plan.py); all canaries run weekly." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        if: matrix.canary != 'none'
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Plant the violation (committed locally so history scans see it; never pushed)
+        if: matrix.canary != 'none'
+        env:
+          CANARY: ${{ matrix.canary }}
+        run: |
+          scripts/plant_canary.sh "$CANARY"
+          git add -A
+          git -c user.name=canary -c user.email=canary@invalid commit -q -m "canary: plant one violation"
+      - id: scan
+        if: matrix.canary != 'none'
+        uses: ./
+        continue-on-error: true   # the scan is expected to fail; the next step requires that it did
+        with:
+          # packs-*: the same violation, caught by the free packs in their own job (ci-kit #74)
+          check: ${{ startsWith(matrix.canary, 'packs-') && 'semgrep-packs' || 'security' }}
+          semgrep-app-token: ${{ secrets.SEMGREP_APP_TOKEN }}
+      - name: The security check failed on the planted violation
+        if: matrix.canary != 'none'
+        env:
+          OUTCOME: ${{ steps.scan.outcome }}
+          NAME: ${{ matrix.canary }}
+        run: |
+          echo "canary: $NAME -> security check $OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          test "$OUTCOME" = failure || { echo "the security check did not catch $NAME"; exit 1; }
+
+  # ── performance (2026-10-31, Boldwright/ci-kit #10) ─────────────────────
+  # ci-kit's own scripts emit no telemetry, so the check is proven on a synthetic stand-in repo (tests/fixtures/perf-repo),
+  # the way canaries prove the security check: the unchanged copy must pass, and one more database call per lookup and a
+  # 3x slower call must each fail. This is the only run of the composite step's ABBA shell; the pytest job covers
+  # perf_compare.py. Actions minutes (Research Gate 69870): one job of about a minute on a pull request, reused on a
+  # description edit; the stand-in's suite takes under a second, so ABBA's four suite runs per check cost seconds here.
+  # A push or the weekly run skips it: merge-gate allows that skip (no base to compare), and only that one.
+  performance:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(vars.RUNS_ON_HEAVY || '["ubuntu-latest"]') }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: read   # prior_result.py reads this commit's earlier check runs on a description edit
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+          path: kit   # ci-kit itself; the workspace root becomes the stand-in repo
+      - name: Description edit only? Reuse this commit's passing result
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: kit   # ci-kit's own scripts/prior_result.py, so detect_runtime maps it to this repo's file
+        run: python3 scripts/prior_result.py performance
+      - name: The stand-in repo as base and head (synthetic, no client data)
+        if: steps.reuse.outputs.hit != 'true'
+        run: |
+          cp -r kit/tests/fixtures/perf-repo/. .
+          mkdir .perf-base && cp -r kit/tests/fixtures/perf-repo/. .perf-base/
+      - name: "Control: an unchanged head passes"
+        if: steps.reuse.outputs.hit != 'true'
+        uses: ./kit
+        with:
+          check: performance
+          test-command: python -m pytest -q -p no:cacheprovider tests
+          setup-command: pip install -q pytest==9.2.0
+      - name: "Plant: one more database call per lookup"
+        if: steps.reuse.outputs.hit != 'true'
+        run: |
+          sed -i 's/^QUERIES_PER_LOOKUP = 1$/QUERIES_PER_LOOKUP = 2/' app.py && grep -q '^QUERIES_PER_LOOKUP = 2$' app.py
+          mkdir .perf-base && cp -r kit/tests/fixtures/perf-repo/. .perf-base/   # the check moves the base out of the workspace
+      - id: more-work
+        if: steps.reuse.outputs.hit != 'true'
+        uses: ./kit
+        continue-on-error: true   # expected to fail; the next step requires that it did, for this reason
+        with:
+          check: performance
+          test-command: python -m pytest -q -p no:cacheprovider tests
+          setup-command: pip install -q pytest==9.2.0
+      - name: The extra call failed the check as more work
+        if: steps.reuse.outputs.hit != 'true'
+        env:
+          OUTCOME: ${{ steps.more-work.outcome }}
+        run: |
+          echo "plant: one more database call -> performance $OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          test "$OUTCOME" = failure && grep -q '`SELECT orders` more work: runs 24 times, base 12' "$RUNNER_TEMP/perf/report.md"
+      - name: "Plant: every call 3x slower"
+        if: steps.reuse.outputs.hit != 'true'
+        run: |
+          cp kit/tests/fixtures/perf-repo/app.py app.py
+          sed -i 's/^QUERY_MS = 10$/QUERY_MS = 30/' app.py && grep -q '^QUERY_MS = 30$' app.py
+          mkdir .perf-base && cp -r kit/tests/fixtures/perf-repo/. .perf-base/
+      - id: slower
+        if: steps.reuse.outputs.hit != 'true'
+        uses: ./kit
+        continue-on-error: true   # expected to fail; the next step requires that it did, for this reason
+        with:
+          check: performance
+          test-command: python -m pytest -q -p no:cacheprovider tests
+          setup-command: pip install -q pytest==9.2.0
+      - name: The slowdown failed the check as slower
+        if: steps.reuse.outputs.hit != 'true'
+        env:
+          OUTCOME: ${{ steps.slower.outcome }}
+        run: |
+          echo "plant: every call 3x slower -> performance $OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          test "$OUTCOME" = failure && grep -q '`SELECT orders` slower: median' "$RUNNER_TEMP/perf/report.md"
+
+  merge-gate:
+    needs: [pytest, mutation-check, n8n-expressions, descriptions, otel-contract, fix-proof, socket, skips, performance, security, semgrep-packs, pr-summary, canaries, client-names]
+    if: always()
+    runs-on: ${{ fromJSON(vars.RUNS_ON_FAST || '["ubuntu-latest"]') }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: ./   # the fixed set: descriptions, otel-contract, security, pr-summary, performance, plus own tests
+        with:
+          check: merge-gate
+          results: ${{ toJSON(needs) }}

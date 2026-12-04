@@ -1,0 +1,10 @@
+{
+  "name": "ci-kit-site-gate-js",
+  "private": true,
+  "description": "Pinned tools for the quality gates: axe-core (site-gate browse), the Lighthouse CLI (site-gate lighthouse) and ffprobe-static (media-gate on runners where apt needs a password).",
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "lighthouse": "13.6.0",
+    "ffprobe-static": "3.1.0"
+  }
+}

@@ -1,0 +1,158 @@
+[
+ {
+  "claim": "Azure Monitor stores traces and logs as searchable telemetry, and Application Insights can also receive custom metrics and events. Microsoft warns that request or response bodies and raw trace text can expose personally identifiable information, increase ingestion costs, and should be logged carefully.",
+  "source": "Azure Monitor; Microsoft Learn",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/app/application-insights-faq",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Microsoft guidance recommends redacting or minimizing personal data before it enters telemetry and specifically warns against storing secrets, credentials, tokens, or sensitive content in span attributes.",
+  "source": "Microsoft Learn - Monitor AI Agents with Application Insights",
+  "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/agents-view",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Microsoft OpenTelemetry configuration supports redacting URL query strings, including through span processors, and recommends this where query strings may contain sensitive values such as SAS tokens.",
+  "source": "Azure Monitor OpenTelemetry configuration",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/app/opentelemetry-configuration",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Azure Monitor documentation describes data transformation as a way to remove personal data before routing telemetry to Log Analytics, while also supporting centralized collection of logs, traces, and metrics.",
+  "source": "Azure Monitor Logs overview",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/logs/data-platform-logs",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved empirical literature includes a 2024 study titled An Empirical Study of Sensitive Information in Logs, but the available result describes regulatory analysis and a systematic literature review rather than reporting CI-time detector rates, false positives, planted-canary experiments, or developer-friction measurements.",
+  "source": "arXiv - An Empirical Study of Sensitive Information in Logs",
+  "url": "http://arxiv.org/pdf/2409.11313.pdf",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The retrieved systematic mapping study reports that log monitoring presents challenges around tooling and developers' logging decisions, but it does not quantify friction caused by privacy checks or compare allowlists, regexes, checksums, and canaries.",
+  "source": "Journal of Systems and Software / PMC - Log-based software monitoring: a systematic mapping study",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8114802/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "No retrieved source reports a current-period detection rate, false-positive rate, count of missed data types, developer-friction score, or check-induced leakage-risk score for CI-time sensitive-data detection in traces, logs, or metric labels.",
+  "source": "Evidence synthesis from retrieved sources",
+  "url": "https://docs.azure.cn/en-us/azure-monitor/app/opentelemetry-configuration",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Hypothesis Testing Approach to Sharing Logs with Confidence.",
+  "source": "CODASPY (2020) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3374664.3375743",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Sensitive Data Leakage Detection and Privacy Policy Analyzing Application for Android Systems (PriVot).",
+  "source": "ICAC (2021) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICAC54203.2021.9671075",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Data leakage detection in machine learning code: transfer learning, active learning, or low-shot prompting?",
+  "source": "PeerJ Computer Science (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.7717/peerj-cs.2730",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Data Leakage Detection.",
+  "source": "IJREAM (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.35291/2454-9150.2024.0153",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Secure Framework for Data Leakage Detection and Prevention in IoT Application.",
+  "source": "iSSSC (2022) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/iSSSC56467.2022.10051336",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Android sensitive data leakage prevention with rooting detection using Java function hooking.",
+  "source": "JKSU-CIS (2020) via Semantic Scholar",
+  "url": "https://doi.org/10.1016/j.jksuci.2020.07.006",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Performance Analysis of Data Leakage Detection System.",
+  "source": "INCET (2022) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/incet54531.2022.9824111",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Dangers of Rooting: Data Leakage Detection in Android Applications.",
+  "source": "Mobile Information Systems (2018) via OpenAlex",
+  "url": "https://doi.org/10.1155/2018/6020461",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Android data leakage and anomaly based Intrusion detection System.",
+  "source": "IDEA (2020) via OpenAlex",
+  "url": "https://doi.org/10.1109/idea49133.2020.9170738",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Guilt Detection Approach in Data Leakage Detection.",
+  "source": "IJCA (2015) via OpenAlex",
+  "url": "https://doi.org/10.5120/21091-3786",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Highly sensitive optical sensor system for blood leakage detection (off topic).",
+  "source": "Optics and Lasers in Engineering (1994) via OpenAlex",
+  "url": "https://doi.org/10.1016/0143-8166(94)90050-7",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "SDLog: A Deep Learning Framework for Detecting Sensitive Information in Software Logs.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1145/3833386",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Detection and Redaction of Sensitive Data in Application Logs using LLMs.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/icpcsn65854.2025.11034933",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Exploring Large Language Models' Potential for Privacy Leakage Detection in Android App Logs: An Empirical Study.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/ms.2025.3618099",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Use of Security Logs for Data Leak Detection: A Systematic Literature Review.",
+  "source": "no listed venue (2021) via Exa",
+  "url": "https://doi.org/10.1155/2021/6615899",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Kubernetes-Based AI Framework for Scalable PII Detection and Redaction in Application Logs.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/tensymp63728.2025.11144940",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Catamaran: User Privacy Violation Detection in Mobile Logging.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/secdev66745.2025.00013",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Detection of Data Exposures in Software Services Using a Large Language Model.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/sse67621.2025.00020",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A data protection approach for cloud-native applications (NIST IR 8505).",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.6028/nist.ir.8505",
+  "confidence": "MEDIUM"
+ }
+]

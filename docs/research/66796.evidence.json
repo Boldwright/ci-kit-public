@@ -1,0 +1,404 @@
+[
+ {
+  "claim": "The retrieved material does not provide a qualifying 2020-period, geography-neutral quantitative study with precision, recall, false-positive rate, F1, human-rater agreement, and sample size for claim-to-source attribution or entailment-based hallucination detection. The search results mainly identify Maynez et al. (2020) as foundational NLI-based factuality work without reporting its required figures here.",
+  "source": "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing",
+  "url": "https://aclanthology.org/volumes/2020.emnlp-main/",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Execution-based verification evaluates generated code by running it, and later benchmark literature describes pass@k as the probability that at least one of k samples is fully correct. The retrieved evidence does not provide a qualifying 2020 study or figures for infrastructure-change verification.",
+  "source": "Benchmarking code generation in large language models",
+  "url": "https://link.springer.com/article/10.1007/s10664-026-10904-5",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The available results do not report qualifying 2020 empirical measurements for self-consistency, sampling disagreement, uncertainty signals, LLM-as-judge reliability, judge bias, golden-set size, regression-set design, or reference staleness. No 2020 precision, recall, false-positive, agreement, F1, or benchmark-size figures for these methods were exposed.",
+  "source": "Search results for 2020 language-model hallucination detection and evaluation",
+  "url": "https://aclanthology.org/volumes/2020.emnlp-main/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A later evidence-chain detector study reports word-level precision 0.468, recall 0.654, F1 0.545, ROC-AUC 0.919, and sentence-level precision 0.952, recall 1.000, and F1 0.975 on a corpus of 140 source items, 840 responses, 2,250 sentences, and 23,284 word tokens. These results are not from 2020 and therefore cannot answer the requested period-specific question.",
+  "source": "Evidence-Chain Reliable RAG: Word-Level Hallucination Detection, Source Attribution, and Provenance Explanation for LLM Applications",
+  "url": "https://scipublication.com/index.php/JACS/article/view/387",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A later hallucination-detection study reports TruthfulQA evaluation across 50 questions, 5 target models, 250 sessions, and 2,260 claims, with F1 81.75%, precision 77.07%, and recall 87.11%. This is outside 2020 and is not sufficient evidence for general LLM-as-judge reliability or production false-positive cost.",
+  "source": "Prioritized Cross-Model Verification System for Hallucination Detection in Black-Box Large Language Models",
+  "url": "https://ieeexplore.ieee.org/document/11454122/",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Later execution-based code-generation work emphasizes that pass@k measures functional correctness directly but depends on test adequacy and coverage. Thus execution checks can be strong gates for tested behavior while missing untested semantic, security, or infrastructure risks.",
+  "source": "Dynamic Assessment of LLM Code Generation in Game Arenas",
+  "url": "https://arxiv.org/html/2602.04296v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "In a 2021 shared task on factual-error detection in generated text, the best hybrid system reported mistake-level recall of 0.841 and precision of 0.879; token-level recall was 0.668 and precision was 0.859. Another system reported mistake-level recall 0.691 and precision 0.756. The report states that semantically complex errors were harder to detect automatically, while the best systems achieved roughly 50% precision and recall for word-level errors.",
+  "source": "Generation Challenges: Results of the Accuracy Evaluation Shared Task",
+  "url": "https://aclanthology.org/2021.inlg-1.23.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2021 APPS benchmark evaluated generated Python code by running it against test cases and contained 10,000 programming problems; the test split averaged 21.2 test cases per problem, although some problems had only two.",
+  "source": "Measuring Coding Challenge Competence With APPS",
+  "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/c24cd76e1ce41366a4bbe8a49b02a028-Abstract-round2.html",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2021 APPS evidence reports benchmark size and execution-based evaluation but does not provide a detector precision, recall, false-positive rate, human-agreement statistic, or confidence-error calibration for execution checks themselves.",
+  "source": "Measuring Coding Challenge Competence With APPS",
+  "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/c24cd76e1ce41366a4bbe8a49b02a028-Abstract-round2.html",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The available 2021 evidence does not report numeric figure-to-citation verification performance, claim-to-source attribution precision or recall, self-consistency disagreement performance, LLM-as-judge reliability or bias, golden-set size effects, reference staleness effects, or uncertainty/confidence calibration specifically for the requested 2021 period.",
+  "source": "2021 INLG factual-error detection shared-task report; 2021 APPS benchmark",
+  "url": "https://aclanthology.org/2021.inlg-1.23.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2021 factual-error shared task used human fact-checking as the reference procedure; the report describes three screened Mechanical Turk workers annotating factual errors, but the retrieved material does not provide an agreement statistic or a complete annotation sample size.",
+  "source": "Generation Challenges: Results of the Accuracy Evaluation Shared Task",
+  "url": "https://aclanthology.org/2021.inlg-1.23.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The retrieved 2022-specific evidence is insufficient to report defensible precision, recall, false-positive rate, human-agreement, or F1 figures for claim attribution, entailment checking, self-consistency, LLM judges, uncertainty signals, or regression-set design.",
+  "source": "Search results reviewed for 2022 empirical hallucination-detection research",
+  "url": "https://arxiv.org/html/2605.02443",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Execution-based evaluation of generated code was represented by 2022 work, including a systematic evaluation of large language models of code and 2022 benchmarks such as ExeDS (534 Python items) and ODEX (945 Python items), but the retrieved material did not provide qualifying 2022 precision, recall, false-positive, F1, or human-agreement figures for hallucination detection.",
+  "source": "A systematic evaluation of large language models of code; ExeDS; ODEX",
+  "url": "https://arxiv.org/abs/2206.06441",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A later code-hallucination benchmark reports 5,663 Python code-generation tasks and says ChatGPT recognized more than 89% of hallucinations, but this evidence is dated 2023 or later and cannot be substituted for 2022 figures.",
+  "source": "Exploring and Evaluating Hallucinations in LLM Code Generation",
+  "url": "https://arxiv.org/abs/2404.00971",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Later reference-based work uses claim-triplet checking and reports a benchmark of 11,000 claim-triplets from 2,100 responses generated by seven LLMs, with improvements of 6.8–26.1 points and strong alignment with human judgments; these figures are not 2022 evidence.",
+  "source": "RefChecker: Reference-based Fine-grained Hallucination Checker and Benchmark for Large Language Models",
+  "url": "https://arxiv.org/abs/2405.14486",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Later research describes self-consistency, semantic-entropy, external-reference, NLI, and judge-based methods as distinct detection families, but the retrieved results do not supply qualifying 2022 comparative metrics or false-positive costs.",
+  "source": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+  "url": "https://arxiv.org/abs/2311.05232",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "GPT-4 used as an LLM judge achieved more than 80% agreement with human preferences on the MT-Bench and Chatbot Arena evaluations; one reported setup reached 85% agreement with humans versus 81% agreement among human experts.",
+  "source": "NeurIPS 2023, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper-Datasets_and_Benchmarks.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The same study identified position bias, verbosity bias, self-enhancement bias, and limited reasoning ability as important limitations of LLM-as-judge evaluations.",
+  "source": "NeurIPS 2023, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper-Datasets_and_Benchmarks.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "CodeHalu introduced execution-based detection and evaluated code hallucinations with CodeHaluEval, containing 8,883 samples from 699 tasks; generated code was run against test cases and tested across more than 15 repeated trials.",
+  "source": "CodeHalu: Investigating Code Hallucinations in LLMs via Execution",
+  "url": "https://arxiv.org/html/2405.00253v3",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A 2023 survey describes hallucination detection as including external-knowledge checks, sampling-based consistency verification, and other factuality-evaluation methods, while emphasizing unresolved limitations in retrieval-augmented systems.",
+  "source": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+  "url": "https://arxiv.org/pdf/2311.05232.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The 2023 uncertainty-based detection work proposes a reference-free method intended to detect hallucinations without external knowledge retrieval or repeated response sampling.",
+  "source": "Enhancing Uncertainty-Based Hallucination Detection with Stronger Focus",
+  "url": "https://arxiv.org/pdf/2311.13230.pdf",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "CodeHalu proposes execution-based verification for code hallucinations and evaluates 17 LLMs on CodeHaluEval, containing 8,883 samples from 699 tasks. The retrieved result reports benchmark scale and method, but not precision, recall, FPR, F1, or human-rater agreement.",
+  "source": "CodeHalu: Investigating Code Hallucinations in LLMs via Execution-based Verification",
+  "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240500253T/abstract",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2024 EMNLP benchmark reports 11,000 manually annotated claim triplets across three real-world task classes and seven LLMs for knowledge-centric hallucination detection. The retrieved result does not expose detector precision, recall, FPR, F1, or agreement figures.",
+  "source": "Knowledge-Centric Hallucination Detection",
+  "url": "https://aclanthology.org/2024.emnlp-main.395.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "On the 2024 OSACT Arabic factual-claim hallucination task, the retrieved table reports GPT-4 recall of 0.67 and Gemini recall of 0.58, with additional displayed values of 0.51/0.54 for GPT-4 and 0.38/0.34 for Gemini whose metric labels are not visible in the snippet.",
+  "source": "Can LLMs detect their Hallucinations",
+  "url": "https://aclanthology.org/2024.osact-1.17.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2024 semantic-verifier study evaluated claim decomposition, retrieval, NLI, and traceable citations on 19,998 FEVER development claims, obtaining FEVER Score 0.1696, Label Accuracy 0.5246, Evidence F1 0.0514, and ECE 0.143.",
+  "source": "Semantic Verifier for Post-hoc Answer Validation in Chat Platforms: Claim Decomposition, Evidence Retrieval, NLI, and Traceable Citations",
+  "url": "https://scipublication.com/index.php/JACS/article/view/304",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The semantic-verifier study used FEVER’s 19,998-claim development set and explicitly notes that title-only evidence approximation constrained retrieval quality.",
+  "source": "Semantic Verifier for Post-hoc Answer Validation in Chat Platforms: Claim Decomposition, Evidence Retrieval, NLI, and Traceable Citations",
+  "url": "https://scipublication.com/index.php/JACS/article/view/304",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2024 sources do not provide a reliable period-matched precision, recall, FPR, F1, or human-agreement comparison for self-consistency or sampling-disagreement hallucination detection.",
+  "source": "Perplexity",
+  "url": "https://www.alphaxiv.org/abs/2504.20799",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2024 sources do not provide a reliable period-matched evaluation of LLM-as-judge reliability, including judge position bias, verbosity bias, self-preference, or agreement with human raters, for the requested hallucination-detection settings.",
+  "source": "Perplexity",
+  "url": "https://arxiv.org/html/2511.00776v1",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2024 sources provide no quantitative study of golden-set size or reference-staleness effects for the requested applications, including a measured relationship between set size, months or years of reference staleness, and detection precision or recall.",
+  "source": "Perplexity",
+  "url": "https://openreview.net/pdf?id=5I39Zvlb3Y",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2024 sources provide no general, period-matched estimate of how confidence, uncertainty, or sampling disagreement predicts claim-level errors across research summaries, code fixes, and incident root-cause analyses.",
+  "source": "Perplexity",
+  "url": "https://www.connectedpapers.com/main/cd3d0d415ad97ea623df52c5743743fd8911db3e",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The available evidence supports execution tests as the strongest candidate for hard gating when generated code or infrastructure changes have deterministic, reproducible tests; CodeHalu establishes substantial benchmark coverage but does not show that execution success guarantees semantic correctness.",
+  "source": "CodeHalu: Investigating Code Hallucinations in LLMs via Execution-based Verification",
+  "url": "https://ui.adsabs.harvard.edu/abs/2024arXiv240500253T/abstract",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The available citation-verification evidence favors claim extraction plus retrieval and entailment checks as escalation signals rather than universal hard gates: the FEVER-based system achieved Label Accuracy 0.5246 but strict Evidence F1 only 0.0514.",
+  "source": "Semantic Verifier for Post-hoc Answer Validation in Chat Platforms: Claim Decomposition, Evidence Retrieval, NLI, and Traceable Citations",
+  "url": "https://scipublication.com/index.php/JACS/article/view/304",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A central contradiction to common advice is that a large benchmark or fluent verifier does not establish reliable production detection: the strongest directly reported 2024 citation-verification result combines moderate label accuracy with very poor complete-evidence F1, while the code benchmark reports scale without operating-point metrics.",
+  "source": "Semantic Verifier for Post-hoc Answer Validation in Chat Platforms: Claim Decomposition, Evidence Retrieval, NLI, and Traceable Citations; CodeHalu: Investigating Code Hallucinations in LLMs via Execution-based Verification",
+  "url": "https://scipublication.com/index.php/JACS/article/view/304; https://ui.adsabs.harvard.edu/abs/2024arXiv240500253T/abstract",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "HalluDetect reported 54.56% precision, 80.63% recall, and 68.92% F1 for LLM-based hallucination detection, outperforming its cited baselines by 22.47 percentage points in F1.",
+  "source": "EMNLP Industry Track 2025 - HalluDetect: Detecting, Mitigating, and Benchmarking Hallucinations in Large Language Models",
+  "url": "https://aclanthology.org/2025.emnlp-industry.128.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "PHANTOM reports substantial detector variation: Llama-3.3-70B-Instruct achieved 0.920 precision, 0.912 recall, and 0.916 F1, while Qwen2.5-7B achieved 0.549 precision, 0.998 recall, and 0.708 F1 on its seed dataset.",
+  "source": "NeurIPS 2025 - PHANTOM: A Benchmark for Hallucination Detection in Financial Long-Context QA",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b8badadce3f482ba340ff870f4894441-Paper-Datasets_and_Benchmarks_Track.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2025 mixed-context summarization study evaluated LLM-as-judge detection on FHSumBench and M-XSum and reported precision, recall, and F1 values, with displayed results in roughly the 0.37-0.47 range for some direct-generation evaluators.",
+  "source": "Findings of ACL 2025 - Evaluating LLMs' Assessment of Mixed-Context Hallucination in Summarization",
+  "url": "https://aclanthology.org/2025.findings-acl.847.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2025 study found LLM judges' agreement with human raters ranged from 47% to 78% by category, with overall agreement between 62% and 71%; it also found strong sensitivity to simple artifacts.",
+  "source": "ACL 2025 - Safer or Luckier? LLMs as Safety Evaluators Are Not...",
+  "url": "https://aclanthology.org/2025.acl-long.970.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Rating Roulette reports low intra-rater reliability for LLM judges across repeated runs and warns that apparent self-agreement can exceed human agreement without establishing replacement-level validity.",
+  "source": "Findings of EMNLP 2025 - Rating Roulette: Self-Inconsistency in LLM-As-A-Judge",
+  "url": "https://aclanthology.org/2025.findings-emnlp.1361.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2025 re-evaluation reports that ROUGE has very low precision for identifying factual errors, while LLM-as-judge methods have higher recall and closer alignment with human assessments; related reporting says established methods can lose up to 45.9% performance under human-aligned evaluation.",
+  "source": "arXiv 2025 - Re-evaluating Hallucination Detection in LLMs / The Illusion of Progress",
+  "url": "https://arxiv.org/abs/2508.08285",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2025 study of reasoning-based detectors found reasoning improved average accuracy but underperformed no-reasoning inference at strict low-false-positive-rate operating points; token-based scoring outperformed self-verbalized confidence for precision-sensitive deployment.",
+  "source": "arXiv 2025 - Reasoning's Razor: Reasoning Improves Accuracy but Can Hurt Recall at Critical Operating Points in Safety and Hallucination Detection",
+  "url": "https://arxiv.org/abs/2510.21049",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2025 CI/CD study evaluated LogSage on 367 GitHub failures, reporting over 98% precision, near-perfect recall, and an RCA-stage F1 improvement exceeding 38 percentage points over cited LLM baselines; a yearlong ByteDance deployment processed over 1.07 million executions with end-to-end precision above 80%.",
+  "source": "IEEE 2025 - LogSage: An LLM-Based Framework for CI/CD Failure Detection and Remediation with Industrial Validation",
+  "url": "https://ieeexplore.ieee.org/document/11334373/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2025 NAACL industry study used an internal benchmark of 1,400 examples consisting of 200 documents or transcripts summarized by seven systems, and compared it with the 1,700-example human-labeled SummAC benchmark; it reports token-level detection advantages and one independent-labeler precision check of 60% for 15 of 25 detections.",
+  "source": "NAACL Industry Track 2025 - Developing a Reliable, Fast, General-Purpose Hallucination Detection System",
+  "url": "https://aclanthology.org/2025.naacl-industry.72.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved 2025 evidence includes citation and numeric-factuality benchmarks, but it does not provide a reliable 2025 precision, recall, false-positive rate, or human-agreement figure specifically for claim-to-source attribution or figure-to-citation verification.",
+  "source": "Retrieved 2025 literature results",
+  "url": "https://aclanthology.org/2025.findings-emnlp.873.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Hallucination detection in LLM code generation: A sampling-based consensus verification approach",
+  "source": "International Conference on Automated Software Engineering (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1007/s10515-026-00605-0",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Fine-grained Hallucination Detection and Mitigation in Language Model Mathematical Reasoning. Hallucinations in large language models (LLMs) pose significant challenges in tasks requiring complex multi-step reasoning, such as mathematical problem-solving.",
+  "source": "Conference on Empirical Methods in Natural Language Processing (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2410.06304",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "LLM Hallucination Detection: HSAD. Although Large Language Models have demonstrated powerful capabilities in a wide range of tasks such as language understanding and code generation, the frequent occurrence of hallucinations during the generation process has become a significant impediment to their deployment in c",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2509.23580",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "HalluciNot: Hallucination Detection Through Context and Common Knowledge Verification. This paper introduces a comprehensive system for detecting hallucinations in large language model (LLM) outputs in enterprise settings.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2504.07069",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "LLM Hallucination Detection: A Fast Fourier Transform Method Based on Hidden Layer Temporal Signals. Hallucination remains a critical barrier for deploying large language models (LLMs) in reliability-sensitive applications.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2509.13154",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Probabilistic Framework for LLM Hallucination Detection via Belief Tree Propagation. This paper focuses on the task of hallucination detection, which aims to determine the truthfulness of LLM-generated statements.",
+  "source": "North American Chapter of the Association for Computational Linguistics (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2406.06950",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "HalluCounter: Reference-free LLM Hallucination Detection in the Wild!. Response consistency-based, reference-free hallucination detection (RFHD) methods do not depend on internal model states, such as generation probabilities or gradients, which Grey-box models typically rely on but are inaccessible in closed-source LLMs.",
+  "source": "IJCNLP-AACL (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2503.04615",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "(Im)possibility of Automated Hallucination Detection in Large Language Models. Is automated hallucination detection possible?",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2504.17004",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "CodeHalu: Investigating Code Hallucinations in LLMs via Execution-based Verification. Large Language Models (LLMs) have made significant progress in code generation, offering developers groundbreaking automated programming support.",
+  "source": "Proceedings of the AAAI Conference on Artificial Intelligence (2025) via OpenAlex",
+  "url": "https://doi.org/10.1609/aaai.v39i24.34717",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Assessing Llm Hallucinations And The Reliability Of Using LLms For Automated Hallucination Detection",
+  "source": "Research Square (2026) via OpenAlex",
+  "url": "https://doi.org/10.21203/rs.3.rs-9394250/v1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Systematic Literature Review on Hallucination Detection Methods in LLMs. Large Language Models (LLMs) are increasingly used across diverse applications, from healthcare and education to legal services and journalism.",
+  "source": "Tampere University Institutional Repository (Tampere University) (2026) via OpenAlex",
+  "url": "https://openalex.org/W7164982801",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "HaloScope: Harnessing Unlabeled LLM Generations for Hallucination Detection. The surge in applications of large language models (LLMs) has prompted concerns about the generation of misleading or fabricated information, known as hallucinations.",
+  "source": "neural information processing systems (2024) via OpenAlex",
+  "url": "https://doi.org/10.52202/079017-3270",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Chainpoll: A high efficacy method for LLM hallucination detection. Large language models (LLMs) have experienced notable advancements in generating coherent and contextually relevant responses.",
+  "source": "arXiv (Cornell University) (2023) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2310.18344",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Hallucination Detection in LLM-enriched Product Listings. E-commerce faces persistent challenges with data quality issue of product listings.Recent advances in Large Language Models (LLMs) offer a promising avenue for automated product listing enrichment.However, LLMs are prone to hallucinations, which we define as the generation of con",
+  "source": "Language Resources and Evaluation Conference (LREC) (2024) via OpenAlex",
+  "url": "https://doi.org/10.63317/4r7nnjatdqim",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Illusion of Progress: Re-evaluating Hallucination Detection in LLMs. Large language models (LLMs) have revolutionized natural language processing, yet their tendency to hallucinate poses serious challenges for reliable deployment.Despite numerous hallucination detection methods, their evaluations often rely on ROUGE, a metric based on lexical over",
+  "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP) (2025) via OpenAlex",
+  "url": "https://doi.org/10.18653/v1/2025.emnlp-main.1761",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Hallucination Detection in LLMs Using Spectral Features of Attention Maps. Large Language Models (LLMs) have demonstrated remarkable performance across various tasks but remain prone to hallucinations.Detecting hallucinations is essential for safetycritical applications, and recent methods leverage attention map properties to this end, though their effe",
+  "source": "Conference on Empirical Methods in Natural Language Processing (EMNLP) (2025) via OpenAlex",
+  "url": "https://doi.org/10.18653/v1/2025.emnlp-main.1239",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Survey of Automatic Hallucination Evaluation on Natural Language Generation. The rapid advancement of Large Language Models (LLMs) has brought a pressing challenge: how to reliably assess hallucinations to guarantee model trustworthiness.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2404.12041",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Hallucination Detection in Foundation Models for Decision-Making: A Flexible Definition and Review of the State of the Art | ACM Computing Surveys. ## 4 Detection and Mitigation Strategies Hallucination detection and mitigation methods can be classified into three types (white-, grey-, and black-box), depending on the available inputs to the algorithm.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1145/3716846",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Hallucination detection, verification, and correction in generative AI: A comprehensive survey. The rapid adoption of large language models (LLMs) and generative artificial intelligence (AI) systems has brought AI hallucinations to the forefront of contemporary natural language processing research.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.1016/j.nlp.2026.100231",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "HaluCheck: Explainable and verifiable automation for detecting hallucinations in LLM responses. # HaluCheck: Explainable and verifiable automation for detecting hallucinations in LLM responses Expert Systems with Applications.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1016/j.eswa.2025.126712",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "LENS: Layers of Evaluation of Hallucination in GenAI Systems. Large Language Models (LLMs) and Vision-Language Models (VLMs) demonstrate remarkable capabilities but remain vulnerable to hallucinations—producing plausible yet factually incorrect content—with error rates ranging from as low as 1.47% in clinical applications [1] to as high as ",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.1109/uv63228.2024.11189150",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Knowledge-Centric Hallucination Detection. Xiangkun Hu, Dongyu Ru, Lin Qiu, Qipeng Guo, Tianhang Zhang, Yang Xu, Yun Luo, Pengfei Liu, Yue Zhang, Zheng Zhang.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.18653/v1/2024.emnlp-main.395",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "RefChecker: Reference-based Fine-grained Hallucination Checker and Benchmark for Large Language Models. Large Language Models (LLMs) have shown impressive capabilities but also a concerning tendency to hallucinate.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2405.14486",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Uncertainty Quantification for Hallucination Detection in Large Language Models: Foundations, Methodology, and Future Directions. The rapid advancement of large language models (LLMs) has transformed the landscape of natural language processing, enabling breakthroughs across a wide range of areas including question answering, machine translation, and text summarization.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/mbits.2026.3691290",
+  "confidence": "MEDIUM"
+ }
+]

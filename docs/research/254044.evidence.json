@@ -1,0 +1,50 @@
+[
+  {
+    "claim": "Git defines hooks as optional programs invoked at specified points in Git execution. Documentation distinguishes client-side hooks, which run during operations such as commits and merges, from server-side hooks; client-side hooks are not copied when a repository is cloned.[1][2]",
+    "source": "Git Documentation; Pro Git",
+    "url": "https://git-scm.com/docs/githooks",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Git documentation describes hooks as supporting both pre-verification that can abort an operation and post-notification after an operation completes.[3]",
+    "source": "Git user-manual",
+    "url": "https://git-scm.com/docs/user-manual/2.46.0",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The official Git hook list includes post-checkout, which runs after checkout and is also invoked after git clone unless no checkout is requested.[1]",
+    "source": "Git Documentation",
+    "url": "https://git-scm.com/docs/githooks",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Git defines a shallow clone as incomplete history whose parent links are intentionally cut, and states that clone depth is set with --depth and can later be changed with git fetch --depth or removed with --unshallow.[3][4]",
+    "source": "Git user-manual; Git glossary",
+    "url": "https://git-scm.com/docs/user-manual/2.46.0",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Git defines remote-tracking branches as refs that follow another repository and generally match the right-hand side of a configured fetch refspec.[4]",
+    "source": "Git glossary",
+    "url": "https://git.github.io/htmldocs/gitglossary.html",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "A documented empirical study of GitHub Agentic Workflows analyzed 1,248 workflow files from 276 repositories and 20,841 commit-file events; it reports that workflow instructions had a median length of 556.5 words and that 62.1% contained code blocks.[5]",
+    "source": "arXiv - An Empirical Study of GitHub Agentic Workflows",
+    "url": "https://arxiv.org/html/2609.27263v1",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A case study of rules for AI coding agents reports 118 agent failures over six weeks in one personal system and identifies documentation drift as the largest failure class at 40.7%; the study mentions runtime hooks and pre-commit checks but does not establish comparative causal effectiveness.[6]",
+    "source": "arXiv - Lessons Outlive Their Failures: A Case Study of Rules for AI Coding Agents",
+    "url": "https://arxiv.org/html/2610.32578",
+    "confidence": "LOW"
+  },
+  {
+    "claim": "An empirical study of 567 Claude Code pull requests across 157 open-source projects reports that 83.8% were eventually merged and 54.9% of merged pull requests were integrated without further modification.[7]",
+    "source": "ACM - On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
+    "url": "https://dl.acm.org/doi/full/10.1145/3798166",
+    "confidence": "MEDIUM"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "id": "Vsos4ShrspwFUULk",
+  "name": "BW Daily Reel (faceless, Alexandra voice)",
+  "versionId": "c0915cfd",
+  "meta": {
+    "fixture": "The Generate node exactly as Boldwright/n8n-platform 0bcb52f (PR #58) exported it (deployed as n8n version c0915cfd); every other node removed. Used by tests/test_n8n_expressions.py and the n8n-expressions job in ci.yml."
+  },
+  "nodes": [
+    {
+      "id": "eb953d97-054d-4c81-ab2f-3748f2baf83d",
+      "name": "Generate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        176
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const SCHEMA = /*REEL_SCHEMA*/{\"type\":\"object\",\"properties\":{\"facts_used\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"topic_line\":{\"type\":\"string\"},\"beats\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"say\":{\"type\":\"string\"},\"frame\":{\"type\":\"object\",\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"cover\",\"point\",\"ask\"]},\"headline\":{\"type\":\"string\"},\"text\":{\"type\":\"string\"},\"loop_word\":{\"type\":\"string\"},\"artifact\":{\"anyOf\":[{\"$ref\":\"#/$defs/phone_text\"},{\"$ref\":\"#/$defs/sticky\"},{\"$ref\":\"#/$defs/checklist\"},{\"$ref\":\"#/$defs/receipt\"},{\"$ref\":\"#/$defs/calendar\"}]}},\"required\":[\"kind\",\"headline\"],\"additionalProperties\":false}},\"required\":[\"say\",\"frame\"],\"additionalProperties\":false}},\"caption\":{\"type\":\"string\"}},\"required\":[\"facts_used\",\"topic_line\",\"beats\",\"caption\"],\"additionalProperties\":false,\"$defs\":{\"phone_text\":{\"type\":\"object\",\"properties\":{\"type\":{\"const\":\"phone_text\"},\"top\":{\"type\":\"string\"},\"bubble\":{\"type\":\"string\"},\"reply\":{\"type\":\"string\"}},\"required\":[\"type\",\"top\",\"bubble\",\"reply\"],\"additionalProperties\":false},\"sticky\":{\"type\":\"object\",\"properties\":{\"type\":{\"const\":\"sticky\"},\"text\":{\"type\":\"string\"}},\"required\":[\"type\",\"text\"],\"additionalProperties\":false},\"checklist\":{\"type\":\"object\",\"properties\":{\"type\":{\"const\":\"checklist\"},\"items\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"done\":{\"type\":\"integer\"}},\"required\":[\"type\",\"items\",\"done\"],\"additionalProperties\":false},\"receipt\":{\"type\":\"object\",\"properties\":{\"type\":{\"const\":\"receipt\"},\"title\":{\"type\":\"string\"},\"items\":{\"type\":\"array\",\"items\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"total\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"type\",\"title\",\"items\",\"total\"],\"additionalProperties\":false},\"calendar\":{\"type\":\"object\",\"properties\":{\"type\":{\"const\":\"calendar\"},\"month\":{\"type\":\"string\"},\"marked\":{\"type\":\"array\",\"items\":{\"type\":\"integer\"}}},\"required\":[\"type\",\"month\",\"marked\"],\"additionalProperties\":false}}}/*END_REEL_SCHEMA*/; const gf = ($('Load Day Context').first().json.gen_failures || []).filter(x => x.generator === 'BW Daily Reel'); const learn = gf.length ? '\\n\\nPAST DRAFTS FAILED THESE CHECKS (times seen in 30 days). Avoid every one on the first try: ' + gf.map(x => x.failure + ' (' + x.times + 'x)').join(' | ') : ''; const sys = $json.sys.replace(\"Thor's cloned voice reads the script over hand-drawn desk-object frames. Thor is the speaker, first person.\", 'A female narrator (not Thor) reads the script over hand-drawn desk-object frames, speaking in second person to the owner watching. Never write as Thor or use I or we.'); return JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 3000, system: sys + learn, messages: [{ role: 'user', content: $json.user }], output_config: { format: { type: 'json_schema', schema: SCHEMA } } }); })() }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {}
+}

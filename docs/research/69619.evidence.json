@@ -1,0 +1,164 @@
+[
+ {
+  "claim": "A controlled empirical benchmark evaluated behavioral-change detection on 60 commits from six open-source Java projects. The approach generated tests that detected behavioral changes, but it applied to only 15.29% of commits because an existing unit test had to execute the modified code.",
+  "source": "Empirical Software Engineering - An approach and benchmark to detect behavioral changes of commits in continuous integration",
+  "url": "https://link.springer.com/article/10.1007/s10664-019-09794-7",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A large empirical dataset covers 8,093 commits across 12 open-source Java projects, including statement-level coverage for every test case, build results, code changes, and bug reports. The publication studies relationships between code changes, coverage evolution, and CI failures, but the available result does not report a direct comparison between diff-coverage gates and aggregate coverage thresholds.",
+  "source": "IEEE Computer Society - T-Evos: A Large-Scale Longitudinal Study on CI Test Execution and Failure",
+  "url": "https://www.computer.org/csdl/journal/ts/2023/04/09933015/1HVszPANgje",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "An empirical fault-localization study found that coverage changes overlapped with 67% of faulty methods identified through code coverage, while the faulty-method ratio in the reduced search space was seven times higher. This supports higher prioritization precision for coverage-change information, not complete defect recall.",
+  "source": "ASE 2022 - How Useful is Code Change Information for Fault Localization in Continuous Integration?",
+  "url": "https://petertsehsun.github.io/papers/ase2022_change_diff.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Change-aware mutation testing studied approximately 300 commits across C and Java project versions using a dataset of more than 10 million mutants. The authors report that analyzing up to 50 mutants would miss roughly 50–60% of relevant mutants, indicating that small change-scoped samples can have poor recall.",
+  "source": "ACM - Change-aware mutation testing for evolving systems",
+  "url": "https://dl.acm.org/doi/pdf/10.1145/3540250.3558911",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A recent practitioner/experimental report compared full-suite testing with coverage-based selection on 147 defects: the full suite found 147/147 (100%), while the coverage-based approach found 118/147 (80.30%). It did not report a false-positive rate for the coverage-based method, and the report is not sufficient to establish generality.",
+  "source": "JISEM - AgenticCI: An Empirical Evaluation of Autonomous Test Selection",
+  "url": "https://jisem-journal.com/index.php/journal/article/download/14072/6711/24907",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Semantic-aware two-phase test case prioritization for continuous integration.",
+  "source": "STVR (2023)",
+  "url": "https://doi.org/10.1002/stvr.1864",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Commit-Aware Learning-Based Test Case Prioritization for Continuous Integration.",
+  "source": "arXiv (2026)",
+  "url": "https://doi.org/10.48550/arXiv.2604.25363",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Context-Aware Sequential Ranking for Dynamic Test Case Prioritization in Continuous Integration.",
+  "source": "Mathematics (2026)",
+  "url": "https://doi.org/10.3390/math14183276",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Development of a method for automated integration of the Pentagon testing model into a CI/CD pipeline for microservice software.",
+  "source": "EEJET (2026)",
+  "url": "https://doi.org/10.15587/1729-4061.2026.360693",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Change-Aware Build Prediction Model for Stall Avoidance in Continuous Integration",
+  "source": "ESEM (2017)",
+  "url": "https://doi.org/10.1109/ESEM.2017.23",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Buildsheriff: Change-Aware Test Failure Triage for Continuous Integration Builds",
+  "source": "ICSE (2022)",
+  "url": "https://doi.org/10.1145/3510003.3510132",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "DRS-OSS: A Diff-Risk Scoring Tool for Continuous Integration Workflows.",
+  "source": "no listed venue (2025)",
+  "url": "https://arxiv.org/abs/2511.21964",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Targeted Test Selection Approach in Continuous Integration.",
+  "source": "ICSME (2025)",
+  "url": "https://doi.org/10.1109/ICSME64153.2025.00070",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A Class-level Test Selection Approach Toward Full Coverage For Continuous Integration.",
+  "source": "SEKE (2019)",
+  "url": "https://doi.org/10.18293/seke2019-011",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Security testing in continuous integration processes",
+  "source": "no listed venue (2017)",
+  "url": "https://openalex.org/W2748221190",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Test case selection and prioritization in continuous integration environment.",
+  "source": "Tampere University (2019)",
+  "url": "https://openalex.org/W2960104866",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Regression Test Selection Tool for Python in Continuous Integration Process.",
+  "source": "SANER (2021)",
+  "url": "https://doi.org/10.1109/saner50967.2021.00077",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Fault Localization Automation using Code Coverage Data and Diff Utilities.",
+  "source": "Lund University (2015)",
+  "url": "https://openalex.org/W888613140",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Fixing continuous integration tests from within the IDE with contextual information.",
+  "source": "ICPC (2022)",
+  "url": "https://doi.org/10.1145/3524610.3527908",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A large-scale study of test coverage evolution.",
+  "source": "ASE (2018)",
+  "url": "https://doi.org/10.1145/3238147.3238183",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Change-Aware Regression Test Prioritization using Genetic Algorithms.",
+  "source": "no listed venue (2022)",
+  "url": "https://doi.org/10.1109/seaa56994.2022.00028",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Change-Driven Testing.",
+  "source": "no listed venue (2019)",
+  "url": "https://doi.org/10.1007/978-3-030-29509-7_1",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Change-aware mutation testing for evolving systems.",
+  "source": "no listed venue (2022)",
+  "url": "https://doi.org/10.1145/3540250.3558911",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "An Approach and Benchmark to Detect Behavioral Changes of Commits in Continuous Integration.",
+  "source": "no listed venue (2019)",
+  "url": "https://doi.org/10.1007/s10664-019-09794-7",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "TREC: A Regression Test Recommender for Java Projects.",
+  "source": "no listed venue (2024)",
+  "url": "https://doi.org/10.1109/icsme58944.2024.00100",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Efficient Incremental Code Coverage Analysis for Regression Test Suites.",
+  "source": "no listed venue (2024)",
+  "url": "https://doi.org/10.1145/3691620.3695551",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "DiffTestGen: Change-Directed LLM-Based Testing for Exposing Behavioral Differences.",
+  "source": "arXiv (2026)",
+  "url": "https://doi.org/10.48550/arxiv.2607.16024",
+  "confidence": "MEDIUM"
+ }
+]

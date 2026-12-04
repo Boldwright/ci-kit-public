@@ -1,0 +1,158 @@
+[
+ {
+  "claim": "A study of 61 Travis CI projects found that 18% of test-suite executions failed; 13% of those failures were flaky, and among non-flaky failures, 26% were caused by defective or obsolete tests rather than the system under test. Only 0.38% of individual test-case executions failed in failed builds.",
+  "source": "IEEE/ACM International Conference on Software Engineering (FSE) - Measuring the Cost of Regression Testing in Practice",
+  "url": "https://www.cs.ubc.ca/~rtholmes/papers/fse_2017_labuschange.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The same 61-project study reports that 74% of non-flaky failures were caused by defects in the system under test, while 26% were attributable to the test suite itself.",
+  "source": "IEEE/ACM International Conference on Software Engineering (FSE) - Measuring the Cost of Regression Testing in Practice",
+  "url": "https://www.cs.ubc.ca/~rtholmes/papers/fse_2017_labuschange.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A practitioner-oriented benchmarking reference recommends calibrating CI thresholds by running an unchanged benchmark suite 5–10 times, estimating the observed variance as the noise floor, and setting thresholds above it; it gives illustrative variance ranges of 5–10% for self-hosted runners and 5–10% noisy-neighbor variance for shared runners.",
+  "source": "dotnet-artisan - CI Benchmarking Reference",
+  "url": "https://github.com/novotnyllc/dotnet-artisan/blob/main/plugins/dotnet-artisan/skills/dotnet-testing/references/ci-benchmarking.md",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A study of continuous test selection using historical code churn and test outcomes evaluated prioritization with precision, recall, and F-measure; its evidence came from semi-structured interviews and workshops with practitioners at Ericsson and Axis Communications.",
+  "source": "Chalmers University of Technology - Supporting Continuous Integration by Code-Churn",
+  "url": "https://www.cse.chalmers.se/~miroslaw/papers/2015_continous_test_selection_cr.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The code-churn study defines false positives as tests recommended for execution that do not fail according to ground truth, and evaluates recommendations using precision, recall, and F-measure.",
+  "source": "Chalmers University of Technology - Supporting Continuous Integration by Code-Churn",
+  "url": "https://www.cse.chalmers.se/~miroslaw/papers/2015_continous_test_selection_cr.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2026 Firefox case study constructed a production-derived dataset of human-confirmed performance regressions aligned with Autoland history and evaluated risk-aware batching across thousands of historical commits; the best configuration reduced test executions by 32.4%, mean feedback time by 3.8%, and maximum time-to-culprit by 26.2%, with ROC-AUC up to 0.694 for commit-risk prediction.",
+  "source": "arXiv - Risk-Aware Batch Testing for Performance Regression Detection",
+  "url": "https://arxiv.org/abs/2604.00222",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2026 CockroachDB paper describes a production CI strategy combining targeted per-PR A/B microbenchmarking with a broader weekly suite and states that it reports false-positive rates and developer engagement over one year.",
+  "source": "ACM - Multi-Tiered Microbenchmark Regression Detection in a Production Database CI Pipeline",
+  "url": "https://dl.acm.org/doi/10.1145/3810991.3811636",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "An Environment Adaptation Agent of Reinforcement Learning in Continuous Integration Test Case Prioritization.",
+  "source": "IJSEKE (2025)",
+  "url": "https://doi.org/10.1142/s0218194025500792",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Comparative study of machine learning test case prioritization for continuous integration testing.",
+  "source": "Software Quality Journal (2022)",
+  "url": "https://doi.org/10.1007/s11219-023-09646-0",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Test Case Prioritization Using Ant Colony Optimization to Improve Fault Detection and Time.",
+  "source": "JIWE (2026)",
+  "url": "https://doi.org/10.33093/jiwe.2026.5.1.19",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Effect of Time Window on the Performance of Continuous Regression Testing",
+  "source": "ICSME (2016)",
+  "url": "https://doi.org/10.1109/ICSME.2016.77",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "From Code Changes to Performance Variations: A Predictive Approach for Microbenchmark Prioritization.",
+  "source": "IJCNN (2025)",
+  "url": "https://doi.org/10.1109/IJCNN64981.2025.11228104",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Regression Automation: Methods to Reduce Testing Time and Improve Product Quality.",
+  "source": "IJIRMPS (2024)",
+  "url": "https://doi.org/10.37082/ijirmps.v12.i4.232360",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "TE-TCP-Net: Parallel Transformer-Encoders for Test Case Prioritization.",
+  "source": "AITest (2026)",
+  "url": "https://doi.org/10.1109/AITest70988.2026.00026",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Multi-perspective Regression Test Prioritization for Time-Constrained Environments",
+  "source": "QRS (2015)",
+  "url": "https://doi.org/10.1109/QRS.2015.31",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The Use of Change Point Detection to Identify Software Performance Regressions in a Continuous Integration System.",
+  "source": "ICPE (2020)",
+  "url": "https://doi.org/10.1145/3358960.3375791",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Continuous Performance Engineering In Devops: Integrating Load Testing Into Ci/Cd Pipelines.",
+  "source": "JIER (2025)",
+  "url": "https://openalex.org/W7216949401",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Performance regression detection in DevOps.",
+  "source": "ICSE-Companion (2020)",
+  "url": "https://doi.org/10.1145/3377812.3381386",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A learning algorithm for optimizing continuous integration development and testing practice.",
+  "source": "Software Practice and Experience (2018)",
+  "url": "https://doi.org/10.1002/spe.2661",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Hunter: Using Change Point Detection to Hunt for Performance Regressions.",
+  "source": "no listed venue (2023)",
+  "url": "https://doi.org/10.48550/arxiv.2301.03034",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "On the Detection of Performance Regression Introducing Code Changes: Experience from the Git Project.",
+  "source": "no listed venue (2022)",
+  "url": "https://doi.org/10.1109/stc55697.2022.00036",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Performance regression testing target prioritization via performance risk analysis.",
+  "source": "no listed venue",
+  "url": "https://doi.org/10.1145/2568225.2568232",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Real-time Framework for Detecting Efficiency Regressions in a Globally Distributed Codebase.",
+  "source": "no listed venue (2018)",
+  "url": "https://doi.org/10.1145/3219819.3219858",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Identifying Performance Changes Using Peass.",
+  "source": "no listed venue (2021)",
+  "url": "https://doi.org/10.5446/52703",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A Combined Approach to Performance Regression Testing Resource Usage Reduction.",
+  "source": "no listed venue (2025)",
+  "url": "https://doi.org/10.1145/3727582.3728690",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Change Point Detection in Software Performance Testing.",
+  "source": "no listed venue (2020)",
+  "url": "https://doi.org/10.1145/3358960.3375791",
+  "confidence": "MEDIUM"
+ }
+]

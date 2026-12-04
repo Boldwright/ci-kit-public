@@ -1,0 +1,422 @@
+[
+ {
+  "claim": "CI-Repair-Bench evaluated 567 real GitHub Actions CI failures from 103 repositories using full CI re-execution; the best-performing LLM achieved an 18.9% repair-success rate. Failures involving environment, dependency, and configuration issues were harder than localized formatting or lint failures.",
+  "source": "CI-Repair-Bench: A Repository-Aware Benchmark for Automated Patch Validation via CI Workflows",
+  "url": "https://arxiv.org/html/2604.27148v1",
+  "confidence": "MEDIUM",
+  "relevance": "Supports conservative auto-fix gating and human escalation for non-localized failures, but reports patch success rather than stall, retry, lease, or escalation rates.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 1
+ },
+ {
+  "claim": "A study of five APR agents across 500 real-world repair tasks found success rates of 66\u201373% on easy tasks but only 4.8\u201319% on hard tasks; agents failed to trigger the underlying issue 40\u201360% of the time, and 22% of issues failed across all configurations.",
+  "source": "Understanding Automated Program Repair Agents Through the Lens of Traceability: An Empirical Study",
+  "url": "https://arxiv.org/html/2506.08311",
+  "confidence": "HIGH",
+  "relevance": "Provides empirical evidence for failure detection and validation gaps; it supports bounded attempts and escalation, but does not measure queue-level silent stalls or control-pattern effectiveness.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 2
+ },
+ {
+  "claim": "An empirical study of 7,745 agent traces and 3,000 repair attempts found an average of 8.8 test runs per task, with agent-specific ranges of 2\u201319. OpenCode retried more frequently, and only 11% of its failed cases passed self-validation.",
+  "source": "To Run or Not to Run: Analyzing the Cost-Effectiveness of Code Execution in LLM-Based Program Repair",
+  "url": "https://dl.acm.org/doi/10.1145/3832113",
+  "confidence": "HIGH",
+  "relevance": "Directly supports retry budgets, cost limits, and independent validation; it demonstrates retry variability but does not establish that max-retry caps or circuit breakers reduce failure rates.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 3
+ },
+ {
+  "claim": "The same study found that restricting execution reduced tokens by 56\u201362% and wall-clock time by 48\u201354% for Claude Code while producing only a 1.25-percentage-point, statistically nonsignificant resolve-rate gap versus unrestricted execution.",
+  "source": "To Run or Not to Run: Analyzing the Cost-Effectiveness of Code Execution in LLM-Based Program Repair",
+  "url": "https://dl.acm.org/doi/10.1145/3832113",
+  "confidence": "HIGH",
+  "relevance": "Contradicts the common assumption that more execution and retries necessarily improve repair outcomes; supports circuit-breaking or resource-aware execution policies.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 4
+ },
+ {
+  "claim": "A study of 181 failed attempts on 52 of 75 real Python bugs found that adding failure memory to retries did not reliably improve pass rates; all point estimates were positive, but none was statistically significant after correction.",
+  "source": "What Does a Repair Agent Gain from Remembering Its Failure? An Exploratory Study on Real Python Bugs",
+  "url": "https://arxiv.org/pdf/2610.41433",
+  "confidence": "MEDIUM",
+  "relevance": "Contradicts advice to repeat failures with increasingly rich context as a generally effective control; supports explicit retry caps and escalation rather than unbounded reflective loops.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 5
+ },
+ {
+  "claim": "A 2026 EMNLP study reported resolved-issue rates of 49.00% with one retry, 50.00% with three retries, and 51.67% with five retries.",
+  "source": "Refine: A General Context-Aware Agent for Evolving Program Repair",
+  "url": "https://aclanthology.org/2026.findings-emnlp.210.pdf",
+  "confidence": "MEDIUM",
+  "relevance": "Shows a small measured benefit from additional retries in one repair setting, but it does not test infinite loops, max-retry caps, or queue controls and therefore does not justify unbounded retries.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 6
+ },
+ {
+  "claim": "A study of 404 multi-hunk bugs and 1,616 repair trajectories found that failed repairs consumed 33%\u2013440% more input tokens and required 35%\u2013330% more execution time; agents did not fail fast.",
+  "source": "Beyond Accuracy: Behavioral Dynamics of Agentic Multi-Hunk Repair",
+  "url": "https://dl.acm.org/doi/10.1145/3860529",
+  "confidence": "HIGH",
+  "relevance": "Supports circuit breakers, time budgets, and escalation on repeated failure because unsuccessful trajectories can consume substantially more resources.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 7
+ },
+ {
+  "claim": "A study of 500 real-world repair tasks found that agents often produced verbose or overfitted patches that passed existing tests without solving the root cause; test generation and regression-test selection were major bottlenecks.",
+  "source": "Understanding Automated Program Repair Agents through Traceability: An Empirical Study",
+  "url": "https://dl.acm.org/doi/10.1145/3832285",
+  "confidence": "MEDIUM",
+  "relevance": "Supports idempotent workflow state, independent validation, and human review; passing CI alone is not sufficient evidence of correctness.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 8
+ },
+ {
+  "claim": "An empirical study of agentic pull requests reported that each additional failed CI check reduced the odds of merge by about 15%.",
+  "source": "Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests",
+  "url": "https://arxiv.org/html/2601.15195",
+  "confidence": "MEDIUM",
+  "relevance": "Supports escalation thresholds based on repeated failed checks, although this is an association with merge outcomes rather than a controlled test of a workflow control.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 9
+ },
+ {
+  "claim": "A benchmark of 100 real-world Java build failures from 63 BugSwarm projects reported patch success rates of up to 28% for Agentless, 35% for SWE-Agent, and 13% for AutoCodeRover.",
+  "source": "CI-Bench: A Framework for Evaluating Large Language Model Tools on CI Failures",
+  "url": "https://dl.acm.org/doi/10.1145/3774748.3787606",
+  "confidence": "HIGH",
+  "relevance": "Provides comparative empirical evidence that automated repair remains unreliable; it supports conservative promotion and human escalation but does not measure operational stalls or queue controls.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 10
+ },
+ {
+  "claim": "The searched peer-reviewed and empirical sources report repair accuracy, failed validation, retries, execution cost, and CI outcomes, but no current-period study was found reporting stall rate, lease or lock expiry rate, missed-human-escalation rate, or wasted-run rate for GitHub PR auto-fix loops.",
+  "source": "Search coverage across the cited APR and CI-repair studies",
+  "url": "https://dl.acm.org/doi/10.1145/3832113",
+  "confidence": "MEDIUM",
+  "relevance": "These are the requested operational quantities, and their absence prevents evidence-based ranking of lease heartbeats, dead-letter queues, or escalation controls by measured reduction.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 11
+ },
+ {
+  "claim": "No cited study experimentally compared lease or visibility timeouts with heartbeats, max-retry caps, dead-letter queues, idempotent state machines, or circuit breakers in an automated program-repair or GitHub CI auto-fix population.",
+  "source": "Search coverage across the cited APR and CI-repair studies",
+  "url": "https://www.semanticscholar.org/paper/873d969ca2c16ab4ea6093047ac7bde107f6e01b",
+  "confidence": "MEDIUM",
+  "relevance": "Control-pattern recommendations must therefore be treated as systems-engineering analogies or design hypotheses rather than measured APR evidence.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet",
+  "run_item": 12
+ },
+ {
+  "claim": "HAFixAgent: History-Aware Automated Program Repair Agent",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2511.01047",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 6. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 13
+ },
+ {
+  "claim": "PATCHAGENT: A Practical Program Repair Agent Mimicking Human Expertise",
+  "source": "USENIX Security Symposium (2025) via Semantic Scholar",
+  "url": "https://www.semanticscholar.org/paper/b07de7825deb942c548489371657935d78f8bf8b",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 65. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 14
+ },
+ {
+  "claim": "SemAgent: A Semantics Aware Program Repair Agent. Large Language Models (LLMs) have shown impressive capabilities in downstream software engineering tasks such as Automated Program Repair (APR).",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2506.16650",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 11. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 15
+ },
+ {
+  "claim": "Agentic Bug Reproduction for Effective Automated Program Repair at Google. Bug reports often lack sufficient detail for developers to reproduce and fix the underlying defects.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2502.01821",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 34. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 16
+ },
+ {
+  "claim": "How Safe Are AI-Generated Patches? A Large-scale Study on Security Risks in LLM and Agentic Automated Program Repair on SWE-bench. Large language models (LLMs) and agentic frameworks are increasingly used for development tasks such as automated program repair (APR).",
+  "source": "ACM Transactions on Software Engineering and Methodology (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3861341",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 16. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 17
+ },
+ {
+  "claim": "KeBugFix: Automated Program Repair Framework Based on Code Retrieval Enhancement and LLM Agent. Automated program repair (APR) has emerged as a promising solution to mitigate the escalating cost and complexity of software maintenance, yet current approaches suffer from inefficiencies in problem localization and excessive token consumption when employing large language model",
+  "source": "BigData Congress [Services Society] (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/BigData66926.2025.11402633",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 18
+ },
+ {
+  "claim": "Adversarial Bug Reports as a Security Risk in Language Model-Based Automated Program Repair. Large Language Model (LLM) - based Automated Program Repair (APR) systems are increasingly integrated into modern software development workflows, offering automated patches in response to natural language bug reports.",
+  "source": "IEEE Working Conference on Mining Software Repositories (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3793302.3793352",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 6. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 19
+ },
+ {
+  "claim": "Beyond SWE-Bench: A Compiler-Assisted Pipeline for Multi-language Automated Program Repair",
+  "source": "Mexican International Conference on Artificial Intelligence (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1007/978-3-032-09044-7_9",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 20
+ },
+ {
+  "claim": "A Survey of Learning-based Automated Program Repair. Automated program repair (APR) aims to fix software bugs automatically and plays a crucial role in software development and maintenance.",
+  "source": "ACM Transactions on Software Engineering and Methodology (2023) via OpenAlex",
+  "url": "https://doi.org/10.1145/3631974",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 300. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 21
+ },
+ {
+  "claim": "Adversarial Testing of Automated Program Repair Agents for Security Vulnerabilities. Software agents with Large Language Models (LLMs) are designed for Automated Program Repair (APR) tasks, raising the possibility that, in the near future, APR agents will fix bugs automatically without much human intervention.",
+  "source": "arXiv (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2609.15963",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 2. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 22
+ },
+ {
+  "claim": "CI-Repair-Bench: A Repository-Aware Benchmark for Automated Patch Validation via CI Workflows. Continuous Integration (CI) enforces repository-level correctness through multi-stage workflows and is central to modern software development, yet diagnosing and repairing CI failures remains challenging.",
+  "source": "arXiv (2026) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2604.27148",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 2. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 23
+ },
+ {
+  "claim": "What\u2019s in a Benchmark? The Case of SWE-Bench in Automated Program Repair. The rapid progress in Automated Program Repair (APR) has been fueled by advances in AI, particularly large language models (LLMs) and agent-based systems.",
+  "source": "IEEE/ACM International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP) (2026) via OpenAlex",
+  "url": "https://doi.org/10.1145/3786583.3786904",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 10. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 24
+ },
+ {
+  "claim": "RegoMender: A Multi-agent Framework for Automated Rego Policy Repair. Policy-as-Code (PaC) has emerged as a foundational paradigm in cloud-native systems.",
+  "source": "IEEE/ACM International Conference on Automated Software Engineering (ASE) (2026) via OpenAlex",
+  "url": "https://doi.org/10.1145/3832783.3837490",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 25
+ },
+ {
+  "claim": "AutoAudit: An Agentic AI-Based Framework for Automated Data Leakage Detection, Repair and Verification in Machine Learning Pipelines. Machine learning workflows can produce misleading performance estimates when information that should remain unavailable during training influences preprocessing, feature construction, model selection, or evaluation.",
+  "source": "International Journal for Research Trends and Innovation (2026) via OpenAlex",
+  "url": "https://doi.org/10.56975/ijrti.v11i11.303343",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 26
+ },
+ {
+  "claim": "SecureFixAgent: A Hybrid LLM Agent for Automated Python Static Vulnerability Repair. Modern software development pipelines face growing challenges in securing large codebases with extensive dependencies.",
+  "source": "International Conference on Machine Learning and Applications (2025) via OpenAlex",
+  "url": "https://doi.org/10.1109/icmla66185.2025.00212",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 12. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 27
+ },
+ {
+  "claim": "LLM-Driven CI Failure Diagnosis and Automated Repair: From GitHub Actions Logs to Patch Recommendation. Continuous Integration (CI) pipelines surface regressions early but also produce long, noisy logs.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.51903/jtie.v4i1.484",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 28
+ },
+ {
+  "claim": "Just-in-time bug classifier: A step towards integrating Automated Program Repair in CI/CD pipelines. Context: Automated Program Repair (APR) tools have advanced in recent years, yet their effectiveness can improve when integrated into Continuous Integration/Continuous Deployment (CI/CD) pipelines.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.20763446",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 29
+ },
+ {
+  "claim": "Auto-repair without test cases: How LLMs fix compilation errors in large industrial embedded code. The co-development of hardware and software in industrial embedded systems frequently leads to compilation errors during continuous integration (CI).",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2510.13575",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 30
+ },
+ {
+  "claim": "Catching Developers in the Flow: Low-Latency Agentic Program Repair at Google Scale. Manual repair of program failures is time-consuming and disruptive for software developers, particularly during the pre-submit phase where test failures occur within continuous integration systems.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.1145/3832783.3834511",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 31
+ },
+ {
+  "claim": "An AI-powered pipeline for enabling Self-Healing in Software Systems. The continuous digitisation of all types of data and business information, although undoubtedly beneficial, has triggered an exponential rise to security risks, as more attack vectors are introduced at a high frequency.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/csr64739.2025.11130137",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 32
+ },
+ {
+  "claim": "AI-Assisted Remediation in CI/CD : An Exploratory Study of a Human-in-the-Loop Code Repair Prototype.. Background. CI/CD pipelines underpin modern software delivery.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "http://urn.kb.se/resolve?urn=urn%3Anbn%3Ase%3Abth-29868",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "run_item": 33
+ }
+]

@@ -1,0 +1,64 @@
+[
+ {
+  "name": "//run.googleapis.com/projects/example-project/locations/us-east5/services/api",
+  "assetType": "run.googleapis.com/Service",
+  "project": "projects/123456789012",
+  "displayName": "api",
+  "location": "us-east5",
+  "labels": {
+   "service": "api",
+   "env": "prod",
+   "namespace": "example",
+   "owner": "platform-team",
+   "managed-by": "terraform",
+   "tenant": "shared",
+   "cost-center": "platform"
+  },
+  "state": "Ready"
+ },
+ {
+  "name": "//run.googleapis.com/projects/example-project/locations/us-east5/jobs/nightly",
+  "assetType": "run.googleapis.com/Job",
+  "project": "projects/123456789012",
+  "displayName": "nightly",
+  "location": "us-east5",
+  "labels": {
+   "service": "nightly",
+   "env": "prod",
+   "namespace": "example",
+   "owner": "platform-team",
+   "managed-by": "terraform",
+   "tenant": "shared",
+   "cost-center": "platform"
+  }
+ },
+ {
+  "name": "//sqladmin.googleapis.com/projects/example-project/instances/example-pg",
+  "assetType": "sqladmin.googleapis.com/Instance",
+  "project": "projects/123456789012",
+  "displayName": "example-pg",
+  "location": "us-east5",
+  "labels": {
+   "service": "api",
+   "env": "prod",
+   "namespace": "example",
+   "owner": "platform-team",
+   "managed-by": "terraform",
+   "tenant": "shared",
+   "cost-center": "platform"
+  },
+  "state": "RUNNABLE"
+ },
+ {
+  "name": "//run.googleapis.com/projects/example-project/locations/us-east5/services/api/revisions/api-00001",
+  "assetType": "run.googleapis.com/Revision",
+  "project": "projects/123456789012",
+  "displayName": "api-00001"
+ },
+ {
+  "name": "//iam.googleapis.com/projects/example-project/serviceAccounts/deployer@example-project.iam.gserviceaccount.com",
+  "assetType": "iam.googleapis.com/ServiceAccount",
+  "project": "projects/123456789012",
+  "displayName": "deployer"
+ }
+]

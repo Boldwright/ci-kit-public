@@ -1,0 +1,53 @@
+# Boldwright test clients: the clients every Boldwright repo's tests run against (ported 2026-10-31 from
+# client-a/ci-kit-fork, Client A #36; Research Gate 69441).
+#
+# Ids and categories only. Never a name, an email, a phone number, an address or a document: the run found that
+# synthetic data derived from real records is not shown to be private by similarity checks, so nothing here is
+# derived from a real client, and source is always "synthetic".
+#
+# Each client is categorized by client type (the kind of business), states and the kinds of testing it is for
+# (category-partition, item 21 of the run). A repo declares in otel-contract.toml [clients] the client types it
+# serves, keeps a byte-equal copy of this file at tests/test-clients.toml, and runs a unit test for every client of
+# those types: the otel-contract check requires each one to appear as bw.tenant.id on a span a test emitted. No study
+# validates a number of records per category, so "every listed client, at least once" is policy, not a threshold
+# from evidence. Add a type or a client by pull request here, then re-copy the file in each repo when it re-pins.
+
+version = 1
+client_types = ["grooming", "dental", "training", "trades"]
+# Kinds of testing a client is for: the parts of Boldwright's work a test exercises. Extend by PR.
+testing = ["intake", "website", "workflow", "booking", "report"]
+
+[[client]]
+id = "syn-grooming-001"
+client_type = "grooming"
+states = ["WI"]
+testing = ["intake", "website", "booking"]
+source = "synthetic"
+
+[[client]]
+id = "syn-grooming-002"
+client_type = "grooming"
+states = ["MN", "WI"]
+testing = ["workflow", "report"]
+source = "synthetic"
+
+[[client]]
+id = "syn-dental-001"
+client_type = "dental"
+states = ["WI"]
+testing = ["intake", "website", "workflow"]
+source = "synthetic"
+
+[[client]]
+id = "syn-training-001"
+client_type = "training"
+states = ["IL"]
+testing = ["website", "booking", "report"]
+source = "synthetic"
+
+[[client]]
+id = "syn-trades-001"
+client_type = "trades"
+states = ["WI"]
+testing = ["intake", "workflow", "report"]
+source = "synthetic"

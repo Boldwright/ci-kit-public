@@ -1,0 +1,4 @@
+# ci-kit gitleaks config: gitleaks defaults, used with --config so a repo's own .gitleaks.toml
+# cannot redefine what counts as a leak (2026-10-28 audit #8).
+[extend]
+useDefault = true

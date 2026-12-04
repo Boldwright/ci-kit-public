@@ -1,0 +1,17 @@
+[
+ {
+  "service": "api",
+  "net_cost": "84.20",
+  "currency": "USD"
+ },
+ {
+  "service": "nightly",
+  "net_cost": "12.05",
+  "currency": "USD"
+ },
+ {
+  "service": "(no service label)",
+  "net_cost": "3.75",
+  "currency": "USD"
+ }
+]

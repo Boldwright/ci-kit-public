@@ -1,0 +1,1219 @@
+name: Boldwright merge-gate checks
+description: >
+  The shared half of every Boldwright repo's merge-gate: test descriptions, the OpenTelemetry
+  contract, and the security scans. Used as an action (not a reusable workflow) so GitHub downloads
+  these files itself under the org's Access setting, and ci-kit can stay private.
+
+# In a repo's workflow, one job per check, each pinned to the same ci-kit commit:
+#
+#   security:
+#     runs-on: ubuntu-latest
+#     permissions: {contents: read}
+#     steps:
+#       - uses: actions/checkout@<sha>
+#         with: {persist-credentials: false, fetch-depth: 0}
+#       - uses: Boldwright/ci-kit@<full commit sha>
+#         with:
+#           check: security
+#           semgrep-app-token: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+inputs:
+  check:
+    description: "capture | descriptions | otel-contract | security | semgrep-packs | pr-summary | planned-tests | signal-proofs | merge-gate | performance | adoption-report | wiring | fix-shape | pre-review | web-smoke | plan-order | site-gate | media-gate | copy-lint"
+    required: true
+  junit-artifact:
+    description: "otel-contract: artifact holding this run's junit.xml ('' when the repo has none yet)"
+    required: false
+    default: ""
+  python-version:
+    required: false
+    default: "3.13"
+  test-command:
+    description: >
+      signal-proofs: the command that runs the repo's tests (pytest today), used inside the repo's own
+      test job after its tests pass, so the proof runs with the repo's dependencies and services.
+      performance: the same command, run four times (base, head, head, base) in the base and the head checkout
+    required: false
+    default: "python -m pytest -q -p no:cacheprovider"
+  # ── performance inputs (Boldwright/ci-kit #10) ──
+  setup-command:
+    description: "performance: installs what the tests need, run in the base and the head checkout before their tests (e.g. pip install -r requirements-dev.txt)"
+    required: false
+    default: ""
+  base-path:
+    description: "performance: where the caller checked out the pull request's base commit (actions/checkout with ref: the base sha)"
+    required: false
+    default: ".perf-base"
+  results:
+    description: "merge-gate: toJSON(needs) of the repo's merge-gate job"
+    required: false
+    default: "{}"
+  semgrep-app-token:
+    description: "security: the org SEMGREP_APP_TOKEN; without it the free rule packs run instead"
+    required: false
+    default: ""
+  github-token:
+    description: >
+      otel-contract: the job's token, used only to find or open the issue that tracks each exemption
+      (give that job `issues: write`).
+      security: the job's own read-only token, given only to the Semgrep process so its pull-request
+      `git fetch origin <head sha>` can authenticate (checkouts keep no credentials). Never written to
+      disk or git config; it expires when the job ends.
+      performance: finds or opens the issue that tracks each perf-exemptions.toml entry (give that job
+      `issues: write` only when the repo lists exemptions).
+    required: false
+    default: ${{ github.token }}
+  semgrep-configs:
+    description: "security: rule packs for the free Semgrep scan"
+    required: false
+    default: "p/python p/javascript p/typescript p/security-audit"
+  semgrep-exclude:
+    description: "security: space-separated paths Semgrep skips"
+    required: false
+    default: "tests"
+  # ── Semgrep time limits (Boldwright/ci-kit #74, Research Gate 83081) ──
+  semgrep-packs-job:
+    description: >
+      security: 'true' when the repo runs the free rule packs in their own job (check: semgrep-packs), so the platform
+      scan and the packs each get the job's whole time limit. The security job then checks that the packs job exists
+      in the same workflow and that every job needing security (the merge gate) needs it too. 'false' runs both here.
+    required: false
+    default: "false"
+  semgrep-timeout:
+    description: "security, semgrep-packs: seconds Semgrep may spend running one rule on one file (Semgrep's default, 5)"
+    required: false
+    default: "5"
+  semgrep-timeout-threshold:
+    description: "security, semgrep-packs: rules that may time out on one file before Semgrep skips the rest of that file (Semgrep's default, 3; 0 never skips)"
+    required: false
+    default: "3"
+  semgrep-timeout-skips:
+    description: "security, semgrep-packs: report | fail. A file Semgrep stopped scanning after rule timeouts gets a warning on the run page (report) or fails the step (fail)"
+    required: false
+    default: "report"
+  # ── process checks (fix-proof | socket | issue-research | skips), ported from ci-kit-fork 2026-10-31 ──
+  # skips reads junit-artifact (required for it) and uses github-token for its exemption issues (issues: write).
+  # socket uses github-token to read the head commit's check runs (checks: read).
+  # issue-research uses github-token to add or remove the needs-research label (issues: write).
+  fix-proof-test-command:
+    description: "fix-proof: the command that runs the repo's tests on the base and the head (the PR's changed test files are appended)"
+    required: false
+    default: "python -m pytest -q"
+  fix-proof-setup:
+    description: "fix-proof: installs what the tests need before they run (e.g. pip install -r requirements-dev.txt); empty to install nothing"
+    required: false
+    default: ""
+  fix-proof-js-test-command:
+    description: "fix-proof: runs changed JS/TS tests (*.test.* / *.spec.*) with a junit report written to {junit}; the changed files are appended (jest: npx jest --ci --reporters=jest-junit, which reads JEST_JUNIT_OUTPUT_FILE)"
+    required: false
+    default: "npx vitest run --reporter=junit --outputFile={junit}"
+  fix-proof-terraform:
+    description: "fix-proof: the terraform binary that runs changed *.tftest.hcl files (terraform test -junit-xml, in the module holding the test)"
+    required: false
+    default: "terraform"
+  socket-timeout:
+    description: "socket: seconds to wait for Socket's Pull Request Alerts check to finish on the head commit"
+    required: false
+    default: "900"
+  # Scheduled Google Cloud reviews (infra-review). The job signs in with GitHub OIDC through Workload Identity
+  # Federation as a read-only service account: no key is stored anywhere. Give the job `id-token: write`.
+  gcp-workload-identity-provider:
+    description: "infra-review: the Workload Identity Federation provider (projects/NUMBER/locations/global/workloadIdentityPools/POOL/providers/PROVIDER)"
+    required: false
+    default: ""
+  gcp-service-account:
+    description: "infra-review: the read-only service account the provider may impersonate (roles/monitoring.viewer on the project)"
+    required: false
+    default: ""
+  gcp-project:
+    description: "infra-review: the Google Cloud project id the review reads"
+    required: false
+    default: ""
+  # cost-review and rbac-review take the same three gcp-* inputs (read-only identity, Workload Identity Federation).
+  billing-export-table:
+    description: "cost-review: the BigQuery billing export table, PROJECT.DATASET.TABLE (the detailed export, gcp_billing_export_resource_v1_...)"
+    required: false
+    default: ""
+  billing-account:
+    description: "cost-review: the billing account id; when set, the review checks a live budget covers the project (roles/billing.viewer)"
+    required: false
+    default: ""
+  rbac-declaration:
+    description: "rbac-review: the file declaring every intended grant"
+    required: false
+    default: "contracts/rbac.toml"
+  web-host:   # check: web-smoke (Research Gate 86331)
+    description: "web-smoke: the live host to request, for example example.preview.boldwright.com"
+    required: false
+    default: ""
+  web-dist:   # check: web-smoke
+    description: "web-smoke: the built site folder, relative to the working directory (default dist)"
+    required: false
+    default: "dist"
+  web-slash-only:   # check: web-smoke
+    description: "web-smoke: 'true' for a site that serves folder pages only at /page/ (default checks /page and /page/)"
+    required: false
+    default: "false"
+  plan-json:   # check: plan-order (Research Gate 86331)
+    description: "plan-order: the JSON of a saved plan (terraform show -json plan.out > plan.json)"
+    required: false
+    default: "plan.json"
+  tf-dir:   # check: plan-order
+    description: "plan-order: the Terraform folder whose .tf files declare lifecycle create_before_destroy"
+    required: false
+    default: "."
+  n8n-workflows:   # check: n8n-expressions (ci-kit #16)
+    description: "n8n-expressions: the n8n workflow exports to read, a glob from the repo root (none found passes with a note)"
+    required: false
+    default: "workflows/*.json"
+
+  # ── quality gates (Thor 2026-11-19): site-gate, media-gate, copy-lint ──
+  site-dist:
+    description: "site-gate: the pull request's built site (a folder of HTML)"
+    required: false
+    default: ""
+  site-base-dist:
+    description: "site-gate: the same site built from the pull request's base commit, for the ratchet ('' skips the ratchet)"
+    required: false
+    default: ""
+  site-pages:
+    description: "site-gate: space-separated routes checked in the browser and by Lighthouse ('' means every page in the browser and no Lighthouse)"
+    required: false
+    default: ""
+  site-prelaunch:
+    description: "site-gate: 'true' while the site is noindex on purpose before launch"
+    required: false
+    default: "false"
+  lighthouse:
+    description: "site-gate: 'true' to ratchet Lighthouse scores (needs site-base-dist, and lighthouse-pages or site-pages)"
+    required: false
+    default: "false"
+  lighthouse-pages:
+    description: "site-gate: space-separated routes for Lighthouse ('' uses site-pages); 3 runs per page per preset, so keep it to core routes"
+    required: false
+    default: ""
+  media-files:
+    description: "media-gate: space-separated videos from the pull request"
+    required: false
+    default: ""
+  media-manifest:
+    description: "media-gate: approved videos, a JSON list of {id, url, channel}; a hard rule failing more than max-fp of them fails the run"
+    required: false
+    default: ""
+  media-base-files:
+    description: "media-gate: the same videos made by the base commit, for the ratchet ('' skips it)"
+    required: false
+    default: ""
+  media-channel:
+    description: "media-gate: reels | shorts | tiktok | youtube | web"
+    required: false
+    default: "reels"
+  loudness-target:
+    description: "media-gate: integrated loudness target in LUFS for the ratchet (Thor's house choice, no platform publishes one)"
+    required: false
+    default: "-16"
+  copy-paths:
+    description: "copy-lint: space-separated files or folders of copy in the pull request"
+    required: false
+    default: ""
+  copy-base-path:
+    description: "copy-lint: where the caller checked out the base commit, for the ratchet ('' skips it)"
+    required: false
+    default: ""
+  copy-rules:
+    description: "copy-lint: a rules JSON in the repo ('' uses ci-kit's defaults)"
+    required: false
+    default: ""
+  golden-dir:
+    description: "copy-lint: approved examples; rules firing on more than max-fp of them are switched off before scanning"
+    required: false
+    default: ""
+  cases-dir:
+    description: "copy-lint: before -> after feedback cases; any marked caught must stay caught"
+    required: false
+    default: ""
+  max-fp:
+    description: "copy-lint: highest false-positive rate on approved examples a rule may have and stay on"
+    required: false
+    default: "0.05"
+
+  needs:
+    description: "tree-carry: space-separated needs keys of the repo's merge-gate job whose results are carried"
+    required: false
+    default: ""
+  gate:
+    description: "tree-carry: the name of the workflow that holds the gate"
+    required: false
+    default: "merge-gate"
+  code-job:
+    description: "tree-carry: a job every code run runs and a description-edit run skips (premier-platform: tests)"
+    required: false
+    default: "scope"
+
+outputs:
+  carried:
+    description: "tree-carry: 'true' when main's push run may carry the PR run's results, else 'false'"
+    value: ${{ steps.tree-carry.outputs.carried }}
+  results:
+    description: "tree-carry: the PR code run's results as merge-gate's results JSON (empty object when not carried)"
+    value: ${{ steps.tree-carry.outputs.results }}
+
+runs:
+  using: composite
+  steps:
+    - name: Known check
+      shell: bash
+      env:
+        CHECK: ${{ inputs.check }}
+      run: |
+        # The scheduled Google Cloud reviews (listed apart from the PR checks below)
+        case "$CHECK" in infra-review) exit 0 ;; esac
+        case "$CHECK" in cost-review|rbac-review) exit 0 ;; esac
+        # n8n-expressions (ci-kit #16), listed apart from the checks above so other check additions stay separate
+        case "$CHECK" in n8n-expressions) exit 0 ;; esac
+        # web checks for static sites (Research Gate 86331): run after a deploy and on a saved Terraform plan
+        case "$CHECK" in web-smoke|plan-order) exit 0 ;; esac
+        # adoption-report (ci-kit #58): a report of every requirement the repo owes, never a gate
+        case "$CHECK" in adoption-report) exit 0 ;; esac
+        case "$CHECK" in
+          capture|descriptions|otel-contract|security|pr-summary|planned-tests|signal-proofs|merge-gate|performance) ;;
+          fix-proof|socket|issue-research|skips) ;;   # process checks, ported from ci-kit-fork (2026-10-31)
+          semgrep-packs) ;;   # the free Semgrep packs in their own job, beside security (ci-kit #74)
+          wiring|fix-shape|pre-review) ;;   # gates for fixes that are notes, ported from ci-kit-fork #87 #88 #89 (ci-kit #103)
+        site-gate|media-gate|copy-lint) ;;   # quality gates (Thor 2026-11-19)
+          tree-carry) ;;   # main's push run carries an identical tested tree (cross-org CI plan T1-2, Research Gate 274189)
+          *) echo "unknown check: $CHECK"; exit 1 ;;
+        esac
+
+    # signal-proofs and capture run inside the repo's test job and must keep that job's Python and packages.
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+      if: inputs.check != 'signal-proofs' && inputs.check != 'capture'
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    # ── tree-carry (cross-org CI plan T1-2, Research Gate 274189) ──
+    # In the gate's push run on main (checkout with fetch-depth 2, job permission actions: read): carried=true when the
+    # merge commit's tree is the tested PR head's and that head's code run passed; results is that run's needs results,
+    # for the merge-gate check. Anything unreadable gives carried=false, and the whole gate runs.
+    - name: Tree carry
+      id: tree-carry
+      if: inputs.check == 'tree-carry'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        NEEDS: ${{ inputs.needs }}
+        GATE: ${{ inputs.gate }}
+        CODE_JOB: ${{ inputs.code-job }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/tree_carry.py" --repo "$GITHUB_REPOSITORY" --sha "$GITHUB_SHA" --gate "$GATE" \
+          --code-job "$CODE_JOB" ${NEEDS:+--needs "$NEEDS"} | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+    # ── quality gates (Thor 2026-11-19, Research Gates 192264 and 192295) ──
+    # Objective defects fail at once; scores go to the ratchet, which fails only when the pull request is worse
+    # than its base commit. Every step runs before the verdict so one failure does not hide the others.
+    - name: Site gate (objective defects, then the ratchet against the base build)
+      if: inputs.check == 'site-gate'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        DIST: ${{ inputs.site-dist }}
+        BASE_DIST: ${{ inputs.site-base-dist }}
+        PAGES: ${{ inputs.site-pages }}
+        PRELAUNCH: ${{ inputs.site-prelaunch }}
+        LIGHTHOUSE: ${{ inputs.lighthouse }}
+        LH_PAGES: ${{ inputs.lighthouse-pages }}
+      run: |
+        set -uo pipefail
+        [ -n "$DIST" ] || { echo "::error::site-gate needs site-dist"; exit 1; }
+        out="$RUNNER_TEMP/site-gate"; mkdir -p "$out"; fail=0
+        pre=(); [ "$PRELAUNCH" = true ] && pre=(--prelaunch)
+        pages=(); [ -n "$PAGES" ] && read -ra pages <<< "$PAGES" && pages=(--pages "${pages[@]}")
+        python "$KIT/scripts/site_gate.py" check "$DIST" "${pre[@]}" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+        pip install -q playwright==1.63.0 >/dev/null && python -m playwright install --with-deps chromium >/dev/null 2>&1 \
+          || python -m playwright install chromium >/dev/null 2>&1 \
+          || { echo "::error::could not install the browser for the site gate"; exit 1; }
+        python "$KIT/scripts/install_browser_libs.py" || { echo "::error::Chromium's system libraries could not be fetched"; exit 1; }
+        export LD_LIBRARY_PATH="$RUNNER_TEMP/ci-kit-browser-libs/usr/lib/x86_64-linux-gnu:$RUNNER_TEMP/ci-kit-browser-libs/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+        (cd "$KIT/scripts/site_gate_js" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error)
+        AXE="$KIT/scripts/site_gate_js/node_modules/axe-core/axe.min.js"
+        python "$KIT/scripts/site_gate.py" browse "$DIST" "$out/head-browse.json" --axe "$AXE" "${pages[@]}" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+        if [ -n "$BASE_DIST" ]; then
+          python "$KIT/scripts/site_gate.py" browse "$BASE_DIST" "$out/base-browse.json" --axe "$AXE" "${pages[@]}" > /dev/null || true
+          python "$KIT/scripts/ratchet.py" "$out/base-browse.json" "$out/head-browse.json" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+          lh_list="${LH_PAGES:-$PAGES}"; lh=(); [ -n "$lh_list" ] && read -ra lh <<< "$lh_list" && lh=(--pages "${lh[@]}")
+          if [ "$LIGHTHOUSE" = true ] && [ -n "$lh_list" ]; then
+            export CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')"
+            LH="$KIT/scripts/site_gate_js/node_modules/.bin/lighthouse"
+            python "$KIT/scripts/site_gate.py" lighthouse "$BASE_DIST" "$out/base-lh.json" "${lh[@]}" --bin "$LH" > /dev/null
+            python "$KIT/scripts/site_gate.py" lighthouse "$DIST" "$out/head-lh.json" "${lh[@]}" --bin "$LH" | tee -a "$GITHUB_STEP_SUMMARY"
+            python "$KIT/scripts/ratchet.py" "$out/base-lh.json" "$out/head-lh.json" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+          fi
+        else
+          echo "No base build given: scores are recorded, not compared." | tee -a "$GITHUB_STEP_SUMMARY"
+        fi
+        exit $fail
+
+    - name: Media gate (frame, audio, true peak; the rest ratcheted against the base)
+      if: inputs.check == 'media-gate'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        FILES: ${{ inputs.media-files }}
+        BASE_FILES: ${{ inputs.media-base-files }}
+        CHANNEL: ${{ inputs.media-channel }}
+        TARGET: ${{ inputs.loudness-target }}
+        MANIFEST: ${{ inputs.media-manifest }}
+        MAX_FP: ${{ inputs.max-fp }}
+      run: |
+        set -uo pipefail
+        [ -n "$FILES$MANIFEST" ] || { echo "::error::media-gate needs media-files or media-manifest"; exit 1; }
+        KIT="$KIT" bash "$KIT/scripts/install_media_tools.sh" > "$RUNNER_TEMP/media-tools.txt" \
+          || { cat "$RUNNER_TEMP/media-tools.txt"; echo "::error::media-gate could not install ffmpeg and ffprobe"; exit 1; }
+        export PATH="$(tail -1 "$RUNNER_TEMP/media-tools.txt" | sed 's/^media tools: //'):$PATH"
+        out="$RUNNER_TEMP/media-gate"; mkdir -p "$out"; fail=0
+        if [ -n "$MANIFEST" ]; then
+          python "$KIT/scripts/media_gate.py" calibrate "$MANIFEST" --max-fp "$MAX_FP" --target "$TARGET" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+        fi
+        [ -n "$FILES" ] || exit $fail
+        read -ra files <<< "$FILES"
+        python "$KIT/scripts/media_gate.py" "$out/head.json" "$CHANNEL" "${files[@]}" --target "$TARGET" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+        if [ -n "$BASE_FILES" ]; then
+          read -ra base <<< "$BASE_FILES"
+          python "$KIT/scripts/media_gate.py" "$out/base.json" "$CHANNEL" "${base[@]}" --target "$TARGET" > /dev/null || true
+          python "$KIT/scripts/ratchet.py" "$out/base.json" "$out/head.json" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+        fi
+        exit $fail
+
+    - name: Copy lint (calibrated on approved examples, feedback cases held, counts ratcheted)
+      if: inputs.check == 'copy-lint'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        PATHS: ${{ inputs.copy-paths }}
+        BASE: ${{ inputs.copy-base-path }}
+        RULES: ${{ inputs.copy-rules }}
+        GOLDEN: ${{ inputs.golden-dir }}
+        CASES: ${{ inputs.cases-dir }}
+        MAX_FP: ${{ inputs.max-fp }}
+      run: |
+        set -uo pipefail
+        [ -n "$PATHS" ] || { echo "::error::copy-lint needs copy-paths"; exit 1; }
+        out="$RUNNER_TEMP/copy-lint"; mkdir -p "$out"; fail=0
+        rules=(); [ -n "$RULES" ] && rules=(--rules "$RULES")
+        if [ -n "$GOLDEN" ]; then
+          python "$KIT/scripts/copy_lint.py" calibrate "$GOLDEN" "$out/rules.json" "${rules[@]}" --max-fp "$MAX_FP" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+          rules=(--rules "$out/rules.json")
+        fi
+        if [ -n "$CASES" ]; then
+          python "$KIT/scripts/copy_lint.py" cases "$CASES" "${rules[@]}" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+          [ -n "$GOLDEN" ] && python "$KIT/scripts/copy_lint.py" propose "$CASES" "$GOLDEN" | tee -a "$GITHUB_STEP_SUMMARY"
+        fi
+        read -ra paths <<< "$PATHS"
+        python "$KIT/scripts/copy_lint.py" scan "$out/head.json" "${paths[@]}" "${rules[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+        if [ -n "$BASE" ]; then
+          # Compare by the same relative path: scan from inside the base checkout.
+          (cd "$BASE" && python "$KIT/scripts/copy_lint.py" scan "$out/base.json" "${paths[@]}" "${rules[@]}" > /dev/null) || true
+          [ -f "$out/base.json" ] || echo '{"metrics": {}}' > "$out/base.json"
+          python "$KIT/scripts/ratchet.py" "$out/base.json" "$out/head.json" | tee -a "$GITHUB_STEP_SUMMARY" || fail=1
+        fi
+        exit $fail
+
+    # ── merge-gate ──────────────────────────────────────────────────────────
+    - name: Every required check ran and passed (the fixed set, not the repo's own list)
+      if: inputs.check == 'merge-gate'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        RESULTS: ${{ inputs.results }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/check_merge_gate.py" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── capture: a step in the repo's pytest job, before its tests (ci-kit #12, from client-a/ci-kit-fork) ──
+    # Research Gate 66591: prove telemetry from what the code emits during tests, never from what the repo says. The
+    # repo's next pytest run loads otel_capture and writes telemetry-capture.json; the repo uploads it as the
+    # `telemetry-capture` artifact and otel-contract reads it. Research Gate 66559: the step that produces the evidence
+    # is itself required, so a missing capture fails otel-contract whenever code runs on its own.
+    - name: Capture the telemetry this job's tests emit
+      if: inputs.check == 'capture'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        dir="$RUNNER_TEMP/ci-kit-capture"
+        mkdir -p "$dir"
+        cp "$KIT/scripts/otel_capture.py" "$dir/"
+        python -c "import opentelemetry.sdk" 2>/dev/null || pip install -q opentelemetry-api==1.45.2 opentelemetry-sdk==1.45.2
+        echo "PYTHONPATH=$dir${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+        echo "PYTEST_ADDOPTS=-p otel_capture ${PYTEST_ADDOPTS:-}" >> "$GITHUB_ENV"
+        echo "CI_KIT_CAPTURE_FILE=$GITHUB_WORKSPACE/telemetry-capture.json" >> "$GITHUB_ENV"
+
+    # ── signal-proofs ───────────────────────────────────────────────────────
+    - name: Every test named as telemetry proof fails when its signal is broken
+      if: inputs.check == 'signal-proofs'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        TEST_COMMAND: ${{ inputs.test-command }}
+      run: |
+        set -o pipefail
+        mkdir -p "$RUNNER_TEMP/signal-proofs"
+        # The capture plugin stays loaded (repo tests may read its in-memory snapshot), but each proof run writes its
+        # capture to scratch, never over this job's telemetry-capture.json (ci-kit #12).
+        export CI_KIT_CAPTURE_FILE="$RUNNER_TEMP/signal-proofs/scratch-capture.json"
+        python "$KIT/scripts/prove_signals.py" --test-command "$TEST_COMMAND" --out "$RUNNER_TEMP/signal-proofs/signal-proofs.json" \
+          | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: Keep the signal proof (read by otel-contract)
+      if: inputs.check == 'signal-proofs' && !cancelled()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+      with:
+        name: signal-proofs
+        path: ${{ runner.temp }}/signal-proofs/signal-proofs.json
+        if-no-files-found: error
+
+    # ── descriptions ────────────────────────────────────────────────────────
+    - name: Every test has a plain-English description
+      if: inputs.check == 'descriptions'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/check_test_descriptions.py" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── n8n-expressions (ci-kit #16) ────────────────────────────────────────
+    # n8n's own expression parser (@n8n/tournament, pinned with its lockfile in scripts/n8n_expressions/) reads every
+    # `=` value in every workflow export, so a `}}` that ends an expression early fails here, not in production.
+    - name: Every n8n expression parses the way n8n parses it
+      if: inputs.check == 'n8n-expressions'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        N8N_WORKFLOWS: ${{ inputs.n8n-workflows }}
+      run: |
+        set -o pipefail
+        (cd "$KIT/scripts/n8n_expressions" && npm ci --ignore-scripts --no-audit --no-fund --loglevel=error)
+        python "$KIT/scripts/check_n8n_expressions.py" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── web-smoke (Research Gate 86331) ─────────────────────────────────────
+    # After a static site deploys: every built page at /page and /page/ answers 200 text/html with the built bytes.
+    - name: The live host serves the build, page for page
+      if: inputs.check == 'web-smoke'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        WEB_HOST: ${{ inputs.web-host }}
+        WEB_DIST: ${{ inputs.web-dist }}
+        WEB_SLASH_ONLY: ${{ inputs.web-slash-only }}
+      run: |
+        set -o pipefail
+        [ -n "$WEB_HOST" ] || { echo "::error::web-smoke needs web-host"; exit 1; }
+        flag=""; [ "$WEB_SLASH_ONLY" = "true" ] && flag="--slash-only"
+        python "$KIT/scripts/web_smoke.py" "$WEB_HOST" "$WEB_DIST" $flag | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── plan-order (Research Gate 86331) ────────────────────────────────────
+    # On a saved plan: no resource updated in place depends on one the plan deletes first (the apply would stop).
+    - name: No update waits on a delete of something it uses
+      if: inputs.check == 'plan-order'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        PLAN_JSON: ${{ inputs.plan-json }}
+        TF_DIR: ${{ inputs.tf-dir }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/plan_order.py" "$PLAN_JSON" "$TF_DIR" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── pr-summary ──────────────────────────────────────────────────────────
+    - name: The description opens with "In three sentences" (problem, change, tests, why they hold as we scale)
+      if: inputs.check == 'pr-summary'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        # job token: looks up the run the summary links (this repo, this branch, this head commit, passed) and the
+        # planned-test issue each "Not tested" item links (`actions: read`, `issues: read`), and writes this run's
+        # link into "In three sentences" when it has none (`pull-requests: write`, ci-kit #22)
+        # and lists the pull request's files for the screenshot rule (`pull-requests: read`, ci-kit #66)
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/check_pr_summary.py" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── planned-tests (weekly) ──────────────────────────────────────────────
+    - name: Every open planned-test issue is inside its due date
+      if: inputs.check == 'planned-tests'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GH_TOKEN: ${{ inputs.github-token }}   # read-only job token with `issues: read`
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/check_planned_tests.py" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── otel-contract ───────────────────────────────────────────────────────
+    - name: Test results from this run
+      if: inputs.check == 'otel-contract' && inputs.junit-artifact != ''
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+      with:
+        name: ${{ inputs.junit-artifact }}
+        path: ${{ runner.temp }}/junit
+    # By pattern, so a missing proof downloads nothing instead of erroring; the checker then fails
+    # the contract itself ("there is no signal proof") whenever signals name tests.
+    - name: Signal proof from this run's test job
+      if: inputs.check == 'otel-contract'
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+      with:
+        pattern: signal-proofs
+        path: ${{ runner.temp }}/proofs
+        merge-multiple: true
+    # ci-kit #12, #15 and Client A #24: the capture of this run's tests, and on a pull request the files it changes, handed
+    # to the contract step below through CI_KIT_OTEL_CAPTURE and CI_KIT_OTEL_CHANGED.
+    - name: Telemetry captured from this run's tests
+      if: inputs.check == 'otel-contract'
+      continue-on-error: true   # a missing capture is judged by the checker: it fails whenever code runs on its own
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+      with:
+        name: telemetry-capture
+        path: ${{ runner.temp }}/capture
+    - name: Hand the capture and the pull request's changed files to the contract check
+      if: inputs.check == 'otel-contract'
+      shell: bash
+      env:
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GH_TOKEN: ${{ inputs.github-token }}   # reads the PR's file list: give the job pull-requests: read
+      run: |
+        set -euo pipefail
+        cap=$(find "$RUNNER_TEMP/capture" -name 'telemetry-capture.json' 2>/dev/null | head -1 || true)
+        if [ -n "$cap" ]; then echo "CI_KIT_OTEL_CAPTURE=$cap" >> "$GITHUB_ENV"; fi
+        if [ -n "$PR_NUMBER" ]; then
+          # the checkout is shallow, so the files come from the API
+          if gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --paginate --jq '.[] | select(.status != "removed") | .filename' > "$RUNNER_TEMP/changed.txt"; then
+            echo "CI_KIT_OTEL_CHANGED=$RUNNER_TEMP/changed.txt" >> "$GITHUB_ENV"
+          elif [ "$(date -u +%F)" \< "2026-11-14" ]; then
+            # dated transition for consumers: from 2026-11-14 a job without the permission fails
+            echo "::warning::otel-contract needs permissions pull-requests: read to see the files this PR changes; from 2026-11-14 it fails without it"
+          else
+            echo "::error::otel-contract needs permissions pull-requests: read to see the files this PR changes (change-aware signals)"; exit 1
+          fi
+        fi
+    - name: Contract met; every named test passed in this run and fails when its signal breaks
+      if: inputs.check == 'otel-contract'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        JUNIT_ARTIFACT: ${{ inputs.junit-artifact }}
+        # finds or opens the GitHub issue that tracks each [[exemptions]] entry (job needs issues: write)
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        pip install -q pyyaml==6.0.3
+        args=()
+        if [ -n "$JUNIT_ARTIFACT" ]; then
+          f=$(find "$RUNNER_TEMP/junit" -name '*.xml' | head -1)
+          test -n "$f" || { echo "artifact $JUNIT_ARTIFACT has no junit xml"; exit 1; }
+          args=(--junit "$f")
+        fi
+        if [ -f "$RUNNER_TEMP/proofs/signal-proofs.json" ]; then args+=(--proofs "$RUNNER_TEMP/proofs/signal-proofs.json"); fi
+        python "$KIT/scripts/check_otel_contract.py" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: Every test with its rule and result (run Summary page)
+      if: inputs.check == 'otel-contract' && inputs.junit-artifact != '' && !cancelled()
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        f=$(find "$RUNNER_TEMP/junit" -name '*.xml' | head -1)
+        test -n "$f" || { echo "no junit xml to show"; exit 1; }
+        # --describe .: fills in rules the junit does not carry (terraform test writes names only)
+        python "$KIT/scripts/junit_summary.py" "$f" --tests --describe . | tee -a "$GITHUB_STEP_SUMMARY"
+    - name: The OpenTelemetry Collector accepts the repo's Collector config
+      if: inputs.check == 'otel-contract'
+      shell: bash
+      env:
+        OTELCOL_VERSION: "0.164.0"
+        # pinned from the first download on 2026-10-28; any other binary is refused
+        OTELCOL_SHA256: f0c1ce9f661399beb4a58b711924716e08ea70c3802db0715fcfde3cbbada2d4
+        GOOGLE_CLOUD_PROJECT: ci-validate
+        CLICKHOUSE_ENDPOINT: tcp://127.0.0.1:9000
+        CLICKHOUSE_USER: ci
+        CLICKHOUSE_PASSWORD: ci
+      run: |
+        set -euo pipefail
+        cfg=$(python -c "import tomllib;print(tomllib.load(open('otel-contract.toml','rb')).get('collector',{}).get('config',''))")
+        if [ -z "$cfg" ]; then echo "no Collector config declared (no-runtime repo)"; exit 0; fi
+        url="https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v${OTELCOL_VERSION}/otelcol-contrib_${OTELCOL_VERSION}_linux_amd64.tar.gz"
+        curl -fsSL "$url" -o "$RUNNER_TEMP/otelcol.tgz"
+        echo "${OTELCOL_SHA256}  $RUNNER_TEMP/otelcol.tgz" | sha256sum -c -
+        tar -xzf "$RUNNER_TEMP/otelcol.tgz" -C "$RUNNER_TEMP" otelcol-contrib
+        "$RUNNER_TEMP/otelcol-contrib" validate --config="$cfg"
+        echo "Collector ${OTELCOL_VERSION} accepts $cfg" >> "$GITHUB_STEP_SUMMARY"
+
+    # ── performance (2026-10-31, Boldwright/ci-kit #10; ported from client-a/ci-kit-fork 5864225) ──────
+    # docs/research/2026-10-28-performance-accuracy-gate.md: base and head in one job on one runner, in ABBA order
+    # (base, head, head, base), each under the capture plugin; counts are gated exactly, time against the base's own
+    # A/A noise (scripts/perf_compare.py). Skipped only when detection finds nothing in the repo that runs on its own
+    # (detected, never declared). Actions minutes (Research Gate 69870): the repo's tests run four times in this one
+    # job, so keep test-command to the tests that exercise the code that runs.
+    - name: Base vs head from traces (ABBA, one runner)
+      if: inputs.check == 'performance'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        TEST_COMMAND: ${{ inputs.test-command }}
+        SETUP_COMMAND: ${{ inputs.setup-command }}
+        BASE_PATH: ${{ inputs.base-path }}
+        # finds or opens the GitHub issue that tracks each perf-exemptions.toml entry (job needs issues: write)
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        pip install -q pyyaml==6.0.3
+        test -d "$BASE_PATH" || { echo "performance needs the pull request's base checked out at $BASE_PATH"; exit 1; }
+        # The base leaves the workspace before anything reads it, so neither detection nor a test command without a
+        # path (pytest's default) ever collects the base's files as the head's (found porting it, Boldwright/ci-kit #10).
+        base="$RUNNER_TEMP/perf-base"; rm -rf "$base"; mv "$BASE_PATH" "$base"
+        n=$(python -c "import sys,pathlib;sys.path.insert(0,sys.argv[1]);import detect_runtime as d;print(len(d.detect(pathlib.Path('.').resolve())['entrypoints']))" "$KIT/scripts")
+        if [ "$n" = "0" ]; then
+          echo "Nothing in this repo runs on its own, so there is no runtime performance to compare. Detected, not declared." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        test -n "$TEST_COMMAND" || { echo "performance needs test-command"; exit 1; }
+        dir="$RUNNER_TEMP/ci-kit-capture"; out="$RUNNER_TEMP/perf"
+        rm -rf "$out"; mkdir -p "$dir" "$out"
+        cp "$KIT/scripts/otel_capture.py" "$dir/"
+        if [ -n "$SETUP_COMMAND" ]; then (cd "$base" && bash -c "$SETUP_COMMAND"); bash -c "$SETUP_COMMAND"; fi
+        python -c "import opentelemetry.sdk" 2>/dev/null || pip install -q opentelemetry-api==1.45.2 opentelemetry-sdk==1.45.2
+        export PYTHONPATH="$dir${PYTHONPATH:+:$PYTHONPATH}" PYTEST_ADDOPTS="-p otel_capture ${PYTEST_ADDOPTS:-}"
+        empty='{"capture": "ci-kit-otel", "version": 1, "spans": [], "metrics": [], "logs": []}'
+        run() {  # $1 = file name, $2 = checkout
+          local f="$out/$1.json" rc=0
+          (cd "$2" && CI_KIT_CAPTURE_FILE="$f" bash -c "$TEST_COMMAND") || rc=$?
+          if [ "$rc" != 0 ]; then
+            if [ "$2" != "." ] && { [ ! -s "$f" ] || python -c "import json,sys;sys.exit(1 if json.load(open(sys.argv[1]))['spans'] else 0)" "$f"; }; then
+              echo "base tests did not run or emitted no telemetry: the head becomes the baseline"; echo "$empty" > "$f"
+            else
+              echo "the tests failed in $2 (exit $rc): performance cannot be compared"; exit 1
+            fi
+          fi
+        }
+        run base1 "$base"; run head1 .; run head2 .; run base2 "$base"
+        python "$KIT/scripts/perf_compare.py" --base "$out/base1.json" "$out/base2.json" --head "$out/head1.json" "$out/head2.json" \
+          --exemptions perf-exemptions.toml | tee -a "$GITHUB_STEP_SUMMARY" "$out/report.md"
+    # ── adoption-report (ci-kit #58, Research Gate 75419) ───────────────────
+    # Every requirement the repo owes, each with one status (met, exempted, not met, not applicable), and every service it
+    # runs with its SLO, performance budget, release tag, rollback and cost budget. Run it as a job that needs the repo's
+    # other jobs, with `if: always()` and `permissions: {contents: read, checks: read, issues: read}`, outside merge-gate:
+    # it reads this commit's check runs (a CI check is met only when seen passing) and the issues tracking exemptions, and
+    # the telemetry capture, so a performance check that measured nothing is reported not met. It never fails on what it
+    # finds; only a report that cannot run fails.
+    - name: "adoption-report: telemetry captured from this run's tests"
+      if: inputs.check == 'adoption-report'
+      continue-on-error: true   # no capture: the report says performance measured nothing
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+      with:
+        name: telemetry-capture
+        path: ${{ runner.temp }}/adoption-capture
+    - name: "adoption-report: every requirement with one status, and every service"
+      if: inputs.check == 'adoption-report'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GH_TOKEN: ${{ inputs.github-token }}   # reads check runs (checks: read) and exemption issues (issues: read)
+        HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      run: |
+        set -euo pipefail
+        pip install -q pyyaml==6.0.3
+        cap=$(find "$RUNNER_TEMP/adoption-capture" -name 'telemetry-capture.json' 2>/dev/null | head -1 || true)
+        args=(--sha "$HEAD_SHA")
+        if [ -n "$cap" ]; then args+=(--capture "$cap"); fi
+        GITHUB_SHA="$HEAD_SHA" python "$KIT/scripts/adoption_report.py" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+        GITHUB_SHA="$HEAD_SHA" python "$KIT/scripts/adoption_report.py" "${args[@]}" --json > "$RUNNER_TEMP/adoption-report.json"
+    - name: "adoption-report: keep the machine-readable list"
+      if: inputs.check == 'adoption-report'
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+      with:
+        name: adoption-report
+        path: ${{ runner.temp }}/adoption-report.json
+        if-no-files-found: error
+
+    # ── infra-review (scheduled, Google Cloud) ──────────────────────────────
+    # From a scheduled job in the consumer repo with `permissions: {contents: read, id-token: write}`, after its
+    # checkout: reads the repo's Terraform and otel-contract.toml, then Cloud Monitoring. It only lists and reads.
+    - name: "infra-review: the Google Cloud inputs are set and gcloud is on the runner"
+      if: inputs.check == 'infra-review'
+      shell: bash
+      env:
+        WIF_PROVIDER: ${{ inputs.gcp-workload-identity-provider }}
+        WIF_SERVICE_ACCOUNT: ${{ inputs.gcp-service-account }}
+        GCP_PROJECT: ${{ inputs.gcp-project }}
+      run: |
+        missing=""
+        [ -n "$WIF_PROVIDER" ] || missing="$missing gcp-workload-identity-provider"
+        [ -n "$WIF_SERVICE_ACCOUNT" ] || missing="$missing gcp-service-account"
+        [ -n "$GCP_PROJECT" ] || missing="$missing gcp-project"
+        if [ -n "$missing" ]; then echo "infra-review needs these inputs:$missing (README: Google Cloud reviews)"; exit 1; fi
+        command -v gcloud >/dev/null || { echo "gcloud is not on this runner: use ubuntu-latest, which has it"; exit 1; }
+    - name: "infra-review: sign in to Google Cloud with GitHub OIDC (Workload Identity Federation, read-only identity, no key)"
+      if: inputs.check == 'infra-review'
+      uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
+      with:
+        workload_identity_provider: ${{ inputs.gcp-workload-identity-provider }}
+        service_account: ${{ inputs.gcp-service-account }}
+    - name: "infra-review: every declared metric and SLI reports, and every declared alert policy is live"
+      if: inputs.check == 'infra-review'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GCP_PROJECT: ${{ inputs.gcp-project }}
+      run: |
+        set -euo pipefail
+        d="$RUNNER_TEMP/infra-review"; mkdir -p "$d"
+        # A failed command leaves an empty file, which the review reports as a failed collection (never as "all fine").
+        gcloud monitoring policies list --project="$GCP_PROJECT" --format=json > "$d/policies.json" || : > "$d/policies.json"
+        GCP_ACCESS_TOKEN=$(gcloud auth print-access-token) || GCP_ACCESS_TOKEN=""
+        if [ -n "$GCP_ACCESS_TOKEN" ]; then echo "::add-mask::$GCP_ACCESS_TOKEN"; fi
+        export GCP_ACCESS_TOKEN
+        python "$KIT/scripts/infra_metrics.py" --review --project "$GCP_PROJECT" --policies "$d/policies.json" \
+          --summary "$GITHUB_STEP_SUMMARY"
+
+    # ── cost-review (scheduled, Google Cloud) ───────────────────────────────
+    # Same job shape as infra-review. Reads Asset Inventory, the project, the budgets (with billing-account) and the
+    # BigQuery billing export. It only lists and queries. A failed or empty collection fails the review by name.
+    - name: "cost-review: the Google Cloud inputs are set and gcloud and bq are on the runner"
+      if: inputs.check == 'cost-review'
+      shell: bash
+      env:
+        WIF_PROVIDER: ${{ inputs.gcp-workload-identity-provider }}
+        WIF_SERVICE_ACCOUNT: ${{ inputs.gcp-service-account }}
+        GCP_PROJECT: ${{ inputs.gcp-project }}
+        BILLING_EXPORT_TABLE: ${{ inputs.billing-export-table }}
+      run: |
+        missing=""
+        [ -n "$WIF_PROVIDER" ] || missing="$missing gcp-workload-identity-provider"
+        [ -n "$WIF_SERVICE_ACCOUNT" ] || missing="$missing gcp-service-account"
+        [ -n "$GCP_PROJECT" ] || missing="$missing gcp-project"
+        [ -n "$BILLING_EXPORT_TABLE" ] || missing="$missing billing-export-table"
+        if [ -n "$missing" ]; then echo "cost-review needs these inputs:$missing (README: Google Cloud reviews)"; exit 1; fi
+        command -v gcloud >/dev/null && command -v bq >/dev/null || { echo "gcloud and bq are not on this runner: use ubuntu-latest, which has them"; exit 1; }
+    - name: "cost-review: sign in to Google Cloud with GitHub OIDC (Workload Identity Federation, read-only identity, no key)"
+      if: inputs.check == 'cost-review'
+      uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
+      with:
+        workload_identity_provider: ${{ inputs.gcp-workload-identity-provider }}
+        service_account: ${{ inputs.gcp-service-account }}
+    - name: "cost-review: live resources carry their cost labels, a budget covers the project, cost per service"
+      if: inputs.check == 'cost-review'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GCP_PROJECT: ${{ inputs.gcp-project }}
+        BILLING_EXPORT_TABLE: ${{ inputs.billing-export-table }}
+        BILLING_ACCOUNT: ${{ inputs.billing-account }}
+      run: |
+        set -euo pipefail
+        pip install -q pyyaml==6.0.3
+        d="$RUNNER_TEMP/cost-review"; mkdir -p "$d"
+        # A failed command leaves an empty file, which the review reports as a failed collection by name.
+        gcloud asset search-all-resources --scope="projects/$GCP_PROJECT" --format=json > "$d/resources.json" || : > "$d/resources.json"
+        gcloud projects describe "$GCP_PROJECT" --format=json > "$d/project.json" || : > "$d/project.json"
+        if [ -n "$BILLING_ACCOUNT" ]; then
+          gcloud billing budgets list --billing-account="$BILLING_ACCOUNT" --format=json > "$d/budgets.json" || : > "$d/budgets.json"
+        fi
+        # The table name is validated by cost_review.py --sql; the project is a query parameter, never pasted in.
+        sql=$(python "$KIT/scripts/cost_review.py" --sql "$BILLING_EXPORT_TABLE")
+        bq --quiet --format=json --project_id="$GCP_PROJECT" query --use_legacy_sql=false --max_rows=1000 \
+          --parameter="project:STRING:$GCP_PROJECT" "$sql" > "$d/cost.json" || : > "$d/cost.json"
+        python "$KIT/scripts/cost_review.py" --dir "$d" --project "$GCP_PROJECT" --summary "$GITHUB_STEP_SUMMARY"
+
+    # ── rbac-review (scheduled weekly, Google Cloud) ────────────────────────
+    # Same job shape as infra-review. Compares live IAM under the declaration's scope with the declared grants.
+    - name: "rbac-review: the Google Cloud inputs are set and gcloud is on the runner"
+      if: inputs.check == 'rbac-review'
+      shell: bash
+      env:
+        WIF_PROVIDER: ${{ inputs.gcp-workload-identity-provider }}
+        WIF_SERVICE_ACCOUNT: ${{ inputs.gcp-service-account }}
+        RBAC_DECLARATION: ${{ inputs.rbac-declaration }}
+      run: |
+        missing=""
+        [ -n "$WIF_PROVIDER" ] || missing="$missing gcp-workload-identity-provider"
+        [ -n "$WIF_SERVICE_ACCOUNT" ] || missing="$missing gcp-service-account"
+        if [ -n "$missing" ]; then echo "rbac-review needs these inputs:$missing (README: Google Cloud reviews)"; exit 1; fi
+        test -f "$RBAC_DECLARATION" || { echo "$RBAC_DECLARATION is missing: declare each intended grant (README: RBAC)"; exit 1; }
+        command -v gcloud >/dev/null || { echo "gcloud is not on this runner: use ubuntu-latest, which has it"; exit 1; }
+    - name: "rbac-review: sign in to Google Cloud with GitHub OIDC (Workload Identity Federation, read-only identity, no key)"
+      if: inputs.check == 'rbac-review'
+      uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
+      with:
+        workload_identity_provider: ${{ inputs.gcp-workload-identity-provider }}
+        service_account: ${{ inputs.gcp-service-account }}
+    - name: "rbac-review: live IAM holds exactly the declared grants, to groups and service accounts only"
+      if: inputs.check == 'rbac-review'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        RBAC_DECLARATION: ${{ inputs.rbac-declaration }}
+      run: |
+        set -euo pipefail
+        d="$RUNNER_TEMP/rbac-review"; mkdir -p "$d"
+        scope=$(python -c "import sys,tomllib;print(tomllib.load(open(sys.argv[1],'rb')).get('scope',''))" "$RBAC_DECLARATION")
+        gcloud asset search-all-iam-policies --scope="$scope" --format=json > "$d/live.json" || : > "$d/live.json"
+        python "$KIT/scripts/rbac_review.py" --live "$d/live.json" --declared "$RBAC_DECLARATION" --summary "$GITHUB_STEP_SUMMARY"
+
+    # ── security ────────────────────────────────────────────────────────────
+    - name: Install the scanners (pinned; Semgrep in its own virtualenv)
+      if: inputs.check == 'security'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        SEMGREP_PACKS_JOB: ${{ inputs.semgrep-packs-job }}
+        SEMGREP_TIMEOUT_SKIPS: ${{ inputs.semgrep-timeout-skips }}
+      run: |
+        set -euo pipefail
+        python -m venv "$RUNNER_TEMP/scan" && "$RUNNER_TEMP/scan/bin/pip" install -q -r "$KIT/requirements-scanners.txt"
+        python -m venv "$RUNNER_TEMP/semgrep" && "$RUNNER_TEMP/semgrep/bin/pip" install -q -r "$KIT/requirements-semgrep.txt"
+        case "$SEMGREP_PACKS_JOB|$SEMGREP_TIMEOUT_SKIPS" in
+          true\|report|true\|fail|false\|report|false\|fail) ;;
+          *) echo "semgrep-packs-job must be true or false and semgrep-timeout-skips report or fail, not '$SEMGREP_PACKS_JOB' and '$SEMGREP_TIMEOUT_SKIPS'"; exit 1 ;;
+        esac
+    - name: "Secrets: gitleaks over the full history (ci-kit's rules; ignore entries only with a written reason)"
+      if: inputs.check == 'security'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GITLEAKS_VERSION: "8.24.2"
+        # matches gitleaks_8.24.2_checksums.txt published with the release
+        GITLEAKS_SHA256: fa0500f6b7e41d28791ebc680f5dd9899cd42b58629218a5f041efa899151a8e
+      run: |
+        set -euo pipefail
+        test "$(git rev-parse --is-shallow-repository)" = false || { echo "check out with fetch-depth: 0 so gitleaks sees every commit"; exit 1; }
+        curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "$RUNNER_TEMP/gitleaks.tgz"
+        echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+        tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+        # A repo cannot redefine what counts as a leak: ci-kit's config (gitleaks defaults) always, inline
+        # gitleaks:allow comments ignored, and .gitleaksignore honoured only when every entry has a reason
+        # (a comment of 5+ words on the line above it) and an expiry no more than a year out
+        # ("expires YYYY-MM-DD" in that comment), so every exception gets re-read. Suppressions pile up
+        # and hide later findings when nobody revisits them (FSE 2025, Research Gate 66428). Otherwise no
+        # ignore file is used at all.
+        ignore="$KIT/gitleaks.ignore-none"
+        if [ -f .gitleaksignore ]; then
+          python - <<'PY'
+        import datetime, pathlib, re, sys
+        lines = pathlib.Path(".gitleaksignore").read_text().splitlines()
+        today = datetime.date.today()
+        def why(i):
+            c = lines[i - 1].lstrip() if i else ""
+            if not c.startswith("#") or len(c.lstrip("# ").split()) < 5:
+                return "no reason of 5+ words on the line above"
+            m = re.search(r"\bexpires (\d{4}-\d{2}-\d{2})\b", c)
+            if not m:
+                return "no 'expires YYYY-MM-DD' in its reason"
+            d = datetime.date.fromisoformat(m.group(1))
+            if d < today:
+                return f"expired {d}: re-read it, then renew or remove it"
+            if (d - today).days > 366:
+                return f"expires {d}, more than a year out"
+            return ""
+        bad = [f"{l}  ({why(i)})" for i, l in enumerate(lines) if l.strip() and not l.lstrip().startswith("#") and why(i)]
+        if bad:
+            print(".gitleaksignore entries need a reason and an expiry within a year:", *bad, sep="\n  ")
+            sys.exit(1)
+        PY
+          ignore=.gitleaksignore
+        fi
+        "$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1 \
+          --config "$KIT/gitleaks.toml" --ignore-gitleaks-allow --gitleaks-ignore-path "$ignore"
+    - name: "Code + Supply Chain: Semgrep (platform scan with the org token, then the free rule packs, which always block)"
+      if: inputs.check == 'security'
+      shell: bash
+      env:
+        SEMGREP_APP_TOKEN: ${{ inputs.semgrep-app-token }}
+        GH_FETCH_TOKEN: ${{ inputs.github-token }}
+        SEMGREP_CONFIGS: ${{ inputs.semgrep-configs }}
+        SEMGREP_EXCLUDE: ${{ inputs.semgrep-exclude }}
+        SEMGREP_PACKS_JOB: ${{ inputs.semgrep-packs-job }}
+        SEMGREP_TIMEOUT: ${{ inputs.semgrep-timeout }}
+        SEMGREP_TIMEOUT_THRESHOLD: ${{ inputs.semgrep-timeout-threshold }}
+        SEMGREP_TIMEOUT_SKIPS: ${{ inputs.semgrep-timeout-skips }}
+        KIT: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        sg="$RUNNER_TEMP/semgrep/bin/semgrep"
+        # ci-kit #74: with the packs in their own job, this job first proves that job exists and gates the merge.
+        if [ "$SEMGREP_PACKS_JOB" = true ]; then
+          "$RUNNER_TEMP/scan/bin/python" "$KIT/scripts/semgrep_split.py" | tee -a "$GITHUB_STEP_SUMMARY"
+        fi
+        if [ -n "${SEMGREP_APP_TOKEN:-}" ]; then
+          echo "Semgrep: platform scan (Code + Supply Chain; blocking rules are set in Semgrep Policies)" >> "$GITHUB_STEP_SUMMARY"
+          # On a pull request, give Semgrep the merge base from the full history already checked out.
+          # Left to itself it runs `git fetch origin`, which has no credentials here (checkout keeps
+          # none) and then reports success with "errors during analysis" (2026-10-28, run 40756468416).
+          if [ -n "${GITHUB_BASE_REF:-}" ]; then
+            SEMGREP_BASELINE_COMMIT=$(git merge-base "origin/$GITHUB_BASE_REF" HEAD)
+            export SEMGREP_BASELINE_COMMIT
+            echo "Semgrep: diff-aware against merge base $SEMGREP_BASELINE_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # On a pull request Semgrep always runs `git fetch origin <head sha>` (semgrep/commands/ci.py),
+          # which needs credentials the checkout did not keep. Hand them to this one process through
+          # git's GIT_CONFIG_* environment (as actions/checkout does), never to disk or .git/config.
+          auth=$(printf 'x-access-token:%s' "$GH_FETCH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          # --no-suppress-errors: a scan that cannot run fails the gate instead of passing it.
+          # --json-output: the results file semgrep_timeouts.py reads to name files skipped after rule timeouts (#74).
+          rc=0
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            "$sg" ci --no-suppress-errors \
+              --timeout "$SEMGREP_TIMEOUT" --timeout-threshold "$SEMGREP_TIMEOUT_THRESHOLD" \
+              --json-output="$RUNNER_TEMP/semgrep-ci.json" || rc=$?
+          python "$KIT/scripts/semgrep_timeouts.py" "$RUNNER_TEMP/semgrep-ci.json" --label "platform scan" \
+            --threshold "$SEMGREP_TIMEOUT_THRESHOLD" --mode "$SEMGREP_TIMEOUT_SKIPS" || { [ "$rc" -ne 0 ] || rc=1; }
+          [ "$rc" -eq 0 ] || exit "$rc"
+        elif [ -n "${GITHUB_BASE_REF:-}" ]; then
+          # A pull request without the org token would lose the supply-chain scan without saying so.
+          echo "SEMGREP_APP_TOKEN is not set on this pull request: pass secrets.SEMGREP_APP_TOKEN to the security check"; exit 1
+        fi
+        # The free rule packs, where every finding blocks (scripts/semgrep_packs.sh says why), here or in their own job.
+        if [ "$SEMGREP_PACKS_JOB" = true ]; then
+          echo "Semgrep: free rule packs run in this repo's semgrep-packs job, with their own time limit (ci-kit #74)" >> "$GITHUB_STEP_SUMMARY"
+        else
+          bash "$KIT/scripts/semgrep_packs.sh"
+        fi
+    - name: "Code: the free Semgrep rule packs in their own job, every finding blocks (ci-kit #74)"
+      if: inputs.check == 'semgrep-packs'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        # The org token, as the packs had in the security job: with it the same packs ran 1,578 rules on OBI, without it
+        # 298 (main push 41912018795). The split must not narrow the scan (ci-kit #74 follow-up).
+        SEMGREP_APP_TOKEN: ${{ inputs.semgrep-app-token }}
+        SEMGREP_CONFIGS: ${{ inputs.semgrep-configs }}
+        SEMGREP_EXCLUDE: ${{ inputs.semgrep-exclude }}
+        SEMGREP_TIMEOUT: ${{ inputs.semgrep-timeout }}
+        SEMGREP_TIMEOUT_THRESHOLD: ${{ inputs.semgrep-timeout-threshold }}
+        SEMGREP_TIMEOUT_SKIPS: ${{ inputs.semgrep-timeout-skips }}
+      run: |
+        set -euo pipefail
+        case "$SEMGREP_TIMEOUT_SKIPS" in report|fail) ;; *) echo "semgrep-timeout-skips must be report or fail, not '$SEMGREP_TIMEOUT_SKIPS'"; exit 1 ;; esac
+        if [ -z "${SEMGREP_APP_TOKEN:-}" ] && [ -n "${GITHUB_BASE_REF:-}" ]; then
+          echo "SEMGREP_APP_TOKEN is not set on this pull request: pass secrets.SEMGREP_APP_TOKEN to the semgrep-packs check too, or the packs run fewer rules than they did in the security job"; exit 1
+        fi
+        python -m venv "$RUNNER_TEMP/semgrep" && "$RUNNER_TEMP/semgrep/bin/pip" install -q -r "$KIT/requirements-semgrep.txt"
+        bash "$KIT/scripts/semgrep_packs.sh"
+    - name: "Code: Bandit on Python, high-severity findings block"
+      if: inputs.check == 'security'
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Not `git ls-files | grep -q`: grep -q exits early, git dies of SIGPIPE on a long list and,
+        # under pipefail, the scan was skipped as "no Python files" (audit 2026-10-28, 3,000 files).
+        if [ -n "$(git ls-files '*.py')" ]; then
+          "$RUNNER_TEMP/scan/bin/bandit" -q -r . -x ./tests,./.bin,./node_modules -lll -ii
+        else
+          echo "no Python files"
+        fi
+    - name: "Dependencies: every requirements file, pyproject and npm lockfile; any known vulnerability blocks; an unaudited manifest fails"
+      if: inputs.check == 'security'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        while IFS= read -r f; do
+          # The one file skipped is a copy of ci-kit's own Semgrep pins (CVEs we cannot fix, reported
+          # below), and only when it is byte-for-byte that file: any other requirements file is audited.
+          if [ "$(basename "$f")" = requirements-semgrep.txt ] && cmp -s "$f" "$KIT/requirements-semgrep.txt"; then
+            echo "skip $f (identical to ci-kit's Semgrep pins)"; continue
+          fi
+          echo "pip-audit $f"
+          "$RUNNER_TEMP/scan/bin/pip-audit" -r "$f" --progress-spinner off
+        done < <(git ls-files '*requirements*.txt')
+        while IFS= read -r f; do
+          d=$(dirname "$f")
+          if python -c "import sys,tomllib;sys.exit(0 if tomllib.load(open(sys.argv[1],'rb')).get('project',{}).get('dependencies') else 1)" "$f"; then
+            echo "pip-audit $d (pyproject dependencies)"
+            "$RUNNER_TEMP/scan/bin/pip-audit" --progress-spinner off "$d"
+          fi
+        done < <(git ls-files '*pyproject.toml')
+        while IFS= read -r lock; do
+          d=$(dirname "$lock"); echo "npm audit $d"
+          (cd "$d" && npm audit --audit-level=high)
+        done < <(git ls-files '*package-lock.json' | grep -v node_modules || true)
+        # Manifests this step cannot audit fail instead of passing unread (audit 2026-10-28 #6).
+        unaudited=$(git ls-files '*uv.lock' '*poetry.lock' '*Pipfile.lock' '*Pipfile' '*yarn.lock' '*pnpm-lock.yaml' | grep -v node_modules || true)
+        if [ -n "$unaudited" ]; then
+          echo "dependency files this check cannot audit (export to requirements.txt or package-lock.json):"; echo "$unaudited"; exit 1
+        fi
+    - name: "Dependencies: the Semgrep scanner's own pins (reported, not blocking: we cannot upgrade them)"
+      if: inputs.check == 'security'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+      run: |
+        {
+          echo "### Semgrep's own dependencies (CI only, never deployed)"
+          echo '```'
+          "$RUNNER_TEMP/scan/bin/pip-audit" -r "$KIT/requirements-semgrep.txt" --progress-spinner off 2>&1 || true
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+    - name: "CI itself: zizmor on the workflows (medium and above block; every action SHA-pinned)"
+      if: inputs.check == 'security'
+      shell: bash
+      run: |
+        set -euo pipefail
+        # zizmor reads workflows only; composite actions (action.yml) are checked for SHA pins here.
+        python - <<'PY'
+        import pathlib, re, subprocess, sys
+        files = [f for f in subprocess.run(["git", "ls-files", "*action.yml", "*action.yaml"], capture_output=True, text=True, check=True).stdout.split() if "node_modules" not in f]
+        bad = []
+        for f in files:
+            for i, line in enumerate(pathlib.Path(f).read_text().splitlines(), 1):
+                m = re.match(r"\s*-?\s*uses:\s*([^\s#]+)", line)
+                if m and not m.group(1).startswith(("./", "docker://")) and not re.search(r"@[0-9a-f]{40}$", m.group(1)):
+                    bad.append(f"{f}:{i}: {m.group(1)}")
+        if bad:
+            print("actions not pinned to a full commit SHA:", *bad, sep="\n  ")
+            sys.exit(1)
+        PY
+        if [ -d .github/workflows ]; then
+          "$RUNNER_TEMP/scan/bin/zizmor" --offline --min-severity medium .github/workflows
+        fi
+
+    # ── process checks, ported from client-a/ci-kit-fork (2026-10-31) ──────────────────────────────
+    # fix-proof (ci-kit-fork #22): a PR whose description says "Fixes #n" carries a test that fails on the base and
+    # passes on the head. Needs a checkout with fetch-depth: 0 so the base commit is there. Runs on every event: with
+    # no pull request (a push, the weekly run) there is no description, so it passes saying so.
+    - name: A fix PR carries a test that fails before the fix and passes after it
+      if: inputs.check == 'fix-proof'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        TEST_COMMAND: ${{ inputs.fix-proof-test-command }}
+        JS_TEST_COMMAND: ${{ inputs.fix-proof-js-test-command }}
+        TERRAFORM: ${{ inputs.fix-proof-terraform }}
+        SETUP_COMMAND: ${{ inputs.fix-proof-setup }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        set -euo pipefail
+        if [ -n "$SETUP_COMMAND" ]; then bash -c "$SETUP_COMMAND"; fi
+        args=(--test-command "${TEST_COMMAND:-python -m pytest -q}")
+        if [ -n "$JS_TEST_COMMAND" ]; then args+=(--js-test-command "$JS_TEST_COMMAND"); fi
+        if [ -n "$TERRAFORM" ]; then args+=(--terraform "$TERRAFORM"); fi
+        if [ -n "$BASE_SHA" ]; then args+=(--base "$BASE_SHA"); fi
+        python "$KIT/scripts/fix_proof.py" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # Ported 2026-11-17 from client-a/ci-kit-fork #87, #88, #89 (ci-kit #103). The three run report-only until each
+    # has earned blocking from the repo's own pull requests (scripts/gate_rollout.py).
+    # ── wiring (pull requests; RFC "CI gates for fixes that are notes", PR B) ─
+    # A script the PR adds under scripts/ or tools/ is run by a workflow, hook, Dockerfile, unit or entrypoint, not only
+    # named in prose. Report-only until 20 flagged PRs at 80% precision (gate_rollout.py). Needs fetch-depth: 0 and,
+    # to label the PR and read the rollout counts, pull-requests: write and issues: read.
+    - name: Every new script is run by something, not only named in prose
+      if: inputs.check == 'wiring'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/check_wiring.py" --base "$BASE_SHA" --pr "$PR_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── fix-shape (pull requests and closed issues; RFC PR C) ───────────────
+    # A bug, mistake or incident is fixed in code with a test, never only in docs or notes; a closed issue of those
+    # kinds needs such a PR (not planned is allowed, a duplicate needs its link). Report-only until 20 flagged PRs at
+    # 80% precision. A pull request needs pull-requests: write and issues: read; an issues: closed run needs
+    # issues: write and pull-requests: read.
+    - name: A bug is fixed in code with a test, not in docs
+      if: inputs.check == 'fix-shape'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        ISSUE_NUMBER: ${{ github.event.issue.number }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -o pipefail
+        if [ -n "$PR_NUMBER" ]; then arg="--pr $PR_NUMBER"; else arg="--issue $ISSUE_NUMBER"; fi
+        python "$KIT/scripts/check_fix_shape.py" $arg | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── pre-review (pull requests touching tools/, .claude/ or .github/; RFC PR D) ─
+    # Manual-step workarounds, non-idempotent setup and unguarded global changes in the lines a PR adds. Findings set
+    # claude-fixing (needs:thor after 3 bounce-backs on one rule; the label name is the same as in ci-kit-fork). Report-only until 20 flagged PRs at 80% precision.
+    # Needs fetch-depth: 0, pull-requests: write and issues: write.
+    - name: No manual step, unguarded global change or non-idempotent setup in what the PR adds
+      if: inputs.check == 'pre-review'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/pre_review_audit.py" --base "$BASE_SHA" --pr "$PR_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # socket (ci-kit-fork #25): waits for the Socket GitHub app's "Pull Request Alerts" check on the PR's head commit
+    # and passes on its result. The job needs `checks: read`. On a push or the weekly run it passes saying so.
+    - name: Socket's dependency-behaviour check passed on this PR
+      if: inputs.check == 'socket'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        SOCKET_TIMEOUT: ${{ inputs.socket-timeout }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/socket_check.py" --repo "$GITHUB_REPOSITORY" --sha "$HEAD_SHA" --timeout "$SOCKET_TIMEOUT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # issue-research (ci-kit-fork #26): from a workflow on `issues: [opened, edited, reopened, labeled, unlabeled]`
+    # with `issues: write`, a proposal in an issue cites a saved Research Gate run, as a pull request must.
+    - name: A proposal in an issue cites a saved Research Gate run
+      if: inputs.check == 'issue-research'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -o pipefail
+        python "$KIT/scripts/issue_research.py" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # skips (Boldwright/ci-kit #11): no test skipped in CI without a dated, written exemption in ci-skips.toml that
+    # an open issue tracks. Reads this run's junit artifact; the job needs `issues: write` when the repo lists one.
+    - name: Test results from this run (skips)
+      if: inputs.check == 'skips' && inputs.junit-artifact != ''
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+      with:
+        name: ${{ inputs.junit-artifact }}
+        path: ${{ runner.temp }}/skips-junit
+    - name: No test skipped without a dated, written exemption
+      if: inputs.check == 'skips'
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        JUNIT_ARTIFACT: ${{ inputs.junit-artifact }}
+        # finds or opens the GitHub issue that tracks each ci-skips.toml entry (job needs issues: write)
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        test -n "$JUNIT_ARTIFACT" || { echo "skips needs junit-artifact: the artifact holding this run's junit.xml"; exit 1; }
+        f=$(find "$RUNNER_TEMP/skips-junit" -name '*.xml' | head -1)
+        test -n "$f" || { echo "artifact $JUNIT_ARTIFACT has no junit xml"; exit 1; }
+        python "$KIT/scripts/check_skips.py" --junit "$f" | tee -a "$GITHUB_STEP_SUMMARY"
+
+    # ── reproduce locally (any check that failed; Boldwright/ci-kit#100) ─────
+    # One exact command per check, so an agent reproduces the failure instead of guessing; agent/ci_red_guard.py
+    # requires that command to pass on the commit being pushed (motivating mistake: client-a-platform#1108).
+    - name: Reproduce locally (printed only when a check failed)
+      if: failure()
+      shell: bash
+      env:
+        KIT: ${{ github.action_path }}
+        CHECK: ${{ inputs.check }}
+      run: python "$KIT/scripts/repro_command.py" "$CHECK"

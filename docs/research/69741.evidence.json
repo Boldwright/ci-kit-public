@@ -1,0 +1,176 @@
+[
+ {
+  "claim": "A qualitative analysis covered 89 software failures documented in 70 incident reports and examined what organizations learn about incident triggers, contributing factors, and recovery. The study reports learning that informs work, but does not quantify whether attaching regression tests reduces recurrence.",
+  "source": "IEEE Computer Society - A Study of What is Learned About Reliability From Software Incidents",
+  "url": "https://www.computer.org/csdl/proceedings-article/issrew/2024/670400a295/22nhZYsdatW",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "An empirical study of production incidents reports that monitoring improvements accounted for 15.8% of lessons learned, behavioral change for 11.8%, and external coordination for 10.5%; it also says improving monitoring/testing accounts for a majority of lessons learned, while noting that lesson implementation is not straightforward.",
+  "source": "Microsoft Research - How to Fight Production Incidents? An Empirical Study on a Large-Scale Online Service",
+  "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2022/09/3542929.3563482.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A case study reports that failure learning was informal, ad hoc, and inconsistently integrated into the software life cycle; recurring failures persisted when structured processes were absent. The finding is qualitative and does not provide a recurrence percentage or causal estimate for postmortems.",
+  "source": "Learning From Software Failures: A Case Study at a National Research Laboratory",
+  "url": "https://arxiv.org/html/2509.06301",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A qualitative study of 30 incidents identified difficulties constructing suitable test suites and environments for defects, predicting behavior at scale, and maintaining monitoring. It highlights testing and monitoring constraints rather than measuring the effect of incident-specific regression tests.",
+  "source": "Failures and Fixes: A Study of Software System Incident Response",
+  "url": "https://arxiv.org/html/2008.11192v1",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A systematic review examined 2,923 papers and found only 28 papers reporting empirical comparative evaluations of regression-test-selection techniques, comprising 38 studies. It concluded that the evidence did not provide a clear overall picture except for a small group of related techniques.",
+  "source": "ACM - Empirical Evaluations of Regression Test Selection Techniques: A Systematic Review",
+  "url": "https://dl.acm.org/doi/10.1145/1414004.1414011",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2024 empirical study of GUI regression testing with 13 industry professionals from six companies found the tested augmented approach shortened test duration in 70% of cases and reduced total testing time by 36%. The outcome was efficiency, not reduced repeat incidents or defect reintroduction.",
+  "source": "Empirical Software Engineering - Augmented Testing to Support Manual GUI-Based Regression Testing: An Empirical Study",
+  "url": "https://link.springer.com/10.1007/s10664-024-10522-z",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A database analysis reported that 85% of incidents were recurring in the study database: 53% recurred across multiple organizations and 77% recurred within one organization. The result comes from incidents extracted from news and uses a broad definition of recurring, so it is not a measure of recurrence in the same file or codebase.",
+  "source": "FAIL: Analyzing Software Failures from the News Using LLMs",
+  "url": "https://ar5iv.labs.arxiv.org/html/2406.08221",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2025 analysis of 348 incident reports from the Verica Open Incident Database found that more than half of incidents stemmed from software changes, with deployments and configuration updates disproportionately associated with high severity. The study does not report same-file recurrence, guard-test coverage, or postmortem uptake.",
+  "source": "TU Delft Repository - Understanding Software Failures Through Incident Report Analysis",
+  "url": "https://repository.tudelft.nl/record/uuid:e8da60fe-3db0-4a02-ac2f-5c7b2859f7ee",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The located empirical literature does not provide a current, geography-unrestricted benchmark for regression-test coverage of past incidents, defect reintroduction rate, or the percentage reduction in repeat incidents caused by requiring a passing guard test for every recorded mistake.",
+  "source": "Synthesis of located sources",
+  "url": "https://dl.acm.org/doi/10.1145/1414004.1414011",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "No located study supplied an index or controlled qualitative rating for developer decision quality after requiring research or design rationale in RFCs, design documents, or issues. The retrieved incident studies discuss informal learning and fragmented documentation but do not isolate rationale requirements as an intervention.",
+  "source": "Synthesis of located sources",
+  "url": "https://ar5iv.labs.arxiv.org/html/2406.08221",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Evaluating Corrective Action Effectiveness Against Incident Recurrence in Mining Operations: A Hierarchy of Controls Approach (2023–2025). Incident recurrence indicates that organizational learning has not fully succeeded in breaking the chain of failure.",
+  "source": "Jurnal Kesehatan Komunitas Indonesia (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.58545/jkki.v6i2.774",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Explainable AI for Software Reliability: A Three-Dataset Benchmark of Defect, Incident-Severity and Change-Failure Prediction. In this study, three software reliability tasks are considered: predicting defect prone modules, software incidents severity classification, and predicting deployment change failures, and explainable artificial intelligence (XAI) is studied for those tasks.",
+  "source": "Journal of Al-Farabi for Engineering Sciences (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.59746/g14y3t16",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A large-scale dynamic characterization of flaky tests in quantum software: The Qiskit Terra case study. Flaky tests, tests that pass or fail nondeterministically without changes to code or environment, pose a threat to software reliability.",
+  "source": "Journal of Systems and Software (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1016/j.jss.2026.113106",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Assessment of the Relationship between Fear of Cancer Recurrence, Spiritual Well-Being, and Mental Health among Cancer Patients: A Cross-Sectional Study. The purpose of this study was to examine the relationship between fear of cancer recurrence, spiritual well-being, and mental health among cancer patients.",
+  "source": "Nursing Reports (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.3390/nursrep14010024",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Uncovering diagnostic errors in dentistry through critical incident reports: a mixed-methods analysis. Diagnostic errors and near misses threaten patient safety in dental practice.",
+  "source": "BMC Health Services Research (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1186/s12913-026-14918-z",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Predefined and data-driven CT radiomics predict recurrence-free and overall survival in patients with pulmonary metastases treated with stereotactic body radiotherapy. Background This retrospective study explores two radiomics methods combined with other clinical variables for predicting recurrence free survival (RFS) and overall survival (OS) in patients with pulmonary metastases treated with stereotactic body radiotherapy (SBRT).",
+  "source": "PLoS ONE (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.1371/journal.pone.0311910",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Development and validation of a recurrence risk prediction model for elderly schizophrenia patients. To construct a recurrence prediction model for Elderly Schizophrenia Patients (ESCZP) and validate the model’s spatial external applicability.",
+  "source": "BMC Psychiatry (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1186/s12888-025-06514-y",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Analyzing Systemic Failures in IT Incident Management: Insights from Post-Mortem Analysis. The reliability of IT systems is crucial for technology-driven businesses, as service disruptions can lead to financial losses, operational inefficiencies, and customer dissatisfaction.",
+  "source": "Eduvest - Journal Of Universal Studies (2025) via OpenAlex",
+  "url": "https://doi.org/10.59188/eduvest.v5i5.51192",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Root-Cause and Thematic Analysis for Major Incident Management: A Review. Major incidents, large-scale disruptions to critical digital services, impose disproportionate costs on organisations and the publics they serve, and their aftermath is where much of the potential value of incident management is either realised or lost.",
+  "source": "INTERNATIONAL JOURNAL OF SOCIAL SCIENCES AND MANAGEMENT RESEARCH (2026) via OpenAlex",
+  "url": "https://doi.org/10.56201/ijssmr.v7.no4.2021.pg100.131",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "AI-Assisted Risk and Incident Analysis: Advances and Future Opportunities. Operational risk and security incidents now unfold across distributed, cloud-native estates that generate volumes of telemetry no human team can manually triage at speed.",
+  "source": "WORLD JOURNAL OF INNOVATION AND MODERN TECHNOLOGY (2026) via OpenAlex",
+  "url": "https://doi.org/10.56201/wjimt.v9.no8.2025.pg99.142",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Technology Incident Leadership: Governed Communication, Root-Cause Reflection and Trust Recovery After Digital System Failure. Digital institutions depend on software platforms, cloud services, identity systems, application programming interfaces, data pipelines, cybersecurity controls and user-facing digital infrastructures.",
+  "source": "International Journal of Research and Innovation in Social Science (2026) via OpenAlex",
+  "url": "https://doi.org/10.47772/ijriss.2026.100600329",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Harnessing Large Language Models and Agentic AI for Transformative Cloud Reliability and Incident Management: A Comprehensive Suggestive Review. Cloud infrastructure reliability remains a critical challenge as organizations face escalating operational complexity, with the average enterprise experiencing 14-18 hours of downtime annually at costs reaching $14,056 per minute.",
+  "source": "Journal of Computer Science and Technology Studies (2026) via OpenAlex",
+  "url": "https://doi.org/10.32996/jcsts.2026.8.5.4",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "How to Manage Change-Induced Incidents? Lessons from the Study of Incident Life Cycle. In online service systems, software changes cause a majority of incidents (i.e., unplanned interruptions and outages).",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.1109/issre59848.2023.00027",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "On the Difficulty of Identifying Incident-Inducing Changes. Effective change management is crucial for businesses heavily reliant on software and services to minimise incidents induced by changes.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.1145/3639477.3639755",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Learning From Lessons Learned: Preliminary Findings From a Study of Learning From Failure. Due to various sources of uncertainty, emergent behavior, and ongoing changes, the reliability of many socio-technical systems depends on an iterative and collaborative process in which organizations (1) analyze and learn from system failures, and then (2) co-evolve both the tech",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.1145/3641822.3641867",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Postmortem Culture in Practice: What Production Incidents Taught Us about Reliability in Insurance Tech. In the rapidly developing insurance technology sector, the reliability of systems is not only a technical necessity but a basic business requirement as well.",
+  "source": "no listed venue (2022) via Exa",
+  "url": "https://doi.org/10.63282/3050-922x.ijeret-v3i3p105",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Once Bitten, Still Shy: Can We Prevent Cloud Systems from Repeating Their Mistakes?. Cloud systems constantly experience changes.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1145/3772356.3772385",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "State of Practical Applicability of Regression Testing Research: A Live Systematic Literature Review. Context: Software regression testing refers to rerunning test cases after the system under test is modified, ascertaining that the changes have not (re-)introduced failures.",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.1145/3579851",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Incident Response Doesn't End at Recovery — A Postmortem (Recurrence Prevention) Template for Small Development Teams (archived 2026-07-27). Treating an incident as over once it's fixed and apologized for guarantees you'll repeat it.",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.21614824",
+  "confidence": "MEDIUM"
+ }
+]

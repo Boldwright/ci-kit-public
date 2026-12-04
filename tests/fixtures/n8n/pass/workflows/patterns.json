@@ -1,0 +1,57 @@
+{
+  "id": "fixtureExpression",
+  "name": "Expressions n8n accepts",
+  "meta": {
+    "fixture": "Synthetic expressions n8n parses, and a Code node whose JavaScript holds }} (not an expression)."
+  },
+  "nodes": [
+    {
+      "name": "Set",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "name": "x",
+              "value": "={{ $json.x }}",
+              "type": "string"
+            },
+            {
+              "name": "greeting",
+              "value": "=Hello {{ $json.name }}, you have {{ $json.count }} items",
+              "type": "string"
+            },
+            {
+              "name": "obj",
+              "value": "={{ {a:{b:1} } }}",
+              "type": "object"
+            },
+            {
+              "name": "plain",
+              "value": "no expression: {{ }} }} here",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const body = '={{ {a:{b:1}} }}';\nconst s = \"}}\";\nreturn [{ json: { body, s } }];"
+      }
+    }
+  ],
+  "connections": {}
+}

@@ -1,0 +1,656 @@
+[
+ {
+  "claim": "No retrieved source provides a 2022, geography-agnostic instruction-following rate for LLM coding agents, AGENTS.md, CLAUDE.md, OpenAI Codex, or Claude.",
+  "source": "Search results reviewed",
+  "url": "https://ar5iv.labs.arxiv.org/html/2505.16234",
+  "confidence": "HIGH",
+  "relevance": "The requested 2022 percentage cannot be responsibly supplied from the available evidence.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No retrieved source provides a 2022 instruction-decay rate per context window, conflict-resolution accuracy, session-degradation threshold, or drift-violation count for coding agents.",
+  "source": "Search results reviewed",
+  "url": "https://code.claude.com/docs/en/memory.md",
+  "confidence": "HIGH",
+  "relevance": "These quantities require purpose-built longitudinal coding-agent evaluations, which were not identified.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A specification-heavy-task study evaluated 18 tasks across six LLMs and found GPT-4 F1 falling from 35% to 5% as context increased from 20 to 200 words; it also found identical predictions with and without context in 66.7% of cases.",
+  "source": "When does In-context Learning Fall Short and Why? A Study on Specification-Heavy Tasks",
+  "url": "https://arxiv.org/html/2311.08993v1",
+  "confidence": "MEDIUM",
+  "relevance": "This supports concern about context use and instruction/specification handling, but it is from 2023 and not a coding-agent study, so it does not satisfy the requested 2022 period.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A controlled long-context study reports a U-shaped relationship between relevant-information position and performance, with performance often worst when the information is in the middle of a long context.",
+  "source": "Lost in the Middle: How Language Models Use Long Contexts",
+  "url": "https://direct.mit.edu/tacl/article/doi/10.1162/tacl_a_00638/119630/Lost-in-the-Middle-How-Language-Models-Use-Long",
+  "confidence": "HIGH",
+  "relevance": "Design implication: do not assume that placing repository rules somewhere in a large prompt guarantees retrieval or adherence; this is general LLM evidence, not 2022 coding-agent evidence.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Claude Code documentation states that CLAUDE.md files provide persistent project instructions and that AGENTS.md can be loaded as project instructions; the glossary describes these instructions as being loaded at session start after the system prompt.",
+  "source": "Claude Code documentation: How Claude remembers your project; Glossary",
+  "url": "https://code.claude.com/docs/en/memory.md",
+  "confidence": "HIGH",
+  "relevance": "Vendor documentation establishes the intended instruction-loading mechanism, but it does not report compliance rates, decay, conflict accuracy, or cross-session reliability.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Claude Code documentation lists handlers that may be shell commands, HTTP endpoints, MCP tools, LLM prompts, or subagents, and separately documents managed settings that users cannot override except for narrow exceptions.",
+  "source": "Claude Code documentation: Explore the .claude directory; Glossary",
+  "url": "https://code.claude.com/docs/en/claude-directory",
+  "confidence": "HIGH",
+  "relevance": "This supports layering repository instructions with stronger administrative or execution controls, but the retrieved material does not quantify enforcement effectiveness or false negatives.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available evidence does not establish that natural-language repository instructions are as reliable as deterministic controls such as permission rules, hooks, pre-commit checks, or CI gates.",
+  "source": "Search results reviewed",
+  "url": "https://code.claude.com/docs/en/claude-md",
+  "confidence": "HIGH",
+  "relevance": "A repository design should treat prose instructions as guidance and use executable checks for properties that must hold; this is a design recommendation, not a measured 2022 effect size.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No retrieved 2022 case study or peer-reviewed evaluation measures drift between instruction files and implemented code, including accumulation over repeated sessions.",
+  "source": "Search results reviewed",
+  "url": "https://code.claude.com/docs/en/glossary.md",
+  "confidence": "HIGH",
+  "relevance": "Drift should be treated as an explicit unmeasured risk and tested through repository-specific conformance checks rather than inferred from general prompting studies.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No retrieved 2023 study reports an instruction-following rate for AGENTS.md, CLAUDE.md, or comparable repository instruction files in LLM coding agents. The directly relevant empirical result located is a later AGENTIF benchmark, not eligible for the requested 2023 period.",
+  "source": "AGENTIF: Benchmarking Instruction Following of Large Language Models",
+  "url": "https://openreview.net/pdf/57deecf11d8bb85c8b17ce732d5ecee419faacdd.pdf",
+  "confidence": "HIGH",
+  "relevance": "Shows that the requested coding-agent reliability figure is absent from the eligible evidence rather than safely substitutable with a general benchmark.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The 2023 WebAgent study evaluated an LLM-driven web agent, not repository coding agents. It reports a success improvement of over 50% and an 18.7% improvement on MiniWoB++, but neither result measures repository-file instruction adherence.",
+  "source": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+  "url": "https://arxiv.org/abs/2307.12856",
+  "confidence": "HIGH",
+  "relevance": "Provides a 2023 agent study while explicitly demonstrating the domain mismatch that prevents using its success rates for coding-agent instruction following.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2023 study of GPT-4 on long-context information extraction found F1 declining from 35% to 5% as context increased from 20 to 200 words, and reported that models sometimes ignored all context or neglected specific words. This is not a coding-agent study and does not establish a token-window decay rate for repository instructions.",
+  "source": "Under review, arXiv:2311.08993",
+  "url": "http://arxiv.org/pdf/2311.08993",
+  "confidence": "MEDIUM",
+  "relevance": "Supports testing for context-related degradation, but the task, metric, and context units do not support direct engineering thresholds for coding agents.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved 2023 sources provide no conflict-resolution accuracy, instruction-file/code drift count, deterministic-enforcement false-negative rate, or detectable session-length threshold for LLM coding agents. No eligible 2023 figure was found for tool-call hooks, permission rules, pre-commit checks, or CI gates in this comparison.",
+  "source": "Search corpus covering 2023 LLM instruction following, coding agents, hooks, pre-commit, and CI",
+  "url": "https://openreview.net/pdf/57deecf11d8bb85c8b17ce732d5ecee419faacdd.pdf",
+  "confidence": "HIGH",
+  "relevance": "These quantities should be treated as unmeasured rather than inferred from unrelated software-agent or language-understanding benchmarks.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "OpenAI’s official Codex documentation states that Codex can use AGENTS.md files for repository navigation, commands, testing, and project practices, and that agents perform best with configured environments, reliable tests, and clear documentation. The documentation also says the system message encourages running tests listed in AGENTS.md but allows a user to request skipping them; this is a vendor description, not an independently measured adherence rate, and it is dated 2025 rather than 2023.",
+  "source": "OpenAI - Introducing Codex",
+  "url": "https://openai.com/index/introducing-codex/",
+  "confidence": "HIGH",
+  "relevance": "Supports treating instruction files as guidance and tests as an essential external control, while exposing a direct mismatch with the requested period.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The 2023 peer-reviewed or empirical material retrieved does not report longitudinal, multi-session measurements of instruction decay for Claude, OpenAI Codex, or other LLM coding agents, nor does it compare those agents experimentally against hooks, permission rules, pre-commit checks, or CI gates.",
+  "source": "Retrieved 2023 literature and vendor-source results",
+  "url": "https://aclanthology.org/2023.emnlp-tutorial.4.pdf",
+  "confidence": "HIGH",
+  "relevance": "The absence of longitudinal and controlled comparative designs means claims that deterministic enforcement is quantitatively more reliable remain engineering hypotheses for this period, although such mechanisms are conventionally testable.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available 2024 results do not provide a study measuring instruction-following rates for AGENTS.md, CLAUDE.md, or comparable repository instruction files in coding agents. The closest long-context benchmark evaluates instruction following at 10,000–100,000-token inputs, but it is not specific to coding agents or repository manifests.",
+  "source": "LongAlign: A Recipe for Long Context Alignment of Large Language Models",
+  "url": "https://aclanthology.org/2024.findings-emnlp.74.pdf",
+  "confidence": "HIGH",
+  "relevance": "Shows that general long-context instruction-following evidence exists, but does not establish coding-agent reliability, decay per token window, or behavior across sessions.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "LongAlign reports that its training approach supported contexts up to 64,000 tokens without degradation on the paper’s general benchmarks and improved long-context performance by up to 30%.",
+  "source": "LongAlign: A Recipe for Long Context Alignment of Large Language Models",
+  "url": "https://aclanthology.org/2024.findings-emnlp.74.pdf",
+  "confidence": "HIGH",
+  "relevance": "This is evidence against assuming universal context-length degradation, but it does not test repository rules, conflicting instructions, tool use, or long-running coding sessions.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "LongGenBench evaluates instruction adherence in long-form generation at 16,000- and 32,000-token generation lengths across multiple scenarios, but the available result does not report a coding-agent instruction-following percentage or a per-window decay rate.",
+  "source": "LongGenBench: Benchmarking Long-Form Generation in Long Context LLMs",
+  "url": "https://arxiv.org/pdf/2409.02076v5.pdf",
+  "confidence": "MEDIUM",
+  "relevance": "Provides a potentially useful study design for measuring degradation, while confirming that the requested coding-agent metrics are not available in the retrieved evidence.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "HumanEvalComm reports an empirical study of code-generation communication competence, including whether models ask clarifying questions for ambiguous requirements, and evaluates multiple code models plus an agent approach.",
+  "source": "HumanEvalComm: Benchmarking the Communication Competence of Code Generation for LLMs and LLM Agents",
+  "url": "http://arxiv.org/pdf/2406.00215.pdf",
+  "confidence": "MEDIUM",
+  "relevance": "Supports testing ambiguity handling and conflict detection, but it does not measure repository-file compliance, instruction conflicts, session drift, or deterministic enforcement.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available 2024 evidence includes agentic coding workflows that use iterative refinement and visible tests, but no retrieved result reports false-negative rates for pre-commit checks, tool-call hooks, permission rules, or CI gates.",
+  "source": "Planning-Driven Programming: A Large Language Model Programming Workflow",
+  "url": "https://arxiv.org/html/2411.14503",
+  "confidence": "MEDIUM",
+  "relevance": "Supports using tests and structured workflows as empirical controls, while leaving quantitative comparisons with deterministic enforcement unresolved.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A later empirical study analyzed 2,303 agent context files from 1,925 open-source repositories, including AGENTS.md and CLAUDE.md, but it is dated 2026 rather than 2024 and therefore does not satisfy the requested period.",
+  "source": "Agent READMEs: An Empirical Study of Context Files for Agentic Coding",
+  "url": "https://dl.acm.org/doi/10.1145/3840295",
+  "confidence": "HIGH",
+  "relevance": "Identifies a relevant study and sample size that should be used in later retrieval, but it must not be treated as 2024 evidence.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A later controlled ablation study reports 288 evaluated runs across 17 real tasks and three repositories using Claude Code and Codex; it found no measurable correctness improvement from context-injection strategy within bounds of 10–15 percentage points, but it is dated 2026.",
+  "source": "Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories",
+  "url": "https://ar5iv.labs.arxiv.org/html/2607.27250",
+  "confidence": "HIGH",
+  "relevance": "Directly matches the research question and provides a concrete design precedent, but the date mismatch prevents using it as evidence for 2024.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A later evaluation reports that context files generally did not improve task success while increasing inference cost by more than 20% on average; traces indicated that agents generally followed the instructions. The result is dated 2026 and is not valid for the requested 2024-only quantitative set.",
+  "source": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+  "url": "https://www.alphaxiv.org/abs/2602.11988",
+  "confidence": "HIGH",
+  "relevance": "Illustrates an important possible contradiction to common advice—following instructions does not necessarily improve task success—but cannot be generalized to the requested period.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No qualifying 2025 study in the retrieved results reports an instruction-following rate, decay rate over context, conflict-resolution accuracy, instruction/code violation count, deterministic-enforcement false-negative rate, or detectable-degradation session length for LLM coding agents.",
+  "source": "Retrieved 2025 sources and search results",
+  "url": "https://arxiv.org/html/2611.04367v1",
+  "confidence": "HIGH",
+  "relevance": "The requested 2025, geography-neutral quantitative evidence is absent from the available results; later studies cannot be silently substituted.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "OpenAI’s 2025 Codex documentation states that Codex can use AGENTS.md files, applies instructions according to directory scope, and should run specified programmatic checks after changes. It also describes operational requirements such as retrying after pre-commit failure and leaving a clean worktree.",
+  "source": "OpenAI - Introducing Codex",
+  "url": "https://openai.com/index/introducing-codex/",
+  "confidence": "HIGH",
+  "relevance": "Supports treating repository instruction files as agent guidance while placing correctness and enforcement obligations in executable checks and workflow controls.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved official Codex material describes AGENTS.md as guidance for navigation, commands, testing, and project practices, but does not provide measured compliance, conflict-resolution, long-session degradation, or cross-session persistence rates.",
+  "source": "OpenAI - Introducing Codex",
+  "url": "https://openai.com/index/introducing-codex/",
+  "confidence": "HIGH",
+  "relevance": "Vendor documentation specifies intended behavior, not empirical reliability; repository design should not interpret these guarantees as measured enforcement.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2025 paper on guided code generation identifies long sequential reasoning and long-context understanding as limitations that its framework attempts to mitigate, but the retrieved result does not report the requested coding-agent instruction-following metrics.",
+  "source": "Guided Code Generation with LLMs: A Multi-Agent Framework for Complex Code Tasks",
+  "url": "https://arxiv.org/pdf/2501.06625.pdf",
+  "confidence": "MEDIUM",
+  "relevance": "Provides indirect support for concern about long-context reliability, but not a directly applicable estimate for repository instruction adherence.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A later empirical study reported 2,303 context files from 1,925 open-source repositories and found testing instructions in 75.9% of files, implementation details in 70.8%, and architecture guidance in 68.1%.",
+  "source": "Agent READMEs: An Empirical Study of Context Files for Agentic Coding",
+  "url": "https://dl.acm.org/doi/10.1145/3840295",
+  "confidence": "HIGH",
+  "relevance": "Suggests that instruction files commonly encode operational and architectural guidance, but the study is dated 2026 and therefore outside the requested 2025 evidence window.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A later study of 3,387 instruction files from 1,000 repositories found that 42.2% of higher-popularity instruction-bearing repositories maintained multiple formats and that 16.1% of manually examined corresponding section pairs gave divergent guidance.",
+  "source": "Toward an Evidence-Based Template for Agent Instruction Files: An Empirical Study of Adoption, Consistency, and Maintenance",
+  "url": "https://arxiv.org/html/2611.02383v2",
+  "confidence": "HIGH",
+  "relevance": "Directly informs cross-file conflict and drift risk, but its 2026 date makes it a labeled out-of-period indication rather than qualifying 2025 evidence.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A later study of 40 projects and two agents reported that agents often followed stale instruction files over existing code, while an added instruction to follow the code shifted behavior toward the code in nine of ten choices.",
+  "source": "Stale Instruction Files Override the Code in Coding Agents",
+  "url": "https://arxiv.org/html/2610.30571v1",
+  "confidence": "MEDIUM",
+  "relevance": "Provides a concrete warning that instruction/code drift can cause behavior contrary to the repository’s current implementation, but the evidence is outside 2025 and limited to 40 projects and two agents.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available evidence does not establish comparative false-negative rates for tool-call hooks, permission rules, pre-commit checks, or CI gates; deterministic mechanisms are described operationally, but no retrieved 2025 study measures their residual escape rates against agent instruction following.",
+  "source": "Retrieved official and research sources",
+  "url": "https://arxiv.org/html/2610.31715v2",
+  "confidence": "HIGH",
+  "relevance": "The requested comparison cannot be quantified from the available evidence; design recommendations should therefore rely on defense-in-depth rather than an unsupported numerical superiority claim.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Scaling LLM Multi-turn RL with End-to-end Summarization-based Context Management. We study reinforcement learning (RL) fine-tuning of large language model (LLM) agents for long-horizon multi-turn tool use, where context length quickly becomes a fundamental bottleneck.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2510.06727",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 58. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "RoboGPT: An LLM-Based Long-Term Decision-Making Embodied Agent for Instruction Following Tasks. Robotic agents are tasked with mastering common sense and making long-term sequential decisions to execute daily tasks based on natural language instructions.",
+  "source": "IEEE Transactions on Cognitive and Developmental Systems (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/TCDS.2025.3543364",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 37. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Instruction-Following LLM Agent for Simulating Human Memory Retrieval Process in Household Tasks. Human decision-making in dynamic household environments depends on memory retrieval processes that shape action selection and timing.",
+  "source": "Proceedings of the Human Factors and Ergonomics Society Annual Meeting (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1177/10711813261485906",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Scaling Long-Horizon LLM Agent via Context-Folding. Large language model (LLM) agents are fundamentally constrained by context length on long-horizon tasks.",
+  "source": "arXiv.org (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2510.11967",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 176. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent. Despite improvements by length extrapolation, efficient attention and memory modules, handling infinitely long documents with linear complexity without performance degradation during extrapolation remains the ultimate challenge in long-text processing.",
+  "source": "International Conference on Learning Representations (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2507.02259",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 265. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "LIFBench: Evaluating the Instruction Following Performance and Stability of Large Language Models in Long-Context Scenarios. As Large Language Models (LLMs) evolve in natural language processing (NLP), their ability to stably follow instructions in long-context inputs has become critical for real-world applications.",
+  "source": "Annual Meeting of the Association for Computational Linguistics (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2411.07037",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 46. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "InCLET: Large Language Model In-context Learning can Improve Embodied Instruction-following. Natural language-conditioned reinforcement learning (NLC-RL) empowers embodied agent to complete various tasks following human instruction.",
+  "source": "Adaptive Agents and Multi-Agent Systems (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.5555/3709347.3743852",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 5. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "LIFEBench: Evaluating Length Instruction Following in Large Language Models. While large language models (LLMs) can solve PhD-level reasoning problems over long context inputs, they still struggle with a seemingly simpler task: following explicit length instructions-e.g., write a 10,000-word novel.",
+  "source": "Neural Information Processing Systems (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.48550/arXiv.2505.16234",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 16. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "AgentBench: Evaluating LLMs as Agents. The potential of Large Language Model (LLM) as agents has been widely acknowledged recently.",
+  "source": "arXiv (Cornell University) (2023) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2308.03688",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 1432. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "EASYTOOL: Enhancing LLM-based Agents with Concise Tool Instruction. Siyu Yuan, Kaitao Song, Jiangjie Chen, Xu Tan, Yongliang Shen, Kan Ren, Dongsheng Li, Deqing Yang.",
+  "source": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT) (2025) via OpenAlex",
+  "url": "https://doi.org/10.18653/v1/2025.naacl-long.44",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 159. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "A-Mem: Agentic Memory for LLM Agents. While large language model (LLM) agents can effectively use external tools for complex real-world tasks, they require memory systems to leverage historical experiences.",
+  "source": "neural information processing systems (2025) via OpenAlex",
+  "url": "https://doi.org/10.52202/085713-0593",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 1017. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval. Large language models (LLMs) often fail to scale their performance on long-context tasks performance in line with the context lengths they support.",
+  "source": "arXiv (Cornell University) (2025) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2510.05381",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 117. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Understanding the planning of LLM agents: A survey. As Large Language Models (LLMs) have shown significant intelligence, the progress to leverage LLMs as planning modules of autonomous agents has attracted more attention.",
+  "source": "arXiv (Cornell University) (2024) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2402.02716",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 602. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Do LLMs estimate uncertainty well in instruction-following?. Large language models (LLMs) could be valuable personal AI agents across various domains, provided they can precisely follow user instructions.",
+  "source": "arXiv (Cornell University) (2024) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2410.14582",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 15. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "AGENTIF: Benchmarking Instruction Following of Large Language Models in Agentic Scenarios. Large Language Models (LLMs) have demonstrated advanced capabilities in real-world agentic applications.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2505.16944",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "ACON: Optimizing Context Compression for Long-horizon LLM Agents. Large language models (LLMs) are increasingly deployed as agents in dynamic real-world environments, where success depends on maintaining precise records of actions and observations.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2510.00615",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "On the Multi-turn Instruction Following for Conversational Web Agents. Web agents powered by Large Language Models (LLMs) have demonstrated remarkable abilities in planning and executing multi-step interactions within complex web-based environments, fulfilling a wide range of web navigation tasks.Despite these advancements, the potential for LLM-pow",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.18653/v1/2024.acl-long.477",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 8. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "We Are What We Repeatedly Do: Improving Long Context Instruction Following. Large language model context lengths have grown rapidly in recent years, from 512 tokens in GPT to 2M tokens in Gemini 1.5 Pro.Larger context windows enable models to condition on significantly more input tokens, leading to higher quality responses for some user prompts.However, ",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.18653/v1/2026.findings-eacl.254",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "AgentLongBench: A Controllable Long Benchmark For Long-Contexts Agents via Environment Rollouts. The evolution of Large Language Models (LLMs) into autonomous agents necessitates the management of extensive, dynamic contexts.",
+  "source": "arXiv (2026) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2601.20730",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Context Compression for LLM Agents: A Survey of Methods, Failure Modes, and Evaluation. As Large Language Models (LLMs) evolve into autonomous agents for long-horizon tasks, managing unbounded interaction trajectories under fixed context budgets becomes a core systems challenge.Unlike standard long-context documents, agent trajectories are heterogeneous and interlea",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.18653/2026.emnlp-main.2396",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Beyond the Context Window: Scaling Agentic RL via End-to-end Optimized Context Compression. We study reinforcement learning (RL) finetuning of large language model (LLM) agents for long-horizon multi-turn tool use, where context length quickly becomes a fundamental bottleneck.Existing multi-turn RL pipelines suffer from degraded instruction following, excessive rollout ",
+  "source": "no listed venue (2026) via Exa",
+  "url": "https://doi.org/10.18653/v1/2026.acl-long.966",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "LongIns: A Challenging Long-context Instruction-based Exam for LLMs. The long-context capabilities of large language models (LLMs) have been a hot topic in recent years.",
+  "source": "no listed venue (2024) via Exa",
+  "url": "https://doi.org/10.48550/arxiv.2406.17588",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ }
+]

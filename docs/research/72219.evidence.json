@@ -1,0 +1,56 @@
+[
+  {
+    "claim": "Microsoft explicitly advises using a named logger rather than the Python root logger with AzureMonitorLogExporter because the exporter uses azure-core, which also logs. Attaching the handler to the root logger can capture and re-export those internal messages, creating a recursive logging/export loop and unnecessary log proliferation; Microsoft recommends a named application logger or filtering SDK-library records.",
+    "source": "Microsoft Learn - Microsoft OpenTelemetry exporter for Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/python/api/overview/azure/monitor-opentelemetry-exporter-readme?view=azure-python-preview",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Azure Monitor documentation recommends selecting a named application logger to avoid collecting SDK messages and states that logging volume can be controlled with logger levels or filters, including sending only WARNING and ERROR records. The cited documentation lists urllib and urllib3 instrumentation among supported instrumentations, but does not quantify amplification.",
+    "source": "Microsoft Learn - Enable OpenTelemetry in Application Insights",
+    "url": "https://docs.azure.cn/en-us/azure-monitor/app/opentelemetry-enable?tabs=python",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The OpenTelemetry Python log SDK documents force_flush(timeout_millis=30000) as a bounded operation returning True when processors flush within the timeout and False otherwise. Its implementation computes a deadline, passes remaining time to processors, and stops when the deadline is reached; it also states that processors beyond an expired timeout are not flushed.",
+    "source": "OpenTelemetry Python documentation - sdk._logs._internal",
+    "url": "https://opentelemetry-python.readthedocs.io/en/latest/_modules/opentelemetry/sdk/_logs/_internal.html",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "OpenTelemetry Python exporter documentation defines force_flush as a best-effort hint to complete exports received before the call, with a maximum wait in milliseconds and False on timeout. The documentation does not establish that an operating-system process exit or os.execv will wait for an unbounded export.",
+    "source": "OpenTelemetry Python documentation - sdk._logs._internal.export",
+    "url": "https://opentelemetry-python.readthedocs.io/en/latest/_modules/opentelemetry/sdk/_logs/_internal/export.html",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The OpenTelemetry trace specification states that shutdown should complete or abort within a timeout, and that ForceFlush must prioritize honoring a specified timeout over completing all calls.",
+    "source": "OpenTelemetry Specification - Tracing SDK",
+    "url": "https://opentelemetry.io/docs/specs/otel/trace/sdk/",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "Azure Monitor documentation says telemetry is flushed automatically on normal application exit, but not when the application ends abruptly or crashes because of an uncaught exception. It does not provide a numeric loss count or a guarantee for os.execv.",
+    "source": "Microsoft Learn - Microsoft OpenTelemetry exporter for Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/python/api/overview/azure/monitor-opentelemetry-exporter-readme?view=azure-python-preview",
+    "confidence": "HIGH"
+  },
+  {
+    "claim": "The available peer-reviewed material describes OpenTelemetry use cases and observability experiments but does not report a controlled study of Python root-logger bridging, exporter-induced log amplification, flush loss, or protective-test failure rates. No study design or sample size was found for these specific questions.",
+    "source": "Search-step note (arXiv 2411.12380 and related)",
+    "url": "http://arxiv.org/pdf/2411.12380.pdf",
+    "confidence": "LOW"
+  },
+  {
+    "claim": "A practical test design supported by the documentation is to configure a named application logger, emit records from application code and from azure.core, urllib3, requests, and opentelemetry.* namespaces, then assert that application records are exported while excluded library records are not and that export-call counts do not increase recursively. This is a proposed validation design, not an empirically validated sample-size result.",
+    "source": "Microsoft Learn - Microsoft OpenTelemetry exporter for Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/python/api/overview/azure/monitor-opentelemetry-exporter-readme?view=azure-python-preview",
+    "confidence": "MEDIUM"
+  },
+  {
+    "claim": "A bounded-shutdown test can replace the exporter with a deliberately blocking exporter, invoke tracer, meter, and logger force_flush or shutdown with a short timeout, and assert bounded wall-clock completion plus a reported timeout/failure. A separate subprocess test can terminate through os.execv or abrupt exit and compare emitted versus exported records; no official or peer-reviewed source found here validates this exact test design.",
+    "source": "OpenTelemetry Specification - Tracing SDK; OpenTelemetry Python SDK documentation",
+    "url": "https://opentelemetry.io/docs/specs/otel/trace/sdk/",
+    "confidence": "MEDIUM"
+  }
+]

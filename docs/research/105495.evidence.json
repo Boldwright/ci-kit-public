@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "claim": "Facebook’s 2019 predictive test-selection study describes a production machine-learning strategy trained on historical test outcomes. It reduced total testing infrastructure cost by a factor of two while reporting more than 95% of individual test failures and more than 99.9% of faulty changes.",
+  "source": "Proceedings of the 41st International Conference on Software Engineering: Software Engineering in Practice",
+  "url": "https://dl.acm.org/doi/10.1109/ICSE-SEIP.2019.00018",
+  "confidence": "HIGH",
+  "engine_item": 6
+ },
+ {
+  "n": 2,
+  "claim": "A large longitudinal study found 75% of 245 flaky tests were flaky when added, rising to 85% when detectors covered newly added or directly modified tests. The study used repeated executions and test-order permutations rather than an ML model.",
+  "source": "OOPSLA 2020, A Large-Scale Longitudinal Study of Flaky Tests",
+  "url": "https://people.cs.gmu.edu/~winglam/publications/2020/LamETAL20OOPSLA.pdf",
+  "confidence": "HIGH",
+  "engine_item": 13
+ },
+ {
+  "n": 3,
+  "claim": "A multi-language, build-system-aware regression-test-selection study reported safely excluding up to 75% of tests on average, saving 72% of testing time, and reducing end-to-end CI pipeline time by up to 63% on average without undetected real failures in target branches.",
+  "source": "Technical University of Munich, Build System Aware Multi-language Regression Test Selection",
+  "url": "https://mediatum.ub.tum.de/doc/1656311/1656311.pdf",
+  "confidence": "MEDIUM",
+  "engine_item": 24
+ },
+ {
+  "n": 4,
+  "claim": "A 2024 IEEE Transactions on Software Engineering study examined flaky tests across 52 Java, JavaScript, and Python projects and 27 resource configurations. It found that 46.5% of flaky tests were resource-affected flaky tests, meaning their failures depended on available computational resources.",
+  "source": "IEEE Transactions on Software Engineering - The Effects of Computational Resources on Flaky Tests",
+  "url": "https://dl.acm.org/doi/10.1109/TSE.2024.3462251",
+  "confidence": "HIGH",
+  "engine_item": 36
+ },
+ {
+  "n": 5,
+  "claim": "A 2025 ICPC study evaluated LLM-generated explanations for GitHub Actions failures and reported that more than 80% of developers rated explanations positively for correctness on simpler, small logs. The study also found that improved reasoning is needed for complex CI/CD scenarios, and that experienced developers preferred concise summaries.",
+  "source": "IEEE/ACM ICPC 2025",
+  "url": "https://dl.acm.org/doi/pdf/10.1109/ICPC66645.2025.00037?download=true",
+  "confidence": "MEDIUM",
+  "engine_item": 42
+ },
+ {
+  "n": 6,
+  "claim": "The located 2024 sources do not establish measured effects for automated failure triage, root-cause analysis, or LLM agents that diagnose or repair failing GitHub Actions builds. A search result for an LLM repair pipeline concerns Alloy benchmarks rather than CI/CD build diagnosis, and another 2024 repair result describes AGENTLESS but does not provide the requested GitHub Actions operational metrics.",
+  "source": "arXiv - An Empirical Evaluation of Pre-trained Large Language Models for Automated Program Repair; AGENTLESS",
+  "url": "https://arxiv.org/html/2404.11050v1",
+  "confidence": "HIGH",
+  "engine_item": 39
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "claim": "A conformance-reporting design published by ContextOS defines statuses as passed, failed, unsupported, and not_evaluated, and explicitly prevents empty control, test, or evidence arrays from producing a vacuous pass. It requires every trusted workflow utility case to pass with current evidence.",
+  "source": "ContextOS, Conformance and Evidence",
+  "url": "https://contextosai.com/docs/reference/conformance",
+  "confidence": "LOW",
+  "relevance": "Directly supports evidence-gated status design and a documented method for preventing empty-input passes; the page is dated in the future relative to the stated current period, so it should not be treated as validated current evidence.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A practitioner-oriented secure-execution project reports excluding vacuous passes from genuine pass rates when tests exit successfully only because they self-skipped, using expectations that classify tests as pass, fail, or skip.",
+  "source": "DeepWiki, Testing Infrastructure: rivet-dev/secure-exec",
+  "url": "https://deepwiki.com/rivet-dev/secure-exec/9-testing-infrastructure",
+  "confidence": "LOW",
+  "relevance": "Shows a concrete implementation pattern for distinguishing execution from meaningful validation, but it is not peer-reviewed or an authoritative standard and is dated outside the requested current period.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "An arXiv benchmark paper proposes positive controls that verify observation preconditions; if a positive control fails, the associated test group is recorded as FAIL even when its ordinary checks pass. The study evaluated 328 test cases across three scored candidate harnesses and reports model-level pass-rate results.",
+  "source": "arXiv, Benchmarking LLMs on Long-Horizon Harness Engineering",
+  "url": "https://arxiv.org/html/2610.20344v1",
+  "confidence": "MEDIUM",
+  "relevance": "Provides an empirically described detection method for vacuous passes and a sample size, but it concerns LLM harnesses rather than repository conformance across performance, SLO, release, cost, and usability requirements.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The available search results do not provide a peer-reviewed or authoritative study measuring false-negative and false-positive rates for automated detection of requirement applicability from repository code/configuration versus team self-declaration.",
+  "source": "Perplexity",
+  "url": "https://safeguard.sh/resources/blog/jfrog-curation-2026-time-based-waivers",
+  "confidence": "LOW",
+  "relevance": "This is a direct evidence gap for the central comparison requested; the search results contain unrelated detection studies and cannot validly substitute their rates.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "LiResolver reports false-positive and false-negative rates for open-source license-incompatibility localization: 4.09% false positives and 0.02% false negatives across 33,340 incompatibility issues; a project-level analysis reports 0.43% false positives and no false negatives. These figures concern license incompatibility, not general engineering-requirement applicability.",
+  "source": "LiResolver: License Incompatibility Resolution for Open Source Software",
+  "url": "https://arxiv.org/html/2306.14675",
+  "confidence": "MEDIUM",
+  "relevance": "Offers empirical repository-analysis error rates for one narrow applicability-like task, but generalization to performance testing, SLOs, versioning, budgets, or usability checks is unsupported.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A practitioner compliance-management article recommends that accepted exceptions be authorized, justified, supported by compensating measures, and assigned an end date; it also recommends reporting current exceptions with expiry dates.",
+  "source": "Phinasoft, Cybersecurity compliance management: the method",
+  "url": "https://phinasoft.com/en/blog/compliance-management/",
+  "confidence": "LOW",
+  "relevance": "Supports a practical schema for time-bound waivers and evidence fields, but does not establish a waiver-expiry compliance rate or causal effect on outcomes.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A practitioner article describing time-based waivers claims a pilot reduced active waiver debt from 312 to 47 within 60 days and reports 30-day and 90-day expiry patterns. The result is an uncontrolled vendor/practitioner claim, not peer-reviewed evidence, and the publication date falls outside the requested current period.",
+  "source": "Safeguard.sh, JFrog Curation 2026 Time-Based Waivers Review",
+  "url": "https://safeguard.sh/resources/blog/jfrog-curation-2026-time-based-waivers",
+  "confidence": "LOW",
+  "relevance": "It is the only retrieved numerical waiver-outcome claim, but it cannot establish waiver-expiry compliance because it reports remaining waiver count rather than the proportion of waivers reviewed, renewed, revoked, or remediated on time.",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved sources provide no current-period, geography-level figures for vacuous-pass rate, waiver-expiry compliance rate, or conformance-report validity index/qualitative rating for the specified repository checklist.",
+  "source": "Perplexity",
+  "url": "https://arxiv.org/html/2306.14675",
+  "confidence": "HIGH",
+  "relevance": "The requested quantities require figures covering the current period and no specific geography; the available results do not supply qualifying measurements.",
+  "period": "current",
+  "method": "search_snippet"
+ }
+]

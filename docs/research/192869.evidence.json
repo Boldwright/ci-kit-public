@@ -1,0 +1,98 @@
+[
+ {
+  "claim": "A large empirical study of parallel batch testing used Ericsson results and 276 million test outcomes from open-source Chrome. Constant batching with batch size 4 used up to 72% fewer machines while maintaining average feedback time; dynamic batching used up to 91% fewer machines while maintaining it, with execution reductions up to 75%.",
+  "source": "Accelerating Continuous Integration with Parallel Batch Testing",
+  "url": "https://arxiv.org/pdf/2308.13129.pdf",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A 2025 study of SubmitQueue reports approximately 53% lower CI resource usage, 44% lower CPU usage, and 37% lower P95 waiting times across Go, iOS, and Android; the retrieved evidence does not provide sample size or exact waiting-time units.",
+  "source": "CI at Scale: Lean, Green, and Fast",
+  "url": "https://arxiv.org/pdf/2501.03440.pdf",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A study using 105,663 CI builds found timeout builds had a median duration of 19.7 minutes versus 3.4 minutes for passing or failing builds; 64.03% of timeout builds occurred consecutively, and consecutive timeout sequences took a median of 24 hours before a pass or fail result.",
+  "source": "Characterizing Timeout Builds in Continuous Integration",
+  "url": "https://zenodo.org/records/10648093/files/online%20appendix%20build%20timeouts.pdf",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A study of CI adoption examined 450 survey responses from participants in 73 software projects and found that adopting a CI service may not necessarily accelerate delivery of merged pull requests, although it can provide other benefits such as earlier feedback.",
+  "source": "The Impact of a Continuous Integration Service on the Delivery Time of Merged Pull Requests",
+  "url": "https://arxiv.org/pdf/2305.16365.pdf",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "A conceptual replication studying CI and pull-request delivery time reported small effects and raised methodological concerns about earlier findings, particularly failure to control for normal changes in delivery time over a project’s lifetime.",
+  "source": "Studying the impact of CI on pull request delivery time in open source projects—a conceptual replication",
+  "url": "https://peerj.com/articles/cs-245",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No retrieved empirical study quantified cold-start overhead in seconds for ephemeral containerized GitHub Actions runners, flaky-test amplification as a percentage, escaped defects as a count, or autoscaling cost in USD for the requested current period and geography.",
+  "source": "Search result set for peer-reviewed CI studies and GitHub Actions documentation",
+  "url": "https://docs.github.com/fr/enterprise-server@3.3/actions/hosting-your-own-runners/autoscaling-with-self-hosted-runners",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No retrieved study directly compared merge-queue batching, ephemeral containerized self-hosted-runner autoscaling, and fail-fast staged gating with test-impact selection in one controlled design measuring both queue wait and pipeline lead time.",
+  "source": "Search result set for peer-reviewed CI studies",
+  "url": "https://docs.github.com/en/enterprise-server@3.11/actions/hosting-your-own-runners/managing-self-hosted-runners/autoscaling-with-self-hosted-runners",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The batching studies report resource and waiting-time improvements, but the retrieved evidence does not establish whether batching amplifies flaky tests or changes escaped-defect rates; therefore quality effects remain unresolved.",
+  "source": "Accelerating Continuous Integration with Parallel Batch Testing; CI at Scale: Lean, Green, and Fast",
+  "url": "https://arxiv.org/pdf/2308.13129.pdf",
+  "confidence": "MEDIUM",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "GitHub documents that self-hosted runners can autoscale from workflow-job webhook events, and ephemeral runners can be registered for one job and then removed; jobs without a matching available runner remain queued and can eventually time out after 24 hours.",
+  "source": "GitHub Actions Documentation — Autoscaling with self-hosted runners",
+  "url": "https://docs.github.com/fr/actions/hosting-your-own-runners/autoscaling-with-self-hosted-runners",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "GitHub documents Actions Runner Controller as a Kubernetes operator for scaling self-hosted runner scale sets and states that ephemeral container-based instances can scale up or down rapidly and cleanly.",
+  "source": "GitHub Docs — Actions Runner Controller",
+  "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "GitHub documentation states that autoscaling can improve resource utilization, provide capacity during peaks, and reduce costs during low activity; it also notes that an assigned runner that does not pick up a job within 60 seconds is re-queued.",
+  "source": "GitHub Enterprise Cloud Documentation — Self-hosted runners reference",
+  "url": "https://docs.github.com/en/enterprise-cloud@latest/actions/reference/runners/self-hosted-runners",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Practitioner evidence was not retrieved that reports current, independently measured GitHub Actions queue wait, pipeline lead time, cold-start seconds, flaky-test rate, escaped-defect count, or autoscaling USD cost for the specified geography level.",
+  "source": "Search result set",
+  "url": "https://arxiv.org/pdf/2501.03440.pdf",
+  "confidence": "HIGH",
+  "period": "current",
+  "method": "search_snippet"
+ }
+]

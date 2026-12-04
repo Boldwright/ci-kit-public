@@ -1,0 +1,29 @@
+[
+ {
+  "n": 1,
+  "claim": "No retrieved peer-reviewed empirical study directly compares fail-fast halting, dependency-tracking partial-failure isolation, and continue-all behavior when a browser-automation step that clears or replaces a stored value fails.",
+  "source": "Search results supplied for this retrieval cell",
+  "confidence": "HIGH"
+ },
+ {
+  "n": 2,
+  "claim": "A practitioner-oriented browser-automation guide recommends observing the page after every state-changing action, verifying field values after entry, checking validation errors, and confirming the result after submission.",
+  "source": "EloPhanto GitHub browser-automation skill",
+  "url": "https://github.com/elophanto/EloPhanto/blob/main/skills/browser-automation/SKILL.md",
+  "confidence": "MEDIUM"
+ },
+ {
+  "n": 3,
+  "claim": "A practitioner source recommends idempotent, resumable automation, progress tracking, contextual logging, retries with backoff, and escalation for persistent failures.",
+  "source": "DjangoZen, RPA with Python and Playwright",
+  "url": "https://www.djangozen.com/tutorials/rpa-with-python-and-playwright-browser-automation-async-workflows-and-scheduling-from-django/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "n": 4,
+  "claim": "A practitioner account describes dependency-aware planning in which unrelated vendor steps continue while a failed step is retried later, and interrupted workflows resume from completed work.",
+  "source": "Skyvern, How Skyvern Agents Think & Plan Tasks",
+  "url": "https://www.skyvern.com/blog/how-skyvern-agents-think-and-plan-tasks/",
+  "confidence": "LOW"
+ }
+]

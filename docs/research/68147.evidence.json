@@ -1,0 +1,409 @@
+[
+ {
+  "claim": "Google Cloud documents labels as key-value pairs attached to resources; label information is forwarded to the billing system and can be used to filter or group billed charges. This supports label-based allocation where the underlying charge carries the resource label, but does not establish complete attribution.",
+  "source": "Google Cloud Documentation, Cloud Billing overview",
+  "url": "https://docs.cloud.google.com/billing/docs/concepts",
+  "confidence": "HIGH",
+  "relevance": "Directly supports the intended Terraform cost-labeling design while limiting the claim to charges represented with labels.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "For BigQuery resources, each resource can have up to 64 labels. Keys must be 1\u201363 characters, values may be empty and may be up to 63 characters; keys and values use lowercase letters, numbers, underscores, and dashes, with UTF-8 and international-character provisions, and keys must start with a lowercase or international character.",
+  "source": "Google Cloud Documentation, Introduction to labels | BigQuery",
+  "url": "https://docs.cloud.google.com/bigquery/docs/labels-intro",
+  "confidence": "HIGH",
+  "relevance": "Provides the documented label limits and character rules, but the page is BigQuery-specific and should not automatically be generalized to every Google Cloud resource type.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The standard Cloud Billing export includes account, invoice, service, SKU, project, labels, location, cost, usage, credits, adjustments, and currency fields, but does not include resource-level cost data such as the individual virtual machine or persistent disk that generated service usage.",
+  "source": "Google Cloud Documentation, Structure of Standard data export | Cloud Billing",
+  "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage",
+  "confidence": "HIGH",
+  "relevance": "Shows why standard export data may be insufficient for per-resource or per-tenant attribution and why detailed export may be needed.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud says detailed usage cost export provides resource-level information, including system labels on applicable usage; the standard export does not provide that resource-level detail.",
+  "source": "Google Cloud Documentation, Structure of Detailed data export | Cloud Billing",
+  "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage",
+  "confidence": "HIGH",
+  "relevance": "Relevant to choosing between resource-label allocation and telemetry or resource-level reconciliation.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Billing data for a specific label covers usage only from the date the label was applied. Google Cloud also states that label data can appear at different times for different services.",
+  "source": "Google Cloud Documentation, Structure of Standard data export | Cloud Billing",
+  "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage",
+  "confidence": "HIGH",
+  "relevance": "Contradicts any assumption that adding or enforcing labels automatically repairs historical attribution; deployment-time labeling cannot retroactively classify earlier usage.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Resource-level tags may take up to one hour to propagate to BigQuery exports; recently added or removed tags, and resources existing for less than an hour, may not appear in the export.",
+  "source": "Google Cloud Documentation, Export Cloud Billing data to BigQuery",
+  "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery",
+  "confidence": "HIGH",
+  "relevance": "Shows that even correctly applied metadata can have delayed or missing export visibility, weakening claims that deploy-time checks guarantee immediate billing coverage.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud documentation says BigQuery labels cannot be applied when using the BigQuery Storage Write API through gRPC.",
+  "source": "Google Cloud Documentation, Introduction to labels | BigQuery",
+  "url": "https://docs.cloud.google.com/bigquery/docs/labels-intro",
+  "confidence": "HIGH",
+  "relevance": "A documented exception demonstrating that not every relevant resource or ingestion path supports labels.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Google Cloud's billing documentation describes labels as useful for cost tracking, but the retrieved sources do not provide a coverage percentage, cost-attribution accuracy percentage, or a guarantee that all charge categories carry user labels.",
+  "source": "Google Cloud Documentation, Cloud Billing overview; Structure of Standard and Detailed data exports",
+  "url": "https://docs.cloud.google.com/billing/docs/concepts",
+  "confidence": "HIGH",
+  "relevance": "The absence of quantified completeness is material for designing a blocking check at approximately one thousand tenants.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "The retrieved sources identify billing fields such as services, SKUs, projects, labels, locations, costs, usage, credits, and adjustments, but do not quantify or comprehensively enumerate which charges\u2014such as shared infrastructure, network egress, support charges, or label-ineligible resources\u2014are attributable by user labels.",
+  "source": "Google Cloud Documentation, Structure of Standard data export | Cloud Billing",
+  "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage",
+  "confidence": "MEDIUM",
+  "relevance": "Indicates that charge-category treatment must be validated against service-specific documentation or measured in the target environment rather than assumed from the export schema.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No peer-reviewed or empirical study with a current, geography-independent label-coverage percentage, attribution-accuracy percentage, sample size, and directly applicable multi-tenant Google Cloud design was identified in the retrieved material.",
+  "source": "Retrieved Google Cloud documentation and search results",
+  "url": "https://cloud.google.com/blog/topics/developers-practitioners/exporting-and-analyzing-billing-data-using-bigquery",
+  "confidence": "LOW",
+  "relevance": "Prevents presenting unsupported benchmarks for label coverage, allocation accuracy, or the effect of CI enforcement.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "No retrieved source compares per-client labeling at approximately one thousand organisations with usage-telemetry attribution using a measured study design, sample size, failure rate, or accuracy metric.",
+  "source": "Retrieved search results",
+  "url": "https://universepg.com/public/storage/journal-pdf/Big%20data%20analysis%20using%20bigquery%20on%20cloud%20computing%20platform.pdf",
+  "confidence": "LOW",
+  "relevance": "The architecture comparison remains an evidence gap; the available material supports documented mechanics, not a quantitative scalability comparison.",
+  "period": "current",
+  "geography_level": "none",
+  "geographies": [
+   "n/a"
+  ],
+  "method": "search_snippet"
+ },
+ {
+  "claim": "Deep Reinforcement Learning for Dynamic Cloud Resource Allocation Balancing Cost and Performance in Multi-Tenant Environments. The effective allocation of resources in multitenant cloud environments is essential so that operational costs as well as performance efficiency are balanced and compliance to Service Level Agreements (SLAs) is fulfilled.",
+  "source": "2025 International Conference on Business Intelligence for Technology Innovation (ICBITI) (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICBITI65527.2025.11501061",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 3. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Multi-Tenant Optimization in Salesforce Cloud: A Dynamic Resource Allocation Model. Salesforce's multi-tenant architecture is foundational to its cloud-based offerings, allowing multiple organizations (also known as tenants) to share a common infrastructure while maintaining strict data isolation and security.",
+  "source": "International Journal for Sciences and Technology (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.71097/ijsat.v15.i4.6071",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2024",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "AI-driven multi-cloud cost allocation: Transforming FinOps through automation. The adoption of multi-cloud strategies has introduced significant complexity in managing and allocating cloud costs across several cloud platforms.",
+  "source": "World Journal of Advanced Engineering Technology and Sciences (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.30574/wjaets.2025.15.2.0290",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "DSGTA: A Dynamic and Stochastic Game-Theoretic Allocation Model for Scalable and Efficient Resource Management in Multi-Tenant Cloud Environments. Efficient resource allocation is a central challenge in multi-tenant cloud, fog, and edge environments, where heterogeneous tenants compete for shared resources under dynamic and uncertain workloads.",
+  "source": "Future Internet (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.3390/fi17120583",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 6. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Fairness Guaranteed and Auction-Based x-Haul and Cloud Resource Allocation in Multi-Tenant O-RANs. The open-radio access network (O-RAN) embraces cloudification and network function virtualization for base-band function processing by dis-aggregated radio units (RUs), distributed units (DUs), and centralized units (CUs).",
+  "source": "IEEE Transactions on Communications (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/TCOMM.2023.3260239",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 21. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Bipartite Graph-Based Resource Allocation in Multi-Tenant Cloud Environments. Multi-tenant cloud resource allocation is difficult to ensure fairness, efficiency, and isolation among competing tenants.",
+  "source": "International Conference on Advanced Communication Technology (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICACT67549.2025.11351415",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "MTLBP: A Novel Framework to Assess Multi-Tenant Load Balance in Cloud Computing for Cost-Effective Resource Allocation",
+  "source": "Wireless personal communications (2021) via Semantic Scholar",
+  "url": "https://doi.org/10.1007/s11277-021-08541-w",
+  "confidence": "HIGH",
+  "relevance": "Published venue per Semantic Scholar. Cited by 11. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2021",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Artificial Automation Based Resource Allocation for Deep learning Simulation in a Multi-tenant Cloud",
+  "source": "no listed venue (2023) via Semantic Scholar",
+  "url": "https://www.semanticscholar.org/paper/c51afc759af017cc625303c2e12766057c4638d7",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2023",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "A Tenant-based Resource Allocation Model Application in a Public Cloud. The aim of this study is to check the proposed tenant-based resource allocation model in practice.In order to do this, two SaaS systems are developed.The first system utilizes traditional resource scaling based on a number of users.It acts as a reference point for the second syst",
+  "source": "Acta Polytechnica Hungarica (2015) via OpenAlex",
+  "url": "https://doi.org/10.12700/aph.12.7.2015.7.1",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 2. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2015",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Cost-Effective Resource Configurations for Multi-Tenant Database Systems in Public Clouds. Cloud computing is a promising paradigm for deploying applications due to its large resource offerings on a pay-as-you-go basis.",
+  "source": "International Journal of Cloud Applications and Computing (2015) via OpenAlex",
+  "url": "https://doi.org/10.4018/ijcac.2015040101",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 3. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2015",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Resource Sharing for Multi-Tenant NoSQL Data Store in Cloud. Multi-tenancy hosting of users in cloud NoSQL data stores is favored by cloud providers because it enables resource sharing at low operating cost.",
+  "source": "arXiv (Cornell University) (2016) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.1601.00738",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2016",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Achieving Resource Isolation in Multi-Tenant Cloud Platforms Without Sacrificing Performance. Multi-tenant cloud (MTC) platforms have become the cornerstone of modern distributed computing infrastructure, enabling diverse workloads from independent clients to coexist on shared physical hardware while each tenant perceives a logically dedicated environment.",
+  "source": "Journal of Computing and Electronic Information Management (2026) via OpenAlex",
+  "url": "https://doi.org/10.54097/b5qr1a18",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 3. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2026",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Multi-Tenant Cloud FPGA: A Survey on Security. With the exponentially increasing demand for performance and scalability in cloud applications and systems, data center architectures evolved to integrate heterogeneous computing fabrics that leverage CPUs, GPUs, and FPGAs.",
+  "source": "arXiv (Cornell University) (2022) via OpenAlex",
+  "url": "https://doi.org/10.48550/arxiv.2209.11158",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 5. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Carbon Emission-aware and Trusted Multi-tenant, Multi-cloud Storage. Abstract Tenants of service-based model of cloud computing benefit by saving expenditures on installation and maintenance of resources.",
+  "source": "Research Square (2022) via OpenAlex",
+  "url": "https://doi.org/10.21203/rs.3.rs-2323587/v1",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "A Game Theory Approach to Fair and Efficient Resource Allocation in Cloud Computing. On\u2010demand resource management is a key characteristic of cloud computing.",
+  "source": "Mathematical Problems in Engineering (2014) via OpenAlex",
+  "url": "https://doi.org/10.1155/2014/915878",
+  "confidence": "HIGH",
+  "relevance": "Published venue per OpenAlex. Cited by 74. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2014",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Resource Accounting of Shared IT Resources in Multi-Tenant Clouds. In today's IT platforms, the capability to accurately account overall resource usage among applications is crucial for variety of management actions (e.g., capacity planning, dynamic resource reallocation and/or load balancing).",
+  "source": "no listed venue (2015) via Exa",
+  "url": "https://doi.org/10.1109/tsc.2015.2453980",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 7. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2015",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "KUBERNETES FINOPS ON AMAZON EKS: POD-LEVEL COST ATTRIBUTION, KARPENTER 1.0, AND CHARGEBACK FOR SHARED PLATFORMS. Shared Amazon EKS clusters reduce operational duplication but make cost accountability difficult because infrastructure is purchased at the account or cluster level while consumption occurs at the namespace, workload, and team level.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.21902917",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Demystifying the Maze: A Guide to Shared Services Cost Allocation in the Cloud. Organizations may greatly benefit from utilizing shared services in cloud-based settings, including increased operational effectiveness and cost savings.",
+  "source": "no listed venue (2022) via Exa",
+  "url": "https://doi.org/10.47363/jaicc/2022(1)283",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2022",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "A Model for Policy-Based Automation of Usage Accounting across Multiple Cloud Infrastructures. Cloud Computing provides flexible and dynamic provisioning of resources, services, and applications.",
+  "source": "no listed venue (2013) via Exa",
+  "url": "https://doi.org/10.1109/seaa.2013.21",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 1. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2013",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Job-Level Cloud Cost Attribution for Hybrid HPC-Cloud Workloads: Bridging SLURM Scheduling Metadata with Cloud Billing Granularity. Hybrid high-performance computing (HPC) environments that schedule workloads via SLURM across pooled cloud instances create a fundamental financial attribution gap: cloud billing reports aggregate cost at the resource level (EC2 instance-hours) while HPC governance requires cost ",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.5281/zenodo.21175451",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 0. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "2025",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Challenges with Tenant-Specific Cost Determination in Multi-Tenant Applications. Abstract \u2014 One key element to make Software-as-a-Service (SaaS) successful is so called multi-tenancy, which refers to an architecture model where one software instance serves a set of multiple clients of different organizations (tenants).",
+  "source": "no listed venue (2015) via Exa",
+  "url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.685.2180",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by 6. Abstract-level evidence only; the paper body was not read. Retraction not checked (no DOI). New to the paper ledger this run.",
+  "period": "2015",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ },
+ {
+  "claim": "Verifiable resource accounting for cloud computing services. Cloud computing offers users the potential to reduce operating and capital expenses by leveraging the amortization benefits offered by large ...",
+  "source": "no listed venue via Exa",
+  "url": "https://doi.org/10.1145/2046660.2046666",
+  "confidence": "MEDIUM",
+  "relevance": "Preprint or no listed venue: not shown as peer-reviewed. Cited by unknown. Abstract-level evidence only; the paper body was not read. No retraction listed on Crossref. New to the paper ledger this run.",
+  "period": "all",
+  "geography_level": "none",
+  "geographies": [],
+  "method": "scholar_api",
+  "seen_before": false
+ }
+]

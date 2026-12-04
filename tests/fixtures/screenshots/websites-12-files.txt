@@ -1,0 +1,8 @@
+.github/workflows/site-a-header.yml
+.github/workflows/merge-gate.yml
+sites/syn-site-a/README.md
+sites/syn-site-a/docs/header-phone-before-after.png
+sites/syn-site-a/header/baseline/home-390.png
+sites/syn-site-a/header/fixtures/home.html
+sites/syn-site-a/header/broker-header.mjs
+sites/syn-site-a/header/tests/layout.spec.mjs

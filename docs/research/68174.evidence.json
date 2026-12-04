@@ -1,0 +1,128 @@
+[
+ {
+  "claim": "No retrieved peer-reviewed empirical study directly compares short fixed expiry dates plus automatic tracking-issue creation against open-ended waivers, inline ignore comments, or reviewer discretion across all requested outcomes.",
+  "source": "Retrieved literature set",
+  "url": "https://zenodo.org/record/5722723/files/SurveyAnswers.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "An empirical study of 1,454 popular Java open-source GitHub projects found weak correlation among quality-assurance practices and no strong change in CI usage as projects matured.",
+  "source": "Empirical Software Engineering / Wiley - State-of-the-practice in quality assurance in Java-based open source software development",
+  "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/spe.3321",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A GitHub study of technical-debt issues across 3,598 repositories from 2009–2020 found that technical-debt management was ignored in 27.3% of repositories after debt issues were identified; 31.1% of repositories had only one identified debt issue, and 69.0% had all such issues identified by one developer.",
+  "source": "Technical Debt Management in OSS Projects: An Empirical Study on GitHub",
+  "url": "https://arxiv.org/pdf/2212.05537.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A survey study on self-admitted technical debt examined source-code comments and issue trackers as documentation mechanisms and proposed guidelines for choosing between them.",
+  "source": "Where to Document Technical Debt: Comments or Issues",
+  "url": "https://zenodo.org/record/5722723/files/SurveyAnswers.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A peer-reviewed empirical characterization of continuous-integration bad practices includes quality-gate practices, but the retrieved material does not report a causal comparison of time-boxed exemptions with open-ended waivers.",
+  "source": "An Empirical Characterization of Bad Practices in Continuous Integration",
+  "url": "https://www.ifi.uzh.ch/seal/people/vassallo/ZampettiEMSE2019.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A study of 936 CircleCI projects and 105,663 CI builds found a median timeout-build duration of 19.7 minutes versus 3.4 minutes for passing or failing builds; 64.03% of timeout builds occurred consecutively, with a median 24-hour wait before a pass or fail result.",
+  "source": "Characterizing Timeout Builds in Continuous Integration",
+  "url": "https://rebels.cs.uwaterloo.ca/journalpaper/2024/04/08/characterizing-timeout-builds-in-continuous-integration.html",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2025 design-science review coded 12 empirical studies and concluded that mature performance governance links budgets, automated measurement, release decisions, auditable controls, and waiver governance.",
+  "source": "A Performance Governance Framework for Frontend Systems in Continuous Integration and Deployment Pipelines",
+  "url": "https://ijsrmt.com/index.php/ijsrmt/article/view/1434",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "A large GitHub-based study of CI/CD technical-debt management reported approximately 600,000 Travis CI configuration files, 50,000 supporting scripts, and 3,684 pipelines containing at least one technical-debt-management tool; absent feedback was reported as the most common configuration anti-pattern.",
+  "source": "Investigating CI/CD-based Technical Debt Management in Open-source Projects",
+  "url": "https://research.rug.nl/en/publications/investigating-cicd-based-technical-debt-management-in-open-source/",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Automatic detection of technical debt in large-scale java codebases: a multi-model deep learning methodology for enhanced software quality.",
+  "source": "International Journal on Smart Sensing and Intelligent Systems (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.2478/ijssis-2025-0012",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Requirements on Technical Debt: Dare to Specify Them!. Could maintainability requirements help organizations prioritize technical debt management?",
+  "source": "IEEE Software (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/MS.2022.3226791",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Autonomous Code Review Using Large Language Models: A Hybrid Framework for Code Quality Assessment, Refactoring Recommendation, and Technical Debt Reduction.",
+  "source": "International Journal of Multidisciplinary Sciences and Technology (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.64137/31079911/ijmst-v2i2p103",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Estimating Technical Debt with Machine Learning: Leveraging Code Complexity and Developer Interactions.",
+  "source": "2026 IEEE QPAIN (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/QPAIN69676.2026.11546159",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Carrot and Stick approaches revisited when managing Technical Debt in an educational context.",
+  "source": "2021 IEEE/ACM International Conference on Technical Debt (TechDebt) (2021) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/TechDebt52882.2021.00020",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Analyzing the Impact of CI Sub-practices on Continuous Code Quality in Open-Source Projects: An Empirical Study.",
+  "source": "Brazilian Symposium on Software Engineering (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3613372.3613403",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "CodeClarity: A Framework for Monitoring Code Quality Erosion with LLMs.",
+  "source": "IEEE IEMCON (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/IEMCON67450.2025.11381048",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Beyond Test Presence: Assessing the Quality and Robustness of Agent-Generated Tests in Open-Source Projects.",
+  "source": "COMPSAC (2026) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/COMPSAC69091.2026.00059",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Building Resilient CI/CD Pipelines for OTT Workloads Using Quality Gates.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.63397/iscsitr-ijcse_2025_06_04_003",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Keyword-labeled self-admitted technical debt and static code analysis have significant relationship but limited overlap.",
+  "source": "no listed venue (2023) via Exa",
+  "url": "https://doi.org/10.1007/s11219-023-09655-z",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Empirical investigation of the influence of continuous integration bad practices on software quality.",
+  "source": "no listed venue (2022) via Exa",
+  "url": "https://doi.org/10.5753/vem.2022.226816",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Analyzing Continuous Integration Bad Practices in Closed-Source Projects.",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://doi.org/10.1145/3422392.3422474",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "An empirical characterization of bad practices in continuous integration. Continuous Integration (CI) has been claimed to introduce several benefits in software development, including high software quality and reliability.",
+  "source": "no listed venue (2020) via Exa",
+  "url": "https://doi.org/10.1007/s10664-019-09785-8",
+  "confidence": "MEDIUM"
+ }
+]

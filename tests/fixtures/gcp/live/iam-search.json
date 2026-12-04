@@ -1,0 +1,56 @@
+[
+ {
+  "resource": "//cloudresourcemanager.googleapis.com/projects/example-project",
+  "assetType": "cloudresourcemanager.googleapis.com/Project",
+  "project": "projects/123456789012",
+  "policy": {
+   "bindings": [
+    {
+     "role": "roles/run.admin",
+     "members": [
+      "serviceAccount:deployer@example-project.iam.gserviceaccount.com"
+     ]
+    },
+    {
+     "role": "roles/monitoring.editor",
+     "members": [
+      "group:platform-oncall@example.com"
+     ]
+    },
+    {
+     "role": "roles/run.serviceAgent",
+     "members": [
+      "serviceAccount:service-123456789012@serverless-robot-prod.iam.gserviceaccount.com"
+     ]
+    },
+    {
+     "role": "roles/cloudsql.serviceAgent",
+     "members": [
+      "serviceAccount:service-123456789012@gcp-sa-cloud-sql.iam.gserviceaccount.com"
+     ]
+    },
+    {
+     "role": "roles/editor",
+     "members": [
+      "serviceAccount:123456789012@cloudservices.gserviceaccount.com"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "resource": "//secretmanager.googleapis.com/projects/123456789012/secrets/nightly-db-password",
+  "assetType": "secretmanager.googleapis.com/Secret",
+  "project": "projects/123456789012",
+  "policy": {
+   "bindings": [
+    {
+     "role": "roles/secretmanager.secretAccessor",
+     "members": [
+      "serviceAccount:nightly@example-project.iam.gserviceaccount.com"
+     ]
+    }
+   ]
+  }
+ }
+]

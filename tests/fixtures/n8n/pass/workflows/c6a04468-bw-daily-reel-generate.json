@@ -1,0 +1,50 @@
+{
+  "id": "Vsos4ShrspwFUULk",
+  "name": "BW Daily Reel (faceless, Alexandra voice)",
+  "versionId": "c6a04468",
+  "meta": {
+    "fixture": "The Generate node exactly as Boldwright/n8n-platform b4b9a9f (PR #57, before PR #58) exported it (deployed as n8n version c6a04468); every other node removed. Used by tests/test_n8n_expressions.py and the n8n-expressions job in ci.yml."
+  },
+  "nodes": [
+    {
+      "id": "eb953d97-054d-4c81-ab2f-3748f2baf83d",
+      "name": "Generate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        176
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "anthropicApi",
+        "sendHeaders": true,
+        "specifyHeaders": "keypair",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ (() => { const gf = ($('Load Day Context').first().json.gen_failures || []).filter(x => x.generator === 'BW Daily Reel'); const learn = gf.length ? '\\n\\nPAST DRAFTS FAILED THESE CHECKS (times seen in 30 days). Avoid every one on the first try: ' + gf.map(x => x.failure + ' (' + x.times + 'x)').join(' | ') : ''; const sys = $json.sys.replace(\"Thor's cloned voice reads the script over hand-drawn desk-object frames. Thor is the speaker, first person.\", 'A female narrator (not Thor) reads the script over hand-drawn desk-object frames, speaking in second person to the owner watching. Never write as Thor or use I or we.'); return JSON.stringify({ model: 'claude-sonnet-4-6', max_tokens: 8000, system: sys + learn, messages: [{ role: 'user', content: $json.user }] }); })() }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {}
+}

@@ -1,0 +1,380 @@
+[
+ {
+  "claim": "No retrieved source provides a 2018, geography-agnostic detection rate, false-positive rate, time-to-detection, missed-package count, or pull-request block rate for Socket, pip-audit, npm audit, or OSV. The tools and products are also not all contemporaneous: pip-audit's retrieved project record begins in 2021, while Socket evidence retrieved here is current documentation.",
+  "source": "pypa/pip-audit; Socket Documentation",
+  "url": "https://github.com/pypa/pip-audit; https://docs.socket.dev/docs/faq",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A peer-reviewed review of open-source supply-chain attacks compiled 469 malicious packages from 174 packages and reported that malicious packages were publicly available for an average of 209 days before public reporting; successful-download rates were 29.14% for npm, 63.64% for PyPI, 90.24% for RubyGems, and 0% for Maven Central.",
+  "source": "Springer, Backstabber’s Knife Collection: A Review of Open Source Software Supply Chain Attacks",
+  "url": "https://link.springer.com/chapter/10.1007%2F978-3-030-52683-2_2",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved pip-audit documentation defines the tool as scanning Python environments for known vulnerabilities and identifies the Python Packaging Advisory Database as its reporting source.",
+  "source": "pypa/pip-audit",
+  "url": "https://github.com/pypa/pip-audit",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The retrieved evidence describes Socket as capable of identifying and reporting malware, but provides no independently validated 2018 sensitivity, specificity, false-positive rate, time-to-detection, or merge-gate blocking rate.",
+  "source": "Socket Documentation, FAQ",
+  "url": "https://docs.socket.dev/docs/faq",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A later replay of 11 public supply-chain incidents reported that 8 generated a signal and 3 did not, with an earliest warning of 82 days; the source is a practitioner engineering report rather than peer-reviewed research and is outside 2018 as a study period.",
+  "source": "mlab.sh, Replaying supply-chain attacks against postmortem",
+  "url": "https://mlab.sh/engineering/replaying-supply-chain-attacks",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The 2019 npm ecosystem study examined dependency risk and found that many packages continued depending on vulnerable code years after vulnerabilities became public; the available result does not report malicious-package detection rates, false-positive rates, time-to-detection, missed malicious-package counts, or pull-request blocking rates.",
+  "source": "Small World with High Risks: A Study of Security Threats in the npm Ecosystem",
+  "url": "https://arxiv.org/abs/1902.09217",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2019 study by Garrett and colleagues investigated suspicious npm package updates using features including resource access and API usage and reportedly flagged 539 updates; the available source does not establish how many were malicious, the false-positive rate, detection latency, or whether any pull requests were blocked.",
+  "source": "Detecting Suspicious Package Updates",
+  "url": "https://dl.acm.org/doi/10.1145/3691620.3695492",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "GitHub documentation describes pull-request code-scanning metrics, including alerts fixed, unresolved alerts merged, and alerts dismissed as false positives or risk accepted, but it does not provide a 2019 aggregate pull-request block rate for dependency or malicious-package scanners.",
+  "source": "GitHub Docs — Code scanning on pull requests",
+  "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-on-pull-requests",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2020 review of open-source supply-chain attacks reported that malicious packages remained available for an average of 209 days before public reporting, with a median of 67 days; the study covered 174 attacks across ecosystems, not scanner-specific detection latency.",
+  "source": "Backstabber’s Knife Collection: A Review of Open Source Software Supply Chain Attacks",
+  "url": "https://link.springer.com/chapter/10.1007%2F978-3-030-52683-2_2",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2020 Sonatype case study reported that npm package wsbd.js was detected by automated malware-detection bots within a few hours of publication and disclosed the same day; the report does not identify the bots as Socket, npm audit, or OSV.",
+  "source": "Sonatype - Detect and Mitigate the Discord.dll Malware Threat in npm",
+  "url": "https://www.sonatype.com/blog/discord.dll-successor-to-npm-fallguys-",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The same Sonatype report states that Discord.dll had remained on npm for more than five months before discovery, illustrating that detection latency varied substantially among 2020 malicious-package incidents.",
+  "source": "Sonatype - Detect and Mitigate the Discord.dll Malware Threat in npm",
+  "url": "https://www.sonatype.com/blog/discord.dll-successor-to-npm-fallguys-",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2020 Sonatype annual report identifies npm and PyPI as primary targets because malicious code can be triggered during package installation, but the retrieved material provides no 2020 detection-rate, false-positive-rate, false-negative-count, or pull-request-block-rate figures for Socket, pip-audit, npm audit, or OSV.",
+  "source": "Sonatype - The 6th Annual Report on Global Open Source Software Development",
+  "url": "https://www.sonatype.com/hubfs/Corporate/Software%20Supply%20Chain/2020/SON_SSSC-Report-2020_final_aug11.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The peer-reviewed ICSE study Bad Snakes evaluated Python-package malware-detection tools and found measured false-positive rates between 15% and 97%; it also states that increasing detection thresholds reduced false positives but made true-positive performance ineffective.",
+  "source": "Bad Snakes: Understanding and Improving Python Package Index Malware Scanning",
+  "url": "https://dl.acm.org/doi/pdf/10.1109/ICSE48619.2023.00052",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Bad Snakes reports that repository-scale malware screening may require a false-positive rate below 0.1%, while the evaluated automated tools were far above that level; it describes human researchers and repository administrators as part of the effective socio-technical detection process.",
+  "source": "Bad Snakes: Understanding and Improving Python Package Index Malware Scanning",
+  "url": "https://dl.acm.org/doi/pdf/10.1109/ICSE48619.2023.00052",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A peer-reviewed NDSS 2021 study used MALOSS to examine more than one million packages across PyPI, npm, and RubyGems. It identified 7 malicious PyPI packages, 41 malicious npm packages, and 291 malicious RubyGems packages; 339 packages were reported to registries and 278 (82%) were confirmed by maintainers, although this is a discovery/removal yield rather than a scanner detection rate or false-positive rate.",
+  "source": "NDSS Symposium - Towards Measuring Supply Chain Attacks on Package Managers",
+  "url": "https://www.ndss-symposium.org/wp-content/uploads/ndss2021_1B-1_23055_paper.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Anomalicious, evaluated on 15 malware-infected npm repositories drawn from a broader 100-repository collection, identified the malicious commit in 53.33% of cases (8/15) while flagging fewer than 5% of commits for 99% of repositories. The authors explicitly characterize the result as promising but preliminary; the study concerns repository-history anomalies, not package-install behavior or PR merge enforcement.",
+  "source": "Microsoft Research - Anomalicious: Automated Detection of Anomalous Commits in Software Repositories",
+  "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2021/06/2103.03846.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The ua-parser-js compromise in October 2021 involved malicious versions that remained available for approximately four hours. Contemporary reporting states that detection followed user observation and npm investigation, while Sonatype reported that its automated malware-detection system flagged the package in less than a day; these are incident-specific times, not population-level time-to-detection statistics.",
+  "source": "Rapid7 - NPM Library (ua-parser-js) Hijacked: What You Need to Know; Sonatype - Popular npm Project Used by Millions Hijacked in Supply-Chain Attack",
+  "url": "https://www.rapid7.com/blog/post/2021/10/25/npm-library-ua-parser-js-hijacked-what-you-need-to-know/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The 2021 package-attack evidence located does not provide a validated detection rate, false-positive rate, false-negative count, or pull-request block rate for Socket, pip-audit, npm audit, or OSV specifically. The available NDSS and Anomalicious studies use different datasets, tools, and definitions, so their percentages cannot be used as apples-to-apples scanner comparisons.",
+  "source": "NDSS Symposium; Microsoft Research",
+  "url": "https://www.ndss-symposium.org/wp-content/uploads/ndss2021_1B-1_23055_paper.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2022 ARES paper on detecting injections in malicious npm packages reports an empirical dataset in which 71 malicious artifacts, or 59.7%, contained newly created files. Scanning only these suspected “phantom files” reduced the false-positive rate to 21.3%, with an average reported rate of 13.9%, compared with scanning whole artifacts.",
+  "source": "ACM ARES 2022, On the feasibility of detecting injections in malicious npm packages",
+  "url": "https://iris.unitn.it/retrieve/handle/11572/369758/612180/3538969.3543815.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The same 2022 study states that npm audit checks dependencies against a database of known vulnerabilities and does not identify deliberately injected malicious code. This supports a capability distinction: vulnerability-database auditing is not equivalent to behavioral malware detection.",
+  "source": "ACM ARES 2022, On the feasibility of detecting injections in malicious npm packages",
+  "url": "https://iris.unitn.it/retrieve/handle/11572/369758/612180/3538969.3543815.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Socket documentation cites a 2022 paper finding that nearly 94% of malicious packages had at least one install script.",
+  "source": "Socket - Guide to Socket for GitHub",
+  "url": "https://docs.socket.dev/docs/socket-for-github",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "pip-audit 2.3.3, released June 15, 2022, obtains vulnerability reports from the Python Packaging Authority advisory database and reports known vulnerabilities.",
+  "source": "PyPI - pip-audit 2.3.3",
+  "url": "https://pypi.org/project/pip-audit/2.3.3/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Socket reported identifying more than 5,000 npm packages as malware in 2023; the packages were subsequently taken down by npm. This is a vendor-reported count, not an independently measured detection rate, recall, false-positive rate, or false-negative count.",
+  "source": "Socket - npm in Review: A 2023 Retrospective on Growth, Security, and Quirky Facts",
+  "url": "https://socket.dev/blog/2023-npm-retrospective",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Socket’s 2023 retrospective states that Socket AI scanned millions of files in npm packages and identified more than 5,000 packages later removed as malware by npm. The source does not report the publication-to-detection interval or how many malicious packages were missed.",
+  "source": "Socket - npm in Review: A 2023 Retrospective on Growth, Security, and Quirky Facts",
+  "url": "https://socket.dev/blog/2023-npm-retrospective",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Socket documentation describes its GitHub integration as statically analyzing packages and dependencies for behavioral indicators of supply-chain attacks, with scanning on pull requests. It does not provide a 2023 measured pull-request block rate or false-positive rate.",
+  "source": "Socket Documentation - Guide to Socket for GitHub",
+  "url": "https://docs.socket.dev/docs/socket-for-github",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Socket’s 2023 practitioner material says its GitHub app detects typosquatting and other risks including install scripts, telemetry, and known malware, and can alert on incoming dependencies during each pull request. These are capability claims rather than peer-reviewed comparative results.",
+  "source": "Socket - How Socket Combats Insidious Typosquatting Supply Chain Attacks",
+  "url": "https://socket.dev/blog/how-socket-combats-insidious-typosquatting-supply-chain-attacks",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "pip-audit’s 2023 documentation defines its function as auditing Python environments for known vulnerabilities using advisory databases, including PyPI and OSV options. It is therefore not presented as a behavior-based detector for previously unlisted malicious packages, protestware, or install-script abuse.",
+  "source": "PyPI - pip-audit 2.5.6",
+  "url": "https://pypi.org/project/pip-audit/2.5.6/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The available pip-audit source does not report 2023 detection rate, false-positive rate, false-negative count, time from malicious publication to detection, or pull-request block rate for malicious packages.",
+  "source": "PyPI - pip-audit 2.5.6",
+  "url": "https://pypi.org/project/pip-audit/2.5.6/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2024 ACM publication describes MalwareBench, a labeled dataset of 20,792 npm and PyPI packages, including 6,659 malicious packages. The result is a benchmark resource, not a 2023 evaluation of Socket, pip-audit, npm audit, or OSV.",
+  "source": "ACM - MalwareBench: Malware Samples Are Not Enough",
+  "url": "https://dl.acm.org/doi/10.1145/3643991.3644883",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The 2024 ACM study introducing OSCAR evaluated six tools on a benchmark of real-world malicious and benign NPM and PyPI packages. OSCAR achieved F1 scores of 0.95 for NPM and 0.91 for PyPI; in an 18-month industrial deployment from January 2023 through June 2024, it identified 10,404 malicious NPM packages and 1,235 malicious PyPI packages.",
+  "source": "ACM - Towards Robust Detection of Open Source Software Supply Chain Poisoning Attacks in Industry Environments",
+  "url": "https://dl.acm.org/doi/10.1145/3691620.3695262",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "In OSCAR's benchmark, false-positive rates for benign NPM packages with suspicious characteristics fell from 34.63% to 2.57%, an average reduction of 32.06%; for PyPI they fell from 41.10% to 1.23%, a 39.87% reduction, relative to other evaluated tools.",
+  "source": "ACM - Towards Robust Detection of Open Source Software Supply Chain Poisoning Attacks in Industry Environments",
+  "url": "https://dl.acm.org/doi/10.1145/3691620.3695262",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2024 arXiv study evaluated SocketAI on 5,115 NPM packages, including 2,180 labeled malicious. The reported combined-model result identified 2,057 malicious packages, while 142 malicious cases were missed by both models; GPT-4 alone was reported with 0.95 recall, 0.99 precision, and three false positives.",
+  "source": "arXiv - Leveraging Large Language Models to Detect npm Malicious Packages",
+  "url": "https://arxiv.org/html/2403.12196v4",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The SocketAI study reports 97% malicious-package identification for one model but also notes substantial misclassification burden; its headline result is therefore not equivalent to a production detection rate or a measured pull-request block rate.",
+  "source": "arXiv - Leveraging Large Language Models to Detect npm Malicious Packages",
+  "url": "https://arxiv.org/html/2403.12196v4",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "OSCAR's authors state that static analysis struggles with obfuscation and dynamic execution, while dynamic analysis can miss sophisticated behavior because of incomplete triggering and can observe non-malicious package behavior. Their design combines sandbox execution, fuzzing, and behavior monitoring to address these limitations.",
+  "source": "ACM - Towards Robust Detection of Open Source Software Supply Chain Poisoning Attacks in Industry Environments",
+  "url": "https://dl.acm.org/doi/10.1145/3691620.3695262",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A 2024 study of Linux-package malware scanners interviewed maintainers and evaluated six open-source scanners on a benchmark dataset. It concluded that existing tools were generally underwhelming: many produced false positives while infrequently detecting true malware, whereas tools with fewer false positives often had inadequate true-positive performance.",
+  "source": "arXiv - A Study of Malware Prevention in Linux Distributions",
+  "url": "https://arxiv.org/abs/2411.11017",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "The 2024 MSR study analyzed 3,190 GitHub repositories and reported that adopting GitHub Actions was associated with more pull requests being rejected each month and fewer commits in successfully merged pull requests.",
+  "source": "ACM - Quantifying Security Issues in Reusable JavaScript Actions in GitHub Workflows",
+  "url": "https://dl.acm.org/doi/10.1145/3643991.3644899",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "The same MSR study found that 77.4% of JavaScript Action releases depended on at least one vulnerable NPM package release and that 54.4% of JavaScript Actions were affected by at least one security weakness.",
+  "source": "ACM - Quantifying Security Issues in Reusable JavaScript Actions in GitHub Workflows",
+  "url": "https://dl.acm.org/doi/10.1145/3643991.3644899",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Socket documentation says its scanner can detect malicious packages and sometimes identify risks before a CVE is issued; its documentation also says blocking occurs only when the corresponding alert type is configured as Block.",
+  "source": "Socket Documentation - FAQ and Sample Test Packages",
+  "url": "https://docs.socket.dev/docs/faq",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Socket advertises reductions of up to 90% in false positives through deep reachability analysis and up to 35% at package level, but these are product claims and are not an independently reported 2024 benchmark result.",
+  "source": "Socket - Reachability",
+  "url": "https://socket.dev/features/reachability",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "Datadog's 2024 Supply-Chain Firewall example blocked a malicious package using malicious-package and vulnerability advisories, including an OSV disclosure; the example demonstrates enforcement but reports no detection-rate, false-positive-rate, latency, or pull-request-block statistics.",
+  "source": "Datadog Security Labs - Introducing Supply-Chain Firewall",
+  "url": "https://securitylabs.datadoghq.com/articles/introducing-supply-chain-firewall/",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A peer-reviewed study of 174 real-world malicious packages across npm, PyPI, and RubyGems (November 2015–November 2019) found that 56% triggered malicious behavior during installation, 61% used typosquatting, and 41% used conditions to decide whether to execute. These findings support behavior-focused inspection of install scripts and package identity, but do not measure scanner detection rates or false positives.",
+  "source": "IEEE/ACM study, Backstabber’s Knife Collection: A Review of Open Source Software Supply Chain Attacks",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7338168/",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A peer-reviewed package-confusion study evaluated 360,333 package pairs and found that its rules identified potentially confusing pairs while flagging less than one package pair per 100 million for several high-performing detectors; it also reports that prior analysis of 174 malicious packages found almost 64% involved typosquatting. This measures candidate-generation noise and overlap, not end-to-end malicious-package detection or pull-request blocking.",
+  "source": "USENIX Security, Beyond Typosquatting: An In-depth Look at Package Confusion",
+  "url": "https://www.usenix.org/system/files/usenixsecurity23-neupane.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "A peer-reviewed evaluation of TypoGard reports detection of up to 99.4% of known typosquatting cases, with warnings affecting up to 0.5% of package installs. The result concerns a specialized typosquatting detector evaluated on npm, PyPI, and RubyGems, not a general behavior-based scanner or comparison with npm audit, pip-audit, or OSV.",
+  "source": "Springer, Defending Against Package Typosquatting",
+  "url": "https://link.springer.com/chapter/10.1007/978-3-030-65745-1_7",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A 2024 empirical preprint evaluated SocketAI on 5,115 npm packages, including 2,180 labeled as containing malicious code. The search result does not provide a complete detection-rate, false-positive-rate, or time-to-detection result, so it cannot establish Socket’s comparative performance against audit tools.",
+  "source": "arXiv, Leveraging Large Language Models to Detect npm Malicious Packages",
+  "url": "https://arxiv.org/pdf/2403.12196.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "An empirical preprint reports that OSCAR reduced false-positive rates by an average of 32.06% in npm, from 34.63% to 2.57%, and by 39.87% in PyPI, from 41.10% to a lower value not shown in the retrieved excerpt. The study also reports identifying 10,404 malicious npm packages and 1,235 malicious PyPI packages over 18 months, but these are system-specific results and are not evidence about Socket, pip-audit, npm audit, or OSV.",
+  "source": "arXiv, Towards Robust Detection of Open Source Software Supply Chain Poisoning Attacks in Industry Environments",
+  "url": "http://arxiv.org/pdf/2409.09356.pdf",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "A practitioner-oriented Socket documentation page says Socket statically analyzes packages and dependencies for install scripts, obfuscation, and privileged shell, network, filesystem, and environment-variable access. It describes capabilities rather than an independently audited detection rate, false-positive rate, latency distribution, or pull-request block rate.",
+  "source": "Socket, Guide to Socket for GitHub",
+  "url": "https://docs.socket.dev/docs/socket-for-github",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Socket’s glossary contrasts vulnerability lookup with package behavior analysis and states that pip-audit maps pinned packages to advisories associated with OSV, while malware may lack CVEs and therefore evade vulnerability-database scanners until a malware record is published. This is a vendor explanation, not an independent comparative evaluation, and the retrieved page is dated 2026 rather than the current requested period.",
+  "source": "Socket, Glossary: Vulnerability Scanning",
+  "url": "https://socket.dev/glossary/vulnerability-scanning",
+  "confidence": "LOW"
+ },
+ {
+  "claim": "The retrieved sources contain no current-period, geography-agnostic figures for detection rate, false-positive rate, time from malicious-package publication to detection, missed malicious-package count, or pull-request block rate specifically comparing Socket with pip-audit, npm audit, and OSV. No source establishes the causal effect of making a behavior-based scanner a required blocking merge gate.",
+  "source": "Retrieved peer-reviewed, preprint, official, and practitioner sources",
+  "url": "https://www.royalholloway.ac.uk/media/ri5iqu4s/techreport-2025-1.pdf",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Malicious Package Detection using Metadata Information. Protecting software supply chains from malicious packages is paramount in the evolving landscape of software development.",
+  "source": "The Web Conference (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3589334.3645543",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Killing Two Birds with One Stone: Malicious Package Detection in NPM and PyPI using a Single Model of Malicious Behavior Sequence. Open source software (OSS) supply chain enlarges the attack surface of a software system, which makes package registries attractive targets for attacks.",
+  "source": "ACM Transactions on Software Engineering and Methodology (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3705304",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "MDDC: Malicious Package Detection with Multi-Dimensional Feature Extraction and Density-Constrained GAN-Based Data Augmentation. With the rapid development of open-source software ecosystems, software development projects have become increasingly reliant on open-source packages.",
+  "source": "International Conference on Data Science in Cyberspace (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/DSC67331.2025.00042",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "SemanticSentinel: LLM-Based Semantic Consistency for Malicious Package Detection. The burgeoning growth of open-source package ecosystems, exemplified by npm, underpins modern software development, yet simultaneously expands the attack surface for malicious actors.",
+  "source": "2025 5th International Conference on Communication Technology and Information Technology (ICCTIT) (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICCTIT68197.2025.11406234",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "MalGuard: Malicious Package Detection Based on Dual Validation of Rule Scanning and Large Language Model. The open source software (OSS) supply chain has become a key target for attackers, and one of the common ways of attack is to execute attacks through malicious packets in the package registry.",
+  "source": "International Conference on Data Science in Cyberspace (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/DSC67331.2025.00044",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Towards Robust Detection of Open Source Software Supply Chain Poisoning Attacks in Industry Environments. The exponential growth of open-source package ecosystems, particularly NPM and PyPI, has led to an alarming increase in software supply chain poisoning attacks.",
+  "source": "International Conference on Automated Software Engineering (2024) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3691620.3695262",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Detecting Python Malware in the Software Supply Chain with Program Analysis. The frequency of supply-chain attacks has reached unprecedented levels, amounting to a growing concern about the security of open-source software.",
+  "source": "2025 IEEE/ACM 47th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP) (2025) via Semantic Scholar",
+  "url": "https://doi.org/10.1109/ICSE-SEIP66354.2025.00024",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "SoK: Practical Detection of Software Supply Chain Attacks. Detecting malicious packages used in software supply chain attacks has become increasingly important in recent years.",
+  "source": "ARES (2023) via Semantic Scholar",
+  "url": "https://doi.org/10.1145/3600160.3600162",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Machine Learning-Based Detection of Malicious Software Packages in Software Supply Chains: A Comprehensive Survey and Design Framework. The open-source ecosystem has become the backbone of modern software—and that makes it a target.",
+  "source": "Zenodo (CERN European Organization for Nuclear Research) (2026) via OpenAlex",
+  "url": "https://doi.org/10.5281/zenodo.20444717",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "Practical automated detection of malicious npm packages. The npm registry is one of the pillars of the JavaScript and Type-Script ecosystems, hosting over 1.7 million packages ranging from simple utility libraries to complex frameworks and entire applications.",
+  "source": "ACM/IEEE International Conference on Software Engineering: Companion Proceedings (ICSE-Companion) (2022) via OpenAlex",
+  "url": "https://doi.org/10.1145/3510003.3510104",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "On the Feasibility of Supervised Machine Learning for the Detection of Malicious Software Packages. Modern software development heavily relies on a multitude of externally – often also open source – developed components that constitute a so-called Software Supply Chain.",
+  "source": "International Conference on Availability, Reliability and Security (ARES) (2022) via OpenAlex",
+  "url": "https://doi.org/10.1145/3538969.3544415",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Backstabber’s Knife Collection: A Review of Open Source Software Supply Chain Attacks",
+  "source": "Lecture notes in computer science (2020) via OpenAlex",
+  "url": "https://doi.org/10.1007/978-3-030-52683-2_2",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Malicious NPM Package Detection Dataset. This dataset contains extracted JavaScript source files from malicious and benign NPM packages collected for cybersecurity research and machine learning based malware detection experiments.",
+  "source": "Mendeley Data (2026) via OpenAlex",
+  "url": "https://doi.org/10.17632/6tc8wrp62g",
+  "confidence": "HIGH"
+ },
+ {
+  "claim": "Leveraging Large Language Models to Detect NPM Malicious Packages. Existing malicious code detection techniques demand the integration of multiple tools to detect different malware patterns, often suffering from high misclassification rates.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/icse55347.2025.00146",
+  "confidence": "MEDIUM"
+ },
+ {
+  "claim": "One Detector Fits All: Robust and Adaptive Detection of Malicious Packages from PyPI to Enterprises. The rise of supply chain attacks via malicious Python packages calls for robust and adaptable detection solutions.",
+  "source": "no listed venue (2025) via Exa",
+  "url": "https://doi.org/10.1109/acsac67867.2025.00053",
+  "confidence": "MEDIUM"
+ }
+]
